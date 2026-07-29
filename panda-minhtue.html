@@ -1,0 +1,1063 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>🐼 Gấu Trúc Minh Tuệ - Ôn tập HSK</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --hsk1: #3fae6a; --hsk1-light:#e6f7ec;
+  --hsk2: #3a86c8; --hsk2-light:#e7f1fb;
+  --hsk3: #8b5cd6; --hsk3-light:#f1eafc;
+  --panda-black:#2b2b33; --cream:#fff8ef; --paper:#ffffff;
+  --gold:#ffb238; --danger:#e8604c; --shadow: 0 8px 20px rgba(43,43,51,.10);
+  --accent: var(--hsk1);
+}
+*{box-sizing:border-box;}
+body{margin:0;font-family:'Nunito',sans-serif;background:var(--cream);color:var(--panda-black);min-height:100vh;}
+h1,h2,h3,.headline{font-family:'Baloo 2',cursive;}
+button{font-family:'Nunito',sans-serif;cursor:pointer;}
+.app{max-width:920px;margin:0 auto;padding:14px 14px 60px;}
+
+/* ---- Header ---- */
+.topbar{display:flex;align-items:center;gap:12px;padding:10px 4px 16px;}
+.panda-avatar{font-size:44px;filter:drop-shadow(0 4px 6px rgba(0,0,0,.15));}
+.topbar h1{font-size:22px;margin:0;color:var(--panda-black);}
+.topbar .sub{font-size:13px;color:#78788a;margin-top:2px;}
+.streak-badge{margin-left:auto;display:flex;align-items:center;gap:6px;background:var(--paper);border-radius:20px;padding:8px 14px;box-shadow:var(--shadow);font-weight:800;font-size:15px;}
+.streak-badge .fire{font-size:18px;}
+
+/* ---- Level tabs ---- */
+.level-tabs{display:flex;gap:10px;margin-bottom:16px;}
+.level-tab{flex:1;border:none;border-radius:16px;padding:14px 8px;background:var(--paper);box-shadow:var(--shadow);font-weight:800;font-size:16px;color:#9d9daa;transition:all .15s;border:2px solid transparent;}
+.level-tab .lvl-score{display:block;font-size:11px;font-weight:700;margin-top:3px;opacity:.75;}
+.level-tab.active{color:#fff;transform:translateY(-2px);}
+.level-tab[data-lvl="hsk1"].active{background:var(--hsk1);border-color:var(--hsk1);}
+.level-tab[data-lvl="hsk2"].active{background:var(--hsk2);border-color:var(--hsk2);}
+.level-tab[data-lvl="hsk3"].active{background:var(--hsk3);border-color:var(--hsk3);}
+
+/* ---- Section nav ---- */
+.section-nav{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:14px;}
+.section-nav button{white-space:nowrap;border:none;border-radius:12px;padding:9px 14px;background:#fff;box-shadow:var(--shadow);font-weight:700;font-size:13.5px;color:#666677;}
+.section-nav button.active{background:var(--accent);color:#fff;}
+
+/* ---- Toggles ---- */
+.toggle-row{display:flex;gap:10px;margin-bottom:14px;flex-wrap:wrap;}
+.toggle-pill{display:flex;align-items:center;gap:8px;background:#fff;border-radius:14px;padding:8px 12px;box-shadow:var(--shadow);font-size:13px;font-weight:700;color:#555566;}
+.switch{position:relative;width:38px;height:22px;background:#e2e2ea;border-radius:20px;transition:.2s;flex-shrink:0;}
+.switch::after{content:'';position:absolute;width:18px;height:18px;background:#fff;border-radius:50%;top:2px;left:2px;transition:.2s;box-shadow:0 1px 3px rgba(0,0,0,.3);}
+.switch.on{background:var(--accent);}
+.switch.on::after{left:18px;}
+
+/* ---- Topic chips ---- */
+.topic-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:16px;}
+@media(max-width:480px){.topic-grid{grid-template-columns:1fr;}}
+.topic-card{background:#fff;border-radius:16px;padding:14px;box-shadow:var(--shadow);border:2px solid transparent;text-align:left;position:relative;}
+.topic-card.active{border-color:var(--accent);}
+.topic-card b{display:block;font-size:15px;margin-bottom:3px;}
+.topic-card span{font-size:12px;color:#8a8a9a;}
+.topic-card .mastery{position:absolute;top:10px;right:10px;font-size:11px;font-weight:800;color:var(--accent);}
+
+/* ---- Cards / content ---- */
+.panel{background:#fff;border-radius:20px;padding:18px;box-shadow:var(--shadow);margin-bottom:16px;}
+.word-card{display:flex;align-items:center;gap:14px;padding:14px 10px;border-bottom:1px solid #f1f1f6;}
+.word-card:last-child{border-bottom:none;}
+.word-hanzi{font-size:30px;font-weight:800;font-family:'Baloo 2',cursive;min-width:70px;}
+.word-info{flex:1;}
+.word-pinyin{color:var(--accent);font-weight:700;font-size:14px;}
+.word-meaning{color:#555;font-size:14px;}
+.word-example{font-size:12.5px;color:#8a8a9a;margin-top:3px;}
+.hidden-note{filter:blur(5px);user-select:none;}
+.speak-btn{border:none;background:var(--hsk1-light);color:var(--hsk1);width:38px;height:38px;border-radius:50%;font-size:17px;flex-shrink:0;}
+.speak-btn.b2{background:var(--hsk2-light);color:var(--hsk2);}
+.speak-btn.b3{background:var(--hsk3-light);color:var(--hsk3);}
+
+/* ---- Grammar ---- */
+.grammar-item{padding:14px;border-radius:14px;background:var(--hsk1-light);margin-bottom:10px;}
+.grammar-item b{display:block;font-size:16px;margin-bottom:4px;}
+.grammar-item .ex{font-size:13px;color:#556;margin-top:6px;}
+
+/* ---- Quiz ---- */
+.quiz-progress{font-size:13px;color:#8a8a9a;margin-bottom:10px;font-weight:700;}
+.quiz-q{font-size:18px;font-weight:800;margin-bottom:16px;line-height:1.5;}
+.quiz-q .pinyin-hint{display:block;font-size:14px;color:var(--accent);font-weight:700;}
+.quiz-options{display:flex;flex-direction:column;gap:10px;}
+.quiz-opt{text-align:left;border:2px solid #eee;background:#fff;border-radius:14px;padding:13px 16px;font-size:15.5px;font-weight:700;color:#333;}
+.quiz-opt.correct{background:#e6f7ec;border-color:var(--hsk1);color:var(--hsk1);}
+.quiz-opt.wrong{background:#fdeceb;border-color:var(--danger);color:var(--danger);}
+.feedback{margin-top:16px;padding:14px;border-radius:14px;font-weight:800;font-size:15px;display:flex;align-items:center;gap:10px;}
+.feedback.good{background:#e6f7ec;color:#1f8a4d;}
+.feedback.bad{background:#fdeceb;color:var(--danger);}
+.next-btn{margin-top:14px;width:100%;border:none;border-radius:14px;padding:14px;background:var(--panda-black);color:#fff;font-weight:800;font-size:15px;}
+
+/* ---- Word order ---- */
+.order-target{min-height:56px;border:2px dashed #ddd;border-radius:14px;display:flex;flex-wrap:wrap;gap:8px;padding:10px;margin-bottom:14px;background:#fafafc;}
+.order-pool{display:flex;flex-wrap:wrap;gap:8px;}
+.tile{background:#fff;border:2px solid #e5e5ee;border-radius:10px;padding:9px 14px;font-size:18px;font-weight:800;font-family:'Baloo 2',cursive;box-shadow:0 3px 6px rgba(0,0,0,.05);}
+.tile.placed{background:var(--hsk1-light);border-color:var(--hsk1);}
+.check-btn{margin-top:14px;width:100%;border:none;border-radius:14px;padding:14px;background:var(--accent);color:#fff;font-weight:800;font-size:15px;}
+
+/* ---- Dialogue ---- */
+.dialogue-line{display:flex;gap:10px;margin-bottom:10px;align-items:flex-start;}
+.dialogue-role{width:34px;height:34px;border-radius:50%;background:var(--hsk1-light);color:var(--hsk1);display:flex;align-items:center;justify-content:center;font-weight:800;flex-shrink:0;}
+.dialogue-bubble{background:#f5f5fa;border-radius:14px;padding:10px 14px;flex:1;}
+
+/* ---- Praise overlay ---- */
+.praise-toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(20px);background:var(--panda-black);color:#fff;padding:14px 22px;border-radius:18px;font-weight:800;font-size:15px;box-shadow:0 10px 30px rgba(0,0,0,.25);opacity:0;transition:.25s;z-index:50;display:flex;align-items:center;gap:10px;max-width:90%;text-align:center;}
+.praise-toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
+.praise-toast.good{background:#1f8a4d;}
+.praise-toast.bad{background:#c85a3f;}
+
+.empty-note{color:#9a9aab;font-size:13.5px;padding:10px 2px;}
+.section-title{font-size:19px;margin:2px 0 12px;}
+.small-btn{border:none;border-radius:10px;padding:8px 12px;font-size:12.5px;font-weight:800;background:#f2f2f6;color:#666;}
+</style>
+</head>
+<body>
+<div class="app">
+
+  <div class="topbar">
+    <div class="panda-avatar">🐼</div>
+    <div>
+      <h1>Gấu Trúc Minh Tuệ</h1>
+      <div class="sub">Ôn tập từ vựng & ngữ pháp HSK 1-2-3</div>
+    </div>
+    <div class="streak-badge"><span class="fire">🔥</span><span id="streakCount">0</span></div>
+  </div>
+
+  <div class="level-tabs">
+    <button class="level-tab" data-lvl="hsk1">HSK 1<span class="lvl-score" id="score-hsk1">0 điểm</span></button>
+    <button class="level-tab" data-lvl="hsk2">HSK 2<span class="lvl-score" id="score-hsk2">0 điểm</span></button>
+    <button class="level-tab" data-lvl="hsk3">HSK 3<span class="lvl-score" id="score-hsk3">0 điểm</span></button>
+  </div>
+
+  <div class="toggle-row">
+    <div class="toggle-pill" id="pinyinToggle"><div class="switch on"></div> Hiện Pinyin</div>
+    <div class="toggle-pill" id="meaningToggle"><div class="switch on"></div> Hiện nghĩa tiếng Việt</div>
+  </div>
+
+  <div class="section-nav">
+    <button data-sec="vocab" class="active">📚 Từ vựng</button>
+    <button data-sec="grammar">🧩 Ngữ pháp</button>
+    <button data-sec="fill">✏️ Điền từ</button>
+    <button data-sec="order">🔀 Sắp xếp câu</button>
+    <button data-sec="dialogue">💬 Hội thoại</button>
+  </div>
+
+  <div id="topicArea"></div>
+  <div id="mainPanel"></div>
+
+</div>
+<div class="praise-toast" id="praiseToast"></div>
+
+<script>
+/* ============================================================
+   DATA — from vựng, ngữ pháp, hội thoại HSK 1 / 2 / 3
+   (Bộ từ khởi đầu bám theo trọng tâm HSK1-3 chuẩn 3.0 — có thể
+   mở rộng thêm bằng cách thêm phần tử vào các mảng bên dưới)
+   ============================================================ */
+const DATA = {
+hsk1:{color:'hsk1',
+topics:[
+{name:"Chào hỏi & Gia đình", words:[
+["你好","nǐ hǎo","xin chào","你好，我叫明慧。","Nǐ hǎo, wǒ jiào Míng Huì.","Xin chào, tôi tên là Minh Tuệ."],
+["谢谢","xièxie","cảm ơn","谢谢你的帮助。","Xièxie nǐ de bāngzhù.","Cảm ơn sự giúp đỡ của bạn."],
+["再见","zàijiàn","tạm biệt","老师，再见！","Lǎoshī, zàijiàn!","Thầy/cô ơi, tạm biệt!"],
+["请","qǐng","mời, xin","请坐。","Qǐng zuò.","Mời ngồi."],
+["对不起","duìbuqǐ","xin lỗi","对不起，我错了。","Duìbuqǐ, wǒ cuò le.","Xin lỗi, tôi sai rồi."],
+["没关系","méi guānxi","không sao","没关系，别担心。","Méi guānxi, bié dānxīn.","Không sao, đừng lo."],
+["爸爸","bàba","bố","我爸爸是医生。","Wǒ bàba shì yīshēng.","Bố tôi là bác sĩ."],
+["妈妈","māma","mẹ","妈妈很漂亮。","Māma hěn piàoliang.","Mẹ rất xinh đẹp."],
+["儿子","érzi","con trai","他有一个儿子。","Tā yǒu yí ge érzi.","Anh ấy có một con trai."],
+["女儿","nǚ'ér","con gái","我女儿很聪明。","Wǒ nǚ'ér hěn cōngming.","Con gái tôi rất thông minh."],
+["家","jiā","nhà","我家有四个人。","Wǒ jiā yǒu sì ge rén.","Nhà tôi có bốn người."],
+["朋友","péngyou","bạn bè","他是我的好朋友。","Tā shì wǒ de hǎo péngyou.","Anh ấy là bạn tốt của tôi."],
+["老师","lǎoshī","giáo viên","老师教我们汉语。","Lǎoshī jiāo wǒmen Hànyǔ.","Cô giáo dạy chúng tôi tiếng Hán."],
+["学生","xuésheng","học sinh","我是学生。","Wǒ shì xuésheng.","Tôi là học sinh."],
+["名字","míngzi","tên","你叫什么名字？","Nǐ jiào shénme míngzi?","Bạn tên là gì?"]
+]},
+{name:"Số đếm & Thời gian", words:[
+["一","yī","một","我有一本书。","Wǒ yǒu yì běn shū.","Tôi có một quyển sách."],
+["二","èr","hai","二月很冷。","Èr yuè hěn lěng.","Tháng hai rất lạnh."],
+["三","sān","ba","我家有三口人。","Wǒ jiā yǒu sān kǒu rén.","Nhà tôi có ba người."],
+["几","jǐ","mấy","现在几点？","Xiànzài jǐ diǎn?","Bây giờ là mấy giờ?"],
+["今天","jīntiān","hôm nay","今天天气很好。","Jīntiān tiānqì hěn hǎo.","Hôm nay thời tiết rất đẹp."],
+["明天","míngtiān","ngày mai","明天我们去公园。","Míngtiān wǒmen qù gōngyuán.","Ngày mai chúng tôi đi công viên."],
+["昨天","zuótiān","hôm qua","昨天我很忙。","Zuótiān wǒ hěn máng.","Hôm qua tôi rất bận."],
+["现在","xiànzài","bây giờ","现在我在家。","Xiànzài wǒ zài jiā.","Bây giờ tôi đang ở nhà."],
+["点","diǎn","giờ","八点上课。","Bā diǎn shàngkè.","Tám giờ vào học."],
+["分钟","fēnzhōng","phút","等我五分钟。","Děng wǒ wǔ fēnzhōng.","Chờ tôi năm phút."],
+["年","nián","năm","今年是二零二六年。","Jīnnián shì èr líng èr liù nián.","Năm nay là năm 2026."],
+["月","yuè","tháng","五月很热。","Wǔ yuè hěn rè.","Tháng năm rất nóng."],
+["号","hào","ngày (trong tháng)","今天几号？","Jīntiān jǐ hào?","Hôm nay là ngày mấy?"],
+["星期","xīngqī","tuần / thứ","今天星期一。","Jīntiān xīngqīyī.","Hôm nay là thứ hai."],
+["岁","suì","tuổi","我八岁了。","Wǒ bā suì le.","Tôi tám tuổi rồi."]
+]},
+{name:"Đồ ăn & Đồ uống", words:[
+["吃","chī","ăn","我想吃苹果。","Wǒ xiǎng chī píngguǒ.","Tôi muốn ăn táo."],
+["喝","hē","uống","你喝什么？","Nǐ hē shénme?","Bạn uống gì?"],
+["米饭","mǐfàn","cơm","我喜欢吃米饭。","Wǒ xǐhuan chī mǐfàn.","Tôi thích ăn cơm."],
+["面条","miàntiáo","mì","妈妈做面条。","Māma zuò miàntiáo.","Mẹ nấu mì."],
+["菜","cài","món ăn, rau","这个菜很好吃。","Zhège cài hěn hǎochī.","Món này rất ngon."],
+["水","shuǐ","nước","请给我一杯水。","Qǐng gěi wǒ yì bēi shuǐ.","Cho tôi một cốc nước."],
+["茶","chá","trà","爸爸喜欢喝茶。","Bàba xǐhuan hē chá.","Bố thích uống trà."],
+["苹果","píngguǒ","táo","苹果很甜。","Píngguǒ hěn tián.","Táo rất ngọt."],
+["鸡蛋","jīdàn","trứng gà","早上我吃鸡蛋。","Zǎoshang wǒ chī jīdàn.","Buổi sáng tôi ăn trứng."],
+["牛奶","niúnǎi","sữa bò","我每天喝牛奶。","Wǒ měitiān hē niúnǎi.","Mỗi ngày tôi uống sữa."],
+["咖啡","kāfēi","cà phê","爸爸喝咖啡。","Bàba hē kāfēi.","Bố uống cà phê."],
+["好吃","hǎochī","ngon","这个蛋糕很好吃。","Zhège dàngāo hěn hǎochī.","Cái bánh này rất ngon."],
+["饭店","fàndiàn","nhà hàng","我们去饭店吃饭。","Wǒmen qù fàndiàn chī fàn.","Chúng tôi đi nhà hàng ăn cơm."],
+["水果","shuǐguǒ","trái cây","我喜欢吃水果。","Wǒ xǐhuan chī shuǐguǒ.","Tôi thích ăn trái cây."],
+["鱼","yú","cá","这条鱼很大。","Zhè tiáo yú hěn dà.","Con cá này rất to."]
+]},
+{name:"Trường học & Học tập", words:[
+["学习","xuéxí","học tập","我喜欢学习汉语。","Wǒ xǐhuan xuéxí Hànyǔ.","Tôi thích học tiếng Hán."],
+["读","dú","đọc","请读这个字。","Qǐng dú zhège zì.","Hãy đọc chữ này."],
+["写","xiě","viết","我在写汉字。","Wǒ zài xiě hànzì.","Tôi đang viết chữ Hán."],
+["汉字","hànzì","chữ Hán","这个汉字很难。","Zhège hànzì hěn nán.","Chữ Hán này rất khó."],
+["汉语","Hànyǔ","tiếng Hán","我学习汉语。","Wǒ xuéxí Hànyǔ.","Tôi học tiếng Hán."],
+["书","shū","sách","这本书很有意思。","Zhè běn shū hěn yǒu yìsi.","Quyển sách này rất thú vị."],
+["本","běn","(lượng từ cho sách)","我有两本书。","Wǒ yǒu liǎng běn shū.","Tôi có hai quyển sách."],
+["字","zì","chữ","这个字怎么念？","Zhège zì zěnme niàn?","Chữ này đọc thế nào?"],
+["学校","xuéxiào","trường học","我在学校学习。","Wǒ zài xuéxiào xuéxí.","Tôi học ở trường."],
+["同学","tóngxué","bạn học","他是我的同学。","Tā shì wǒ de tóngxué.","Bạn ấy là bạn học của tôi."],
+["问题","wèntí","câu hỏi","我有一个问题。","Wǒ yǒu yí ge wèntí.","Tôi có một câu hỏi."],
+["回答","huídá","trả lời","请回答问题。","Qǐng huídá wèntí.","Hãy trả lời câu hỏi."],
+["懂","dǒng","hiểu","我不懂这个字。","Wǒ bù dǒng zhège zì.","Tôi không hiểu chữ này."],
+["会","huì","biết (kỹ năng)","我会说汉语。","Wǒ huì shuō Hànyǔ.","Tôi biết nói tiếng Hán."],
+["学","xué","học","他在学中文。","Tā zài xué Zhōngwén.","Anh ấy đang học tiếng Trung."]
+]},
+{name:"Cuộc sống hàng ngày", words:[
+["起床","qǐchuáng","thức dậy","我七点起床。","Wǒ qī diǎn qǐchuáng.","Tôi thức dậy lúc 7 giờ."],
+["睡觉","shuìjiào","đi ngủ","我十点睡觉。","Wǒ shí diǎn shuìjiào.","Tôi đi ngủ lúc 10 giờ."],
+["工作","gōngzuò","làm việc","爸爸在公司工作。","Bàba zài gōngsī gōngzuò.","Bố làm việc ở công ty."],
+["休息","xiūxi","nghỉ ngơi","我们休息一下。","Wǒmen xiūxi yíxià.","Chúng ta nghỉ ngơi một chút."],
+["看","kàn","xem, nhìn","我喜欢看书。","Wǒ xǐhuan kàn shū.","Tôi thích xem sách."],
+["听","tīng","nghe","我在听音乐。","Wǒ zài tīng yīnyuè.","Tôi đang nghe nhạc."],
+["说","shuō","nói","请说中文。","Qǐng shuō Zhōngwén.","Hãy nói tiếng Trung."],
+["走","zǒu","đi bộ","我们走去学校。","Wǒmen zǒu qù xuéxiào.","Chúng tôi đi bộ đến trường."],
+["来","lái","đến","请来我家。","Qǐng lái wǒ jiā.","Mời đến nhà tôi."],
+["去","qù","đi","我去商店。","Wǒ qù shāngdiàn.","Tôi đi cửa hàng."],
+["回家","huíjiā","về nhà","我五点回家。","Wǒ wǔ diǎn huíjiā.","Tôi về nhà lúc 5 giờ."],
+["打电话","dǎ diànhuà","gọi điện thoại","我给妈妈打电话。","Wǒ gěi māma dǎ diànhuà.","Tôi gọi điện cho mẹ."],
+["买","mǎi","mua","我想买苹果。","Wǒ xiǎng mǎi píngguǒ.","Tôi muốn mua táo."],
+["喜欢","xǐhuan","thích","我喜欢猫。","Wǒ xǐhuan māo.","Tôi thích mèo."],
+["忙","máng","bận","今天我很忙。","Jīntiān wǒ hěn máng.","Hôm nay tôi rất bận."]
+]},
+{name:"Địa điểm & Phương hướng", words:[
+["这儿","zhèr","ở đây","请到这儿来。","Qǐng dào zhèr lái.","Hãy đến đây."],
+["那儿","nàr","ở đó","书在那儿。","Shū zài nàr.","Sách ở đằng kia."],
+["里","lǐ","bên trong","书在包里。","Shū zài bāo lǐ.","Sách ở trong cặp."],
+["上","shàng","trên","书在桌子上。","Shū zài zhuōzi shàng.","Sách ở trên bàn."],
+["下","xià","dưới","猫在桌子下。","Māo zài zhuōzi xià.","Con mèo ở dưới bàn."],
+["前面","qiánmiàn","phía trước","学校在前面。","Xuéxiào zài qiánmiàn.","Trường học ở phía trước."],
+["后面","hòumiàn","phía sau","公园在后面。","Gōngyuán zài hòumiàn.","Công viên ở phía sau."],
+["医院","yīyuàn","bệnh viện","医院很大。","Yīyuàn hěn dà.","Bệnh viện rất to."],
+["商店","shāngdiàn","cửa hàng","商店在那儿。","Shāngdiàn zài nàr.","Cửa hàng ở đằng kia."],
+["飞机","fēijī","máy bay","我坐飞机去中国。","Wǒ zuò fēijī qù Zhōngguó.","Tôi đi máy bay đến Trung Quốc."],
+["出租车","chūzūchē","taxi","我们坐出租车。","Wǒmen zuò chūzūchē.","Chúng tôi đi taxi."],
+["火车站","huǒchēzhàn","ga tàu","火车站很远。","Huǒchēzhàn hěn yuǎn.","Ga tàu rất xa."],
+["房间","fángjiān","phòng","这是我的房间。","Zhè shì wǒ de fángjiān.","Đây là phòng của tôi."],
+["中国","Zhōngguó","Trung Quốc","我去过中国。","Wǒ qùguo Zhōngguó.","Tôi từng đến Trung Quốc."],
+["北京","Běijīng","Bắc Kinh","北京是中国的首都。","Běijīng shì Zhōngguó de shǒudū.","Bắc Kinh là thủ đô của Trung Quốc."]
+]}
+],
+grammar:[
+{title:"是 — Câu khẳng định A是B", exp:"Dùng 是 để nói A là B.", ex:"我是学生。(Wǒ shì xuésheng.) - Tôi là học sinh."},
+{title:"的 — Trợ từ sở hữu", exp:"Danh từ/đại từ + 的 + danh từ để chỉ sở hữu.", ex:"我的书 (wǒ de shū) - sách của tôi."},
+{title:"吗 — Câu hỏi có/không", exp:"Thêm 吗 cuối câu để biến câu khẳng định thành câu hỏi.", ex:"你是学生吗？(Nǐ shì xuésheng ma?) - Bạn là học sinh phải không?"},
+{title:"呢 — Câu hỏi rút gọn", exp:"Dùng 呢 để hỏi lại theo mẫu đã nêu trước đó.", ex:"我很好，你呢？(Wǒ hěn hǎo, nǐ ne?) - Tôi khỏe, còn bạn?"},
+{title:"不 — Phủ định", exp:"不 đứng trước động từ/tính từ để phủ định (trừ 有).", ex:"我不忙。(Wǒ bù máng.) - Tôi không bận."},
+{title:"没(有) — Phủ định có/từng có", exp:"没(有) phủ định sự sở hữu hoặc hành động đã xảy ra.", ex:"我没有书。(Wǒ méiyǒu shū.) - Tôi không có sách."},
+{title:"在 — Vị trí / đang làm gì", exp:"在 + địa điểm: ở đâu; 在 + động từ: đang làm gì.", ex:"我在学校。(Wǒ zài xuéxiào.) - Tôi ở trường."},
+{title:"有 — Sở hữu / tồn tại", exp:"有 diễn tả có cái gì / có ai.", ex:"我家有三口人。(Wǒ jiā yǒu sān kǒu rén.) - Nhà tôi có ba người."},
+{title:"Số từ + Lượng từ + Danh từ", exp:"Trước danh từ đếm được cần có lượng từ phù hợp (个, 本, 只...).", ex:"一个人 (yí ge rén) - một người; 两本书 (liǎng běn shū) - hai quyển sách."},
+{title:"也 / 都 — cũng / đều", exp:"也 (cũng) và 都 (đều) đứng trước động từ/tính từ.", ex:"我也是学生。(Wǒ yě shì xuésheng.) - Tôi cũng là học sinh."},
+{title:"一点儿 / 有点儿", exp:"一点儿 đứng sau tính từ (một chút); 有点儿 đứng trước tính từ (hơi).", ex:"我有点儿累。(Wǒ yǒudiǎnr lèi.) - Tôi hơi mệt."},
+{title:"太...了 — Quá...", exp:"太 + tính từ + 了 diễn tả mức độ cao.", ex:"太好了！(Tài hǎo le!) - Tuyệt quá!"},
+{title:"想 / 要 — Muốn", exp:"想/要 + động từ diễn tả mong muốn làm gì.", ex:"我想吃苹果。(Wǒ xiǎng chī píngguǒ.) - Tôi muốn ăn táo."},
+{title:"会 — Biết (kỹ năng)", exp:"会 + động từ: có khả năng làm gì (do học được).", ex:"我会说汉语。(Wǒ huì shuō Hànyǔ.) - Tôi biết nói tiếng Hán."},
+{title:"可以 — Có thể / được phép", exp:"可以 + động từ diễn tả sự cho phép hoặc khả năng.", ex:"你可以坐这儿。(Nǐ kěyǐ zuò zhèr.) - Bạn có thể ngồi đây."}
+],
+grammarQuiz:[
+{q:"我___学生。(Tôi là học sinh.)",opts:["是","的","在","有"],a:0},
+{q:"这___我的书。(Đây là sách của tôi.)",opts:["吗","的","是","呢"],a:2},
+{q:"你是老师___？(Bạn là giáo viên phải không?)",opts:["吗","呢","的","了"],a:0},
+{q:"我很好，你___？(Tôi khỏe, còn bạn?)",opts:["吗","呢","吧","了"],a:1},
+{q:"我___忙。(Tôi không bận.)",opts:["没","不","别","无"],a:1},
+{q:"我___有书。(Tôi không có sách.)",opts:["不","没","别","无"],a:1},
+{q:"我___学校。(Tôi ở trường.)",opts:["是","在","有","的"],a:1},
+{q:"我家___三口人。(Nhà tôi có ba người.)",opts:["是","在","有","的"],a:2},
+{q:"我有一___书。(Tôi có một quyển sách.)",opts:["个","本","只","条"],a:1},
+{q:"我___是学生。(Tôi cũng là học sinh.)",opts:["都","也","的","了"],a:1},
+{q:"我___累。(Tôi hơi mệt.)",opts:["有点儿","一点儿","太","很"],a:0},
+{q:"___好了！(Tuyệt quá!)",opts:["很","太","真","都"],a:1},
+{q:"我___吃苹果。(Tôi muốn ăn táo.)",opts:["想","会","可以","是"],a:0},
+{q:"我___说汉语。(Tôi biết nói tiếng Hán - kỹ năng.)",opts:["想","会","要","可以"],a:1},
+{q:"你___坐这儿。(Bạn có thể ngồi đây.)",opts:["会","想","可以","要"],a:2},
+{q:"现在___点？(Bây giờ mấy giờ?)",opts:["几","多少","什么","怎么"],a:0},
+{q:"我___七点起床。(Tôi thức dậy lúc 7 giờ.)",opts:["在","是","有","的"],a:0},
+{q:"这个字怎么___？(Chữ này đọc thế nào?)",opts:["念","看","写","懂"],a:0},
+{q:"我不___这个字。(Tôi không hiểu chữ này.)",opts:["会","懂","可以","想"],a:1},
+{q:"书在桌子___。(Sách ở trên bàn.)",opts:["里","上","下","前面"],a:1}
+],
+fillTemplates:{},orderTemplates:{},
+dialogues:{
+"Chào hỏi & Gia đình":[
+{title:"Làm quen",lines:[
+["A","你好！你叫什么名字？","Nǐ hǎo! Nǐ jiào shénme míngzi?","Chào bạn! Bạn tên là gì?"],
+["B","你好，我叫明慧。你呢？","Nǐ hǎo, wǒ jiào Míng Huì. Nǐ ne?","Chào, tôi tên là Minh Tuệ. Còn bạn?"],
+["A","我叫小龙，很高兴认识你。","Wǒ jiào Xiǎo Lóng, hěn gāoxìng rènshi nǐ.","Tôi tên Tiểu Long, rất vui được quen bạn."]
+]},
+{title:"Giới thiệu gia đình",lines:[
+["A","你家有几口人？","Nǐ jiā yǒu jǐ kǒu rén?","Nhà bạn có mấy người?"],
+["B","我家有四口人：爸爸、妈妈、哥哥和我。","Wǒ jiā yǒu sì kǒu rén: bàba, māma, gēge hé wǒ.","Nhà tôi có bốn người: bố, mẹ, anh trai và tôi."]
+]}
+],
+"Đồ ăn & Đồ uống":[
+{title:"Gọi món",lines:[
+["A","你想吃什么？","Nǐ xiǎng chī shénme?","Bạn muốn ăn gì?"],
+["B","我想吃米饭和鱼。","Wǒ xiǎng chī mǐfàn hé yú.","Tôi muốn ăn cơm và cá."],
+["A","你喝什么？","Nǐ hē shénme?","Bạn uống gì?"],
+["B","我喝茶，谢谢。","Wǒ hē chá, xièxie.","Tôi uống trà, cảm ơn."]
+]}
+]
+}
+},
+
+hsk2:{color:'hsk2',
+topics:[
+{name:"Công việc & Nghề nghiệp", words:[
+["医生","yīshēng","bác sĩ","我姐姐是医生。","Wǒ jiějie shì yīshēng.","Chị tôi là bác sĩ."],
+["护士","hùshi","y tá","护士很忙。","Hùshi hěn máng.","Y tá rất bận."],
+["经理","jīnglǐ","giám đốc","他是公司经理。","Tā shì gōngsī jīnglǐ.","Anh ấy là giám đốc công ty."],
+["司机","sījī","tài xế","出租车司机很热情。","Chūzūchē sījī hěn rèqíng.","Tài xế taxi rất nhiệt tình."],
+["服务员","fúwùyuán","nhân viên phục vụ","服务员，请给我菜单。","Fúwùyuán, qǐng gěi wǒ càidān.","Anh phục vụ ơi, cho tôi thực đơn."],
+["公司","gōngsī","công ty","爸爸在公司工作。","Bàba zài gōngsī gōngzuò.","Bố làm việc ở công ty."],
+["上班","shàngbān","đi làm","我八点上班。","Wǒ bā diǎn shàngbān.","Tôi đi làm lúc 8 giờ."],
+["下班","xiàbān","tan làm","妈妈六点下班。","Māma liù diǎn xiàbān.","Mẹ tan làm lúc 6 giờ."],
+["银行","yínháng","ngân hàng","银行九点开门。","Yínháng jiǔ diǎn kāimén.","Ngân hàng mở cửa lúc 9 giờ."],
+["办公室","bàngōngshì","văn phòng","他的办公室很大。","Tā de bàngōngshì hěn dà.","Văn phòng của anh ấy rất rộng."],
+["找","zhǎo","tìm","你在找什么？","Nǐ zài zhǎo shénme?","Bạn đang tìm gì vậy?"],
+["介绍","jièshào","giới thiệu","我来介绍一下。","Wǒ lái jièshào yíxià.","Để tôi giới thiệu một chút."],
+["认识","rènshi","quen biết","很高兴认识你。","Hěn gāoxìng rènshi nǐ.","Rất vui được quen bạn."],
+["准备","zhǔnbèi","chuẩn bị","我准备好了。","Wǒ zhǔnbèi hǎo le.","Tôi chuẩn bị xong rồi."],
+["努力","nǔlì","nỗ lực","他工作很努力。","Tā gōngzuò hěn nǔlì.","Anh ấy làm việc rất nỗ lực."]
+]},
+{name:"Sức khỏe & Cơ thể", words:[
+["头","tóu","đầu","我的头很疼。","Wǒ de tóu hěn téng.","Đầu tôi rất đau."],
+["眼睛","yǎnjing","mắt","她的眼睛很大。","Tā de yǎnjing hěn dà.","Mắt cô ấy rất to."],
+["耳朵","ěrduo","tai","小兔子的耳朵很长。","Xiǎo tùzi de ěrduo hěn cháng.","Tai con thỏ rất dài."],
+["嘴","zuǐ","miệng","请张开嘴。","Qǐng zhāngkāi zuǐ.","Xin hãy há miệng ra."],
+["手","shǒu","tay","洗手再吃饭。","Xǐ shǒu zài chīfàn.","Rửa tay rồi mới ăn cơm."],
+["脚","jiǎo","chân","我的脚很痛。","Wǒ de jiǎo hěn tòng.","Chân tôi rất đau."],
+["身体","shēntǐ","cơ thể","锻炼身体很重要。","Duànliàn shēntǐ hěn zhòngyào.","Rèn luyện cơ thể rất quan trọng."],
+["生病","shēngbìng","bị bệnh","他生病了。","Tā shēngbìng le.","Anh ấy bị bệnh rồi."],
+["发烧","fāshāo","sốt","孩子发烧了。","Háizi fāshāo le.","Đứa bé bị sốt rồi."],
+["咳嗽","késou","ho","我一直咳嗽。","Wǒ yìzhí késou.","Tôi cứ ho mãi."],
+["药","yào","thuốc","请吃药。","Qǐng chī yào.","Hãy uống thuốc."],
+["检查","jiǎnchá","kiểm tra","医生给我检查身体。","Yīshēng gěi wǒ jiǎnchá shēntǐ.","Bác sĩ kiểm tra cơ thể cho tôi."],
+["舒服","shūfu","thoải mái, khỏe","我今天不舒服。","Wǒ jīntiān bù shūfu.","Hôm nay tôi không khỏe."],
+["累","lèi","mệt","我很累，想休息。","Wǒ hěn lèi, xiǎng xiūxi.","Tôi rất mệt, muốn nghỉ ngơi."],
+["疼","téng","đau","我的肚子很疼。","Wǒ de dùzi hěn téng.","Bụng tôi rất đau."]
+]},
+{name:"Thời tiết & Mùa", words:[
+["天气","tiānqì","thời tiết","今天天气怎么样？","Jīntiān tiānqì zěnmeyàng?","Hôm nay thời tiết thế nào?"],
+["晴天","qíngtiān","trời nắng","今天是晴天。","Jīntiān shì qíngtiān.","Hôm nay trời nắng."],
+["阴天","yīntiān","trời âm u","明天是阴天。","Míngtiān shì yīntiān.","Ngày mai trời âm u."],
+["下雨","xiàyǔ","trời mưa","外面在下雨。","Wàimiàn zài xiàyǔ.","Bên ngoài trời đang mưa."],
+["下雪","xiàxuě","tuyết rơi","冬天常常下雪。","Dōngtiān chángcháng xiàxuě.","Mùa đông thường có tuyết rơi."],
+["刮风","guāfēng","có gió","今天刮风。","Jīntiān guāfēng.","Hôm nay có gió."],
+["热","rè","nóng","夏天很热。","Xiàtiān hěn rè.","Mùa hè rất nóng."],
+["冷","lěng","lạnh","冬天很冷。","Dōngtiān hěn lěng.","Mùa đông rất lạnh."],
+["凉快","liángkuai","mát mẻ","秋天很凉快。","Qiūtiān hěn liángkuai.","Mùa thu rất mát mẻ."],
+["春天","chūntiān","mùa xuân","春天花开了。","Chūntiān huā kāi le.","Mùa xuân hoa nở rồi."],
+["夏天","xiàtiān","mùa hè","夏天我们去游泳。","Xiàtiān wǒmen qù yóuyǒng.","Mùa hè chúng tôi đi bơi."],
+["秋天","qiūtiān","mùa thu","秋天的树叶是黄色的。","Qiūtiān de shùyè shì huángsè de.","Lá cây mùa thu màu vàng."],
+["冬天","dōngtiān","mùa đông","冬天我喜欢喝热茶。","Dōngtiān wǒ xǐhuan hē rè chá.","Mùa đông tôi thích uống trà nóng."],
+["温度","wēndù","nhiệt độ","今天的温度是多少？","Jīntiān de wēndù shì duōshao?","Nhiệt độ hôm nay là bao nhiêu?"],
+["云","yún","mây","天上有很多云。","Tiānshàng yǒu hěn duō yún.","Trên trời có rất nhiều mây."]
+]},
+{name:"Mua sắm & Tiền bạc", words:[
+["钱","qián","tiền","我没有钱了。","Wǒ méiyǒu qián le.","Tôi hết tiền rồi."],
+["块","kuài","đồng (tiền)","这个五十块。","Zhège wǔshí kuài.","Cái này 50 đồng."],
+["多少钱","duōshao qián","bao nhiêu tiền","这个多少钱？","Zhège duōshao qián?","Cái này bao nhiêu tiền?"],
+["便宜","piányi","rẻ","这件衣服很便宜。","Zhè jiàn yīfu hěn piányi.","Cái áo này rất rẻ."],
+["贵","guì","đắt","这个手机太贵了。","Zhège shǒujī tài guì le.","Cái điện thoại này quá đắt."],
+["买东西","mǎi dōngxi","mua đồ","我们去买东西吧。","Wǒmen qù mǎi dōngxi ba.","Chúng ta đi mua đồ đi."],
+["超市","chāoshì","siêu thị","妈妈在超市买菜。","Māma zài chāoshì mǎi cài.","Mẹ mua rau ở siêu thị."],
+["衣服","yīfu","quần áo","这件衣服很好看。","Zhè jiàn yīfu hěn hǎokàn.","Cái áo này rất đẹp."],
+["鞋","xié","giày","我想买一双鞋。","Wǒ xiǎng mǎi yì shuāng xié.","Tôi muốn mua một đôi giày."],
+["颜色","yánsè","màu sắc","你喜欢什么颜色？","Nǐ xǐhuan shénme yánsè?","Bạn thích màu gì?"],
+["大","dà","to","这件衣服太大了。","Zhè jiàn yīfu tài dà le.","Cái áo này quá to."],
+["小","xiǎo","nhỏ","这双鞋有点小。","Zhè shuāng xié yǒudiǎn xiǎo.","Đôi giày này hơi nhỏ."],
+["试","shì","thử","我可以试一下吗？","Wǒ kěyǐ shì yíxià ma?","Tôi có thể thử một chút được không?"],
+["选择","xuǎnzé","lựa chọn","这里有很多选择。","Zhèlǐ yǒu hěn duō xuǎnzé.","Ở đây có rất nhiều lựa chọn."],
+["付钱","fùqián","trả tiền","我在这儿付钱。","Wǒ zài zhèr fùqián.","Tôi trả tiền ở đây."]
+]},
+{name:"Giao thông & Du lịch", words:[
+["坐","zuò","ngồi / đi (phương tiện)","我坐公共汽车上班。","Wǒ zuò gōnggòngqìchē shàngbān.","Tôi đi xe buýt đi làm."],
+["骑","qí","cưỡi / đi (xe đạp)","他骑自行车去学校。","Tā qí zìxíngchē qù xuéxiào.","Anh ấy đi xe đạp đến trường."],
+["公共汽车","gōnggòngqìchē","xe buýt","公共汽车来了。","Gōnggòngqìchē lái le.","Xe buýt đến rồi."],
+["地铁","dìtiě","tàu điện ngầm","坐地铁很方便。","Zuò dìtiě hěn fāngbiàn.","Đi tàu điện ngầm rất tiện."],
+["自行车","zìxíngchē","xe đạp","我有一辆新自行车。","Wǒ yǒu yí liàng xīn zìxíngchē.","Tôi có một chiếc xe đạp mới."],
+["机场","jīchǎng","sân bay","机场离这儿很远。","Jīchǎng lí zhèr hěn yuǎn.","Sân bay cách đây rất xa."],
+["旅游","lǚyóu","du lịch","我们暑假去旅游。","Wǒmen shǔjià qù lǚyóu.","Chúng tôi đi du lịch vào hè."],
+["护照","hùzhào","hộ chiếu","别忘了带护照。","Bié wàngle dài hùzhào.","Đừng quên mang hộ chiếu."],
+["行李","xíngli","hành lý","我的行李很重。","Wǒ de xíngli hěn zhòng.","Hành lý của tôi rất nặng."],
+["地图","dìtú","bản đồ","请给我看看地图。","Qǐng gěi wǒ kànkan dìtú.","Cho tôi xem bản đồ."],
+["远","yuǎn","xa","学校离我家很远。","Xuéxiào lí wǒ jiā hěn yuǎn.","Trường học cách nhà tôi rất xa."],
+["近","jìn","gần","超市离这儿很近。","Chāoshì lí zhèr hěn jìn.","Siêu thị cách đây rất gần."],
+["路","lù","đường","这条路很长。","Zhè tiáo lù hěn cháng.","Con đường này rất dài."],
+["城市","chéngshì","thành phố","河内是一个大城市。","Hénèi shì yí ge dà chéngshì.","Hà Nội là một thành phố lớn."],
+["国家","guójiā","quốc gia","越南是一个美丽的国家。","Yuènán shì yí ge měilì de guójiā.","Việt Nam là một quốc gia xinh đẹp."]
+]},
+{name:"Sở thích & Giải trí", words:[
+["唱歌","chànggē","hát","她唱歌唱得很好。","Tā chànggē chàng de hěn hǎo.","Cô ấy hát rất hay."],
+["跳舞","tiàowǔ","nhảy múa","我们一起跳舞吧。","Wǒmen yìqǐ tiàowǔ ba.","Chúng ta cùng nhảy múa đi."],
+["画画儿","huàhuàr","vẽ tranh","弟弟喜欢画画儿。","Dìdi xǐhuan huàhuàr.","Em trai thích vẽ tranh."],
+["运动","yùndòng","vận động thể thao","运动对身体很好。","Yùndòng duì shēntǐ hěn hǎo.","Vận động rất tốt cho cơ thể."],
+["游泳","yóuyǒng","bơi lội","我周末去游泳。","Wǒ zhōumò qù yóuyǒng.","Cuối tuần tôi đi bơi."],
+["踢足球","tī zúqiú","đá bóng","男孩们在踢足球。","Nánháimen zài tī zúqiú.","Các bạn nam đang đá bóng."],
+["打篮球","dǎ lánqiú","chơi bóng rổ","他很喜欢打篮球。","Tā hěn xǐhuan dǎ lánqiú.","Anh ấy rất thích chơi bóng rổ."],
+["音乐","yīnyuè","âm nhạc","我喜欢听音乐。","Wǒ xǐhuan tīng yīnyuè.","Tôi thích nghe nhạc."],
+["电影","diànyǐng","phim","我们去看电影吧。","Wǒmen qù kàn diànyǐng ba.","Chúng ta đi xem phim đi."],
+["电视","diànshì","tivi","晚上我看电视。","Wǎnshang wǒ kàn diànshì.","Buổi tối tôi xem tivi."],
+["爱好","àihào","sở thích","你的爱好是什么？","Nǐ de àihào shì shénme?","Sở thích của bạn là gì?"],
+["有意思","yǒu yìsi","thú vị","这本书很有意思。","Zhè běn shū hěn yǒu yìsi.","Quyển sách này rất thú vị."],
+["快乐","kuàilè","vui vẻ","祝你生日快乐！","Zhù nǐ shēngrì kuàilè!","Chúc bạn sinh nhật vui vẻ!"],
+["玩","wán","chơi","孩子们在外面玩。","Háizimen zài wàimiàn wán.","Các bé đang chơi ở ngoài."],
+["礼物","lǐwù","quà tặng","这是给你的礼物。","Zhè shì gěi nǐ de lǐwù.","Đây là quà tặng cho bạn."]
+]}
+],
+grammar:[
+{title:"了 — Hoàn thành / biến đổi", exp:"了 đặt sau động từ để chỉ hành động đã hoàn thành, hoặc cuối câu để chỉ sự thay đổi.", ex:"我吃了饭。(Wǒ chīle fàn.) - Tôi đã ăn cơm rồi."},
+{title:"在 + Động từ — Đang làm gì", exp:"在 trước động từ diễn tả hành động đang diễn ra.", ex:"我在看书。(Wǒ zài kàn shū.) - Tôi đang xem sách."},
+{title:"正在...呢 — Đang...", exp:"Nhấn mạnh hành động đang xảy ra ngay lúc nói.", ex:"他正在睡觉呢。(Tā zhèngzài shuìjiào ne.) - Anh ấy đang ngủ đấy."},
+{title:"比 — So sánh hơn", exp:"A + 比 + B + tính từ: A hơn B về mặt gì đó.", ex:"今天比昨天热。(Jīntiān bǐ zuótiān rè.) - Hôm nay nóng hơn hôm qua."},
+{title:"从...到... — Từ...đến...", exp:"Diễn tả khoảng thời gian hoặc không gian.", ex:"我从八点到十点上课。(Wǒ cóng bā diǎn dào shí diǎn shàngkè.) - Tôi học từ 8 đến 10 giờ."},
+{title:"因为...所以... — Vì...nên...", exp:"Diễn tả quan hệ nhân quả.", ex:"因为下雨，所以我们不去。(Yīnwèi xiàyǔ, suǒyǐ wǒmen bú qù.) - Vì trời mưa nên chúng tôi không đi."},
+{title:"虽然...但是... — Mặc dù...nhưng...", exp:"Diễn tả sự tương phản.", ex:"虽然很累，但是我很高兴。(Suīrán hěn lèi, dànshì wǒ hěn gāoxìng.) - Dù mệt nhưng tôi rất vui."},
+{title:"又...又... — Vừa...vừa...", exp:"Liệt kê hai đặc điểm cùng tồn tại.", ex:"这个菜又好吃又便宜。(Zhège cài yòu hǎochī yòu piányi.) - Món này vừa ngon vừa rẻ."},
+{title:"一边...一边... — Vừa...vừa (làm)", exp:"Hai hành động diễn ra đồng thời.", ex:"我一边吃饭一边看电视。(Wǒ yìbiān chīfàn yìbiān kàn diànshì.) - Tôi vừa ăn cơm vừa xem tivi."},
+{title:"把 — Câu chữ Bả", exp:"Chủ ngữ + 把 + tân ngữ + động từ: nhấn mạnh kết quả tác động lên tân ngữ.", ex:"我把书放在桌子上。(Wǒ bǎ shū fàng zài zhuōzi shàng.) - Tôi đặt sách lên bàn."},
+{title:"被 — Câu bị động", exp:"Chủ ngữ (bị tác động) + 被 + tác nhân + động từ.", ex:"杯子被打破了。(Bēizi bèi dǎpò le.) - Cái cốc bị vỡ rồi."},
+{title:"得 — Bổ ngữ trình độ", exp:"Động từ + 得 + tính từ để miêu tả mức độ của hành động.", ex:"他跑得很快。(Tā pǎo de hěn kuài.) - Anh ấy chạy rất nhanh."},
+{title:"越来越 — Ngày càng...", exp:"Diễn tả sự thay đổi tăng dần theo thời gian.", ex:"天气越来越冷。(Tiānqì yuè lái yuè lěng.) - Thời tiết ngày càng lạnh."},
+{title:"只有...才... — Chỉ có...mới...", exp:"Điều kiện duy nhất để đạt kết quả.", ex:"只有努力，才能成功。(Zhǐyǒu nǔlì, cáinéng chénggōng.) - Chỉ có nỗ lực mới có thể thành công."},
+{title:"应该 — Nên", exp:"应该 + động từ diễn tả điều nên làm.", ex:"你应该多休息。(Nǐ yīnggāi duō xiūxi.) - Bạn nên nghỉ ngơi nhiều hơn."}
+],
+grammarQuiz:[
+{q:"我___饭了。(Tôi đã ăn cơm rồi.)",opts:["吃","吃了","在吃","了吃"],a:1},
+{q:"他___看书。(Anh ấy đang xem sách.)",opts:["了","在","比","得"],a:1},
+{q:"今天___昨天热。(Hôm nay nóng hơn hôm qua.)",opts:["比","从","被","把"],a:0},
+{q:"我___八点___十点上课。(Từ 8 đến 10 giờ.)",opts:["从/到","比/和","把/被","在/呢"],a:0},
+{q:"___下雨，___我们不去。(Vì mưa nên không đi.)",opts:["因为/所以","虽然/但是","只有/才","越/越"],a:0},
+{q:"___很累，___我很高兴。(Dù mệt nhưng vui.)",opts:["因为/所以","虽然/但是","如果/就","不但/而且"],a:1},
+{q:"这个菜___好吃___便宜。(Vừa ngon vừa rẻ.)",opts:["又/又","一边/一边","越/越","从/到"],a:0},
+{q:"我___吃饭___看电视。(Vừa ăn vừa xem tivi.)",opts:["又/又","一边/一边","不但/而且","只有/才"],a:1},
+{q:"我___书放在桌子上。(Tôi đặt sách lên bàn - câu chữ 把.)",opts:["把","被","比","在"],a:0},
+{q:"杯子___打破了。(Cái cốc bị vỡ - bị động.)",opts:["把","被","比","在"],a:1},
+{q:"他跑___很快。(Anh ấy chạy rất nhanh.)",opts:["了","得","的","地"],a:1},
+{q:"天气越来越___。(Thời tiết ngày càng lạnh.)",opts:["冷了","冷","很冷","太冷"],a:1},
+{q:"___努力，才能成功。(Chỉ có nỗ lực mới thành công.)",opts:["只有","因为","虽然","如果"],a:0},
+{q:"你___多休息。(Bạn nên nghỉ ngơi nhiều hơn.)",opts:["应该","可以","会","想"],a:0},
+{q:"这个___多少钱？(Cái này bao nhiêu tiền?)",opts:["多少钱","几个","什么","怎么"],a:0},
+{q:"这件衣服太___了。(Cái áo này quá đắt.)",opts:["贵","便宜","大","小"],a:0},
+{q:"我___公共汽车上班。(Tôi đi xe buýt đi làm.)",opts:["坐","骑","走","开"],a:0},
+{q:"他___自行车去学校。(Anh ấy đi xe đạp đến trường.)",opts:["坐","骑","走","开"],a:1},
+{q:"我的___很疼。(Đầu tôi rất đau.)",opts:["头","脚","手","嘴"],a:0},
+{q:"孩子___了。(Đứa bé bị sốt.)",opts:["发烧","咳嗽","检查","生病"],a:0}
+],
+dialogues:{
+"Mua sắm & Tiền bạc":[
+{title:"Đi mua giày",lines:[
+["A","请问，这双鞋多少钱？","Qǐngwèn, zhè shuāng xié duōshao qián?","Xin hỏi, đôi giày này bao nhiêu tiền?"],
+["B","这双鞋两百块。","Zhè shuāng xié liǎng bǎi kuài.","Đôi giày này 200 đồng."],
+["A","有点儿贵，可以便宜一点吗？","Yǒudiǎnr guì, kěyǐ piányi yìdiǎn ma?","Hơi đắt, có thể bớt chút được không?"],
+["B","好的，一百八十块吧。","Hǎo de, yìbǎi bāshí kuài ba.","Được, 180 đồng nhé."]
+]}
+],
+"Sức khỏe & Cơ thể":[
+{title:"Đi khám bệnh",lines:[
+["A","你怎么了？","Nǐ zěnme le?","Bạn bị sao vậy?"],
+["B","我头疼，还有点儿发烧。","Wǒ tóu téng, hái yǒudiǎnr fāshāo.","Tôi đau đầu, còn hơi sốt."],
+["A","你应该去医院检查一下。","Nǐ yīnggāi qù yīyuàn jiǎnchá yíxià.","Bạn nên đi bệnh viện kiểm tra một chút."]
+]}
+]
+}
+},
+
+hsk3:{color:'hsk3',
+topics:[
+{name:"Cảm xúc & Tính cách", words:[
+["高兴","gāoxìng","vui","听到这个消息我很高兴。","Tīngdào zhège xiāoxi wǒ hěn gāoxìng.","Nghe tin này tôi rất vui."],
+["难过","nánguò","buồn","她看起来很难过。","Tā kànqǐlai hěn nánguò.","Cô ấy trông rất buồn."],
+["生气","shēngqì","tức giận","别生气了。","Bié shēngqì le.","Đừng tức giận nữa."],
+["害怕","hàipà","sợ hãi","我害怕黑暗。","Wǒ hàipà hēi'àn.","Tôi sợ bóng tối."],
+["担心","dānxīn","lo lắng","妈妈很担心我。","Māma hěn dānxīn wǒ.","Mẹ rất lo lắng cho tôi."],
+["紧张","jǐnzhāng","căng thẳng","考试前我很紧张。","Kǎoshì qián wǒ hěn jǐnzhāng.","Trước khi thi tôi rất căng thẳng."],
+["放心","fàngxīn","yên tâm","你放心吧。","Nǐ fàngxīn ba.","Bạn cứ yên tâm."],
+["认真","rènzhēn","nghiêm túc","他学习很认真。","Tā xuéxí hěn rènzhēn.","Anh ấy học rất nghiêm túc."],
+["聪明","cōngming","thông minh","这个孩子很聪明。","Zhège háizi hěn cōngming.","Đứa trẻ này rất thông minh."],
+["热情","rèqíng","nhiệt tình","老师对学生很热情。","Lǎoshī duì xuésheng hěn rèqíng.","Thầy giáo rất nhiệt tình với học sinh."],
+["可爱","kě'ài","đáng yêu","这只小猫很可爱。","Zhè zhī xiǎomāo hěn kě'ài.","Con mèo con này rất đáng yêu."],
+["诚实","chéngshí","thật thà","做人要诚实。","Zuòrén yào chéngshí.","Làm người phải thật thà."],
+["骄傲","jiāo'ào","tự hào / kiêu ngạo","妈妈为我感到骄傲。","Māma wèi wǒ gǎndào jiāo'ào.","Mẹ cảm thấy tự hào về tôi."],
+["性格","xìnggé","tính cách","她的性格很开朗。","Tā de xìnggé hěn kāilǎng.","Tính cách cô ấy rất cởi mở."],
+["感觉","gǎnjué","cảm giác","我感觉很舒服。","Wǒ gǎnjué hěn shūfu.","Tôi cảm thấy rất thoải mái."]
+]},
+{name:"Học tập nâng cao & Kỹ năng", words:[
+["复习","fùxí","ôn tập","考试前要复习。","Kǎoshì qián yào fùxí.","Trước khi thi phải ôn tập."],
+["预习","yùxí","chuẩn bị bài","请预习第五课。","Qǐng yùxí dì wǔ kè.","Hãy chuẩn bị bài số 5."],
+["考试","kǎoshì","thi cử","明天有考试。","Míngtiān yǒu kǎoshì.","Ngày mai có thi."],
+["成绩","chéngjì","thành tích","他的成绩很好。","Tā de chéngjì hěn hǎo.","Thành tích của anh ấy rất tốt."],
+["进步","jìnbù","tiến bộ","你进步了很多。","Nǐ jìnbùle hěn duō.","Bạn đã tiến bộ rất nhiều."],
+["提高","tígāo","nâng cao","我想提高我的汉语水平。","Wǒ xiǎng tígāo wǒ de Hànyǔ shuǐpíng.","Tôi muốn nâng cao trình độ tiếng Hán."],
+["练习","liànxí","luyện tập","多练习才能进步。","Duō liànxí cáinéng jìnbù.","Luyện tập nhiều mới có thể tiến bộ."],
+["解决","jiějué","giải quyết","这个问题很难解决。","Zhège wèntí hěn nán jiějué.","Vấn đề này rất khó giải quyết."],
+["方法","fāngfǎ","phương pháp","学习方法很重要。","Xuéxí fāngfǎ hěn zhòngyào.","Phương pháp học tập rất quan trọng."],
+["理解","lǐjiě","hiểu rõ","我理解你的意思。","Wǒ lǐjiě nǐ de yìsi.","Tôi hiểu ý của bạn."],
+["记住","jìzhu","ghi nhớ","请记住这个词。","Qǐng jìzhu zhège cí.","Hãy ghi nhớ từ này."],
+["忘记","wàngjì","quên","我忘记他的名字了。","Wǒ wàngjì tā de míngzi le.","Tôi đã quên tên anh ấy rồi."],
+["重要","zhòngyào","quan trọng","健康很重要。","Jiànkāng hěn zhòngyào.","Sức khỏe rất quan trọng."],
+["优秀","yōuxiù","xuất sắc","她是一个优秀的学生。","Tā shì yí ge yōuxiù de xuésheng.","Cô ấy là một học sinh xuất sắc."],
+["继续","jìxù","tiếp tục","请继续努力。","Qǐng jìxù nǔlì.","Hãy tiếp tục nỗ lực."]
+]},
+{name:"Xã hội & Quan hệ", words:[
+["关系","guānxi","mối quan hệ","我们的关系很好。","Wǒmen de guānxi hěn hǎo.","Mối quan hệ của chúng tôi rất tốt."],
+["互相","hùxiāng","lẫn nhau","我们应该互相帮助。","Wǒmen yīnggāi hùxiāng bāngzhù.","Chúng ta nên giúp đỡ lẫn nhau."],
+["帮助","bāngzhù","giúp đỡ","谢谢你的帮助。","Xièxie nǐ de bāngzhù.","Cảm ơn sự giúp đỡ của bạn."],
+["礼貌","lǐmào","lịch sự","孩子要有礼貌。","Háizi yào yǒu lǐmào.","Trẻ em cần lịch sự."],
+["尊重","zūnzhòng","tôn trọng","我们要尊重老师。","Wǒmen yào zūnzhòng lǎoshī.","Chúng ta phải tôn trọng thầy cô."],
+["友谊","yǒuyì","tình bạn","友谊很重要。","Yǒuyì hěn zhòngyào.","Tình bạn rất quan trọng."],
+["邻居","línjū","hàng xóm","我的邻居很友好。","Wǒ de línjū hěn yǒuhǎo.","Hàng xóm của tôi rất thân thiện."],
+["同事","tóngshì","đồng nghiệp","他是我的同事。","Tā shì wǒ de tóngshì.","Anh ấy là đồng nghiệp của tôi."],
+["社会","shèhuì","xã hội","这是一个大问题，关系到社会。","Zhè shì yí ge dà wèntí, guānxì dào shèhuì.","Đây là vấn đề lớn, liên quan đến xã hội."],
+["文化","wénhuà","văn hóa","中国文化很有意思。","Zhōngguó wénhuà hěn yǒu yìsi.","Văn hóa Trung Quốc rất thú vị."],
+["习惯","xíguàn","thói quen","早睡早起是好习惯。","Zǎo shuì zǎo qǐ shì hǎo xíguàn.","Ngủ sớm dậy sớm là thói quen tốt."],
+["活动","huódòng","hoạt động","学校有很多活动。","Xuéxiào yǒu hěn duō huódòng.","Trường học có rất nhiều hoạt động."],
+["参加","cānjiā","tham gia","我想参加这个活动。","Wǒ xiǎng cānjiā zhège huódòng.","Tôi muốn tham gia hoạt động này."],
+["聚会","jùhuì","buổi họp mặt","周末我们有一个聚会。","Zhōumò wǒmen yǒu yí ge jùhuì.","Cuối tuần chúng tôi có buổi họp mặt."],
+["联系","liánxì","liên hệ","请随时联系我。","Qǐng suíshí liánxì wǒ.","Hãy liên hệ tôi bất cứ lúc nào."]
+]},
+{name:"Công nghệ & Truyền thông", words:[
+["电脑","diànnǎo","máy tính","我用电脑学习。","Wǒ yòng diànnǎo xuéxí.","Tôi dùng máy tính để học."],
+["手机","shǒujī","điện thoại di động","我的手机坏了。","Wǒ de shǒujī huài le.","Điện thoại của tôi bị hỏng rồi."],
+["网络","wǎngluò","mạng internet","网络太慢了。","Wǎngluò tài màn le.","Mạng chậm quá."],
+["上网","shàngwǎng","lên mạng","晚上我喜欢上网。","Wǎnshang wǒ xǐhuan shàngwǎng.","Buổi tối tôi thích lên mạng."],
+["发短信","fā duǎnxìn","nhắn tin","我给他发了短信。","Wǒ gěi tā fāle duǎnxìn.","Tôi đã nhắn tin cho anh ấy."],
+["视频","shìpín","video","我们看了一个视频。","Wǒmen kànle yí ge shìpín.","Chúng tôi đã xem một video."],
+["照片","zhàopiàn","ảnh chụp","这张照片很美。","Zhè zhāng zhàopiàn hěn měi.","Bức ảnh này rất đẹp."],
+["照相机","zhàoxiàngjī","máy ảnh","他买了一台新照相机。","Tā mǎile yì tái xīn zhàoxiàngjī.","Anh ấy đã mua một chiếc máy ảnh mới."],
+["软件","ruǎnjiàn","phần mềm","这个软件很好用。","Zhège ruǎnjiàn hěn hǎoyòng.","Phần mềm này rất dễ dùng."],
+["密码","mìmǎ","mật khẩu","我忘记密码了。","Wǒ wàngjì mìmǎ le.","Tôi quên mật khẩu rồi."],
+["下载","xiàzài","tải xuống","请下载这个软件。","Qǐng xiàzài zhège ruǎnjiàn.","Hãy tải xuống phần mềm này."],
+["发展","fāzhǎn","phát triển","科技发展得很快。","Kējì fāzhǎn de hěn kuài.","Khoa học kỹ thuật phát triển rất nhanh."],
+["方便","fāngbiàn","tiện lợi","手机让生活更方便。","Shǒujī ràng shēnghuó gèng fāngbiàn.","Điện thoại làm cuộc sống tiện lợi hơn."],
+["科学","kēxué","khoa học","他喜欢科学。","Tā xǐhuan kēxué.","Anh ấy thích khoa học."],
+["技术","jìshù","kỹ thuật","这是新技术。","Zhè shì xīn jìshù.","Đây là kỹ thuật mới."]
+]},
+{name:"Thiên nhiên & Môi trường", words:[
+["环境","huánjìng","môi trường","保护环境很重要。","Bǎohù huánjìng hěn zhòngyào.","Bảo vệ môi trường rất quan trọng."],
+["天空","tiānkōng","bầu trời","今天的天空很蓝。","Jīntiān de tiānkōng hěn lán.","Bầu trời hôm nay rất xanh."],
+["森林","sēnlín","rừng","这里有一片大森林。","Zhèlǐ yǒu yí piàn dà sēnlín.","Nơi đây có một khu rừng lớn."],
+["河","hé","sông","一条河从村子旁边流过。","Yì tiáo hé cóng cūnzi pángbiān liúguò.","Một con sông chảy qua cạnh làng."],
+["山","shān","núi","这座山很高。","Zhè zuò shān hěn gāo.","Ngọn núi này rất cao."],
+["海","hǎi","biển","夏天我们去海边玩。","Xiàtiān wǒmen qù hǎibiān wán.","Mùa hè chúng tôi đi biển chơi."],
+["空气","kōngqì","không khí","这里的空气很新鲜。","Zhèlǐ de kōngqì hěn xīnxiān.","Không khí ở đây rất trong lành."],
+["污染","wūrǎn","ô nhiễm","污染对健康不好。","Wūrǎn duì jiànkāng bù hǎo.","Ô nhiễm không tốt cho sức khỏe."],
+["保护","bǎohù","bảo vệ","我们要保护动物。","Wǒmen yào bǎohù dòngwù.","Chúng ta phải bảo vệ động vật."],
+["植物","zhíwù","thực vật","这种植物很少见。","Zhè zhǒng zhíwù hěn shǎojiàn.","Loài thực vật này rất hiếm gặp."],
+["动物","dòngwù","động vật","森林里有很多动物。","Sēnlín lǐ yǒu hěn duō dòngwù.","Trong rừng có rất nhiều động vật."],
+["阳光","yángguāng","ánh nắng","今天阳光很好。","Jīntiān yángguāng hěn hǎo.","Hôm nay ánh nắng rất đẹp."],
+["干净","gānjìng","sạch sẽ","保持环境干净。","Bǎochí huánjìng gānjìng.","Giữ môi trường sạch sẽ."],
+["自然","zìrán","tự nhiên","大自然很美。","Dà zìrán hěn měi.","Thiên nhiên rất đẹp."],
+["地球","dìqiú","trái đất","我们只有一个地球。","Wǒmen zhǐyǒu yí ge dìqiú.","Chúng ta chỉ có một trái đất."]
+]},
+{name:"Kế hoạch & Tương lai", words:[
+["计划","jìhuà","kế hoạch","我有一个学习计划。","Wǒ yǒu yí ge xuéxí jìhuà.","Tôi có một kế hoạch học tập."],
+["打算","dǎsuàn","dự định","你打算做什么？","Nǐ dǎsuàn zuò shénme?","Bạn dự định làm gì?"],
+["决定","juédìng","quyết định","我决定去中国留学。","Wǒ juédìng qù Zhōngguó liúxué.","Tôi quyết định đi Trung Quốc du học."],
+["希望","xīwàng","hy vọng","我希望你成功。","Wǒ xīwàng nǐ chénggōng.","Tôi hy vọng bạn thành công."],
+["梦想","mèngxiǎng","ước mơ","我的梦想是当医生。","Wǒ de mèngxiǎng shì dāng yīshēng.","Ước mơ của tôi là trở thành bác sĩ."],
+["未来","wèilái","tương lai","未来会更好。","Wèilái huì gèng hǎo.","Tương lai sẽ tốt đẹp hơn."],
+["机会","jīhuì","cơ hội","这是一个好机会。","Zhè shì yí ge hǎo jīhuì.","Đây là một cơ hội tốt."],
+["目标","mùbiāo","mục tiêu","我的目标是提高汉语水平。","Wǒ de mùbiāo shì tígāo Hànyǔ shuǐpíng.","Mục tiêu của tôi là nâng cao trình độ tiếng Hán."],
+["成功","chénggōng","thành công","努力才能成功。","Nǔlì cáinéng chénggōng.","Nỗ lực mới có thể thành công."],
+["坚持","jiānchí","kiên trì","学习要坚持。","Xuéxí yào jiānchí.","Học tập cần phải kiên trì."],
+["变化","biànhuà","thay đổi","这个城市变化很大。","Zhège chéngshì biànhuà hěn dà.","Thành phố này thay đổi rất nhiều."],
+["可能","kěnéng","có thể","明天可能下雨。","Míngtiān kěnéng xiàyǔ.","Ngày mai có thể mưa."],
+["应该","yīnggāi","nên","你应该早点睡觉。","Nǐ yīnggāi zǎodiǎn shuìjiào.","Bạn nên đi ngủ sớm hơn."],
+["一定","yídìng","nhất định","你一定会成功的。","Nǐ yídìng huì chénggōng de.","Bạn nhất định sẽ thành công."],
+["选择","xuǎnzé","lựa chọn","人生充满选择。","Rénshēng chōngmǎn xuǎnzé.","Cuộc sống đầy những lựa chọn."]
+]}
+],
+grammar:[
+{title:"是...的 — Nhấn mạnh thời gian/cách thức/nơi chốn", exp:"Dùng để nhấn mạnh một chi tiết của việc đã xảy ra rồi (khi nào, ở đâu, bằng cách nào).", ex:"我是昨天来的。(Wǒ shì zuótiān lái de.) - Tôi đến (là) hôm qua đấy."},
+{title:"把 — Nâng cao", exp:"Nhấn mạnh kết quả xử lý một tân ngữ cụ thể.", ex:"请把门关上。(Qǐng bǎ mén guānshàng.) - Hãy đóng cửa lại."},
+{title:"被 — Bị động nâng cao", exp:"Diễn tả chủ ngữ chịu tác động từ ai/việc gì.", ex:"他被老师批评了。(Tā bèi lǎoshī pīpíng le.) - Cậu ấy bị thầy phê bình."},
+{title:"除了...以外 — Ngoài...ra", exp:"Loại trừ hoặc bổ sung.", ex:"除了汉语以外，我还学英语。(Chúle Hànyǔ yǐwài, wǒ hái xué Yīngyǔ.) - Ngoài tiếng Hán, tôi còn học tiếng Anh."},
+{title:"不但...而且... — Không những...mà còn...", exp:"Bổ sung tăng tiến.", ex:"她不但聪明，而且努力。(Tā búdàn cōngming, érqiě nǔlì.) - Cô ấy không những thông minh mà còn chăm chỉ."},
+{title:"一...就... — Vừa...là...", exp:"Hai hành động nối tiếp ngay lập tức.", ex:"他一到家就睡觉了。(Tā yí dào jiā jiù shuìjiào le.) - Anh ấy vừa về nhà là đi ngủ ngay."},
+{title:"只要...就... — Chỉ cần...là...", exp:"Điều kiện đủ để có kết quả.", ex:"只要努力，就能进步。(Zhǐyào nǔlì, jiù néng jìnbù.) - Chỉ cần nỗ lực là có thể tiến bộ."},
+{title:"尽管...但是... — Dù rằng...nhưng...", exp:"Nhượng bộ mạnh hơn 虽然.", ex:"尽管很难，但是他没有放弃。(Jǐnguǎn hěn nán, dànshì tā méiyǒu fàngqì.) - Dù rất khó nhưng anh ấy không bỏ cuộc."},
+{title:"连...都/也... — Ngay cả...cũng...", exp:"Nhấn mạnh trường hợp cực đoan.", ex:"他连饭都忘了吃。(Tā lián fàn dōu wàngle chī.) - Anh ấy ngay cả cơm cũng quên ăn."},
+{title:"越...越... — Càng...càng...", exp:"Hai vế tăng cùng chiều.", ex:"你越练习，越进步。(Nǐ yuè liànxí, yuè jìnbù.) - Bạn càng luyện tập càng tiến bộ."},
+{title:"无论...都... — Dù...cũng...", exp:"Điều kiện bất kể thế nào.", ex:"无论多难，我都要坚持。(Wúlùn duō nán, wǒ dōu yào jiānchí.) - Dù khó thế nào tôi cũng phải kiên trì."},
+{title:"通过 — Thông qua", exp:"Diễn tả phương thức đạt được điều gì.", ex:"通过练习，我提高了汉语水平。(Tōngguò liànxí, wǒ tígāole Hànyǔ shuǐpíng.) - Thông qua luyện tập, tôi đã nâng cao trình độ tiếng Hán."},
+{title:"对...来说 — Đối với...mà nói", exp:"Nêu quan điểm/góc nhìn.", ex:"对我来说，健康最重要。(Duì wǒ lái shuō, jiànkāng zuì zhòngyào.) - Đối với tôi, sức khỏe là quan trọng nhất."},
+{title:"由于 — Do bởi", exp:"Nguyên nhân (trang trọng hơn 因为).", ex:"由于下雨，比赛取消了。(Yóuyú xiàyǔ, bǐsài qǔxiāo le.) - Do trời mưa, trận đấu bị hủy."},
+{title:"而且 — Hơn nữa", exp:"Bổ sung thêm thông tin.", ex:"这个地方很美，而且很安静。(Zhège dìfang hěn měi, érqiě hěn ānjìng.) - Nơi này rất đẹp, hơn nữa còn rất yên tĩnh."}
+],
+grammarQuiz:[
+{q:"我___昨天来___。(Tôi đến là hôm qua đấy - nhấn mạnh.)",opts:["是/的","把/了","被/的","从/到"],a:0},
+{q:"请___门关上。(Hãy đóng cửa lại.)",opts:["把","被","比","在"],a:0},
+{q:"他___老师批评了。(Cậu ấy bị thầy phê bình.)",opts:["把","被","比","在"],a:1},
+{q:"___汉语___，我还学英语。(Ngoài tiếng Hán ra...)",opts:["除了/以外","不但/而且","只要/就","连/都"],a:0},
+{q:"她___聪明，___努力。(Không những...mà còn...)",opts:["除了/以外","不但/而且","虽然/但是","无论/都"],a:1},
+{q:"他___到家___睡觉了。(Vừa về nhà là ngủ ngay.)",opts:["一/就","只要/就","越/越","连/都"],a:0},
+{q:"___努力，___能进步。(Chỉ cần nỗ lực là tiến bộ.)",opts:["一/就","只要/就","尽管/但是","由于/所以"],a:1},
+{q:"___很难，___他没有放弃。(Dù rất khó nhưng không bỏ cuộc.)",opts:["虽然/但是","尽管/但是","因为/所以","只要/才"],a:1},
+{q:"他___饭___忘了吃。(Ngay cả cơm cũng quên ăn.)",opts:["连/都","除了/以外","一/就","越/越"],a:0},
+{q:"你___练习，___进步。(Càng luyện tập càng tiến bộ.)",opts:["越/越","连/都","一/就","无论/都"],a:0},
+{q:"___多难，我___要坚持。(Dù khó thế nào cũng kiên trì.)",opts:["无论/都","只要/就","连/也","除了/以外"],a:0},
+{q:"___练习，我提高了汉语水平。(Thông qua luyện tập.)",opts:["通过","对于","由于","关于"],a:0},
+{q:"___我来说，健康最重要。(Đối với tôi mà nói.)",opts:["对","通过","由于","关于"],a:0},
+{q:"___下雨，比赛取消了。(Do trời mưa nên hủy trận đấu.)",opts:["由于","对于","通过","关于"],a:0},
+{q:"这个地方很美，___很安静。(Hơn nữa còn yên tĩnh.)",opts:["而且","但是","所以","因为"],a:0},
+{q:"我的___是当医生。(Ước mơ của tôi.)",opts:["梦想","计划","打算","希望"],a:0},
+{q:"你___做什么？(Bạn dự định làm gì?)",opts:["打算","希望","决定","目标"],a:0},
+{q:"努力才能___。(Nỗ lực mới thành công.)",opts:["成功","坚持","变化","可能"],a:0},
+{q:"学习要___。(Học tập cần kiên trì.)",opts:["坚持","成功","变化","可能"],a:0},
+{q:"手机让生活更___。(Điện thoại làm cuộc sống tiện lợi hơn.)",opts:["方便","科学","技术","发展"],a:0}
+],
+dialogues:{
+"Kế hoạch & Tương lai":[
+{title:"Nói về ước mơ",lines:[
+["A","你的梦想是什么？","Nǐ de mèngxiǎng shì shénme?","Ước mơ của bạn là gì?"],
+["B","我的梦想是当一名医生，帮助更多人。","Wǒ de mèngxiǎng shì dāng yì míng yīshēng, bāngzhù gèng duō rén.","Ước mơ của tôi là trở thành bác sĩ, giúp đỡ nhiều người hơn."],
+["A","为了这个目标，你有什么计划？","Wèile zhège mùbiāo, nǐ yǒu shénme jìhuà?","Để đạt mục tiêu đó, bạn có kế hoạch gì?"],
+["B","我打算每天认真学习，一定要坚持下去。","Wǒ dǎsuàn měitiān rènzhēn xuéxí, yídìng yào jiānchí xiàqù.","Tôi dự định mỗi ngày học tập nghiêm túc, nhất định phải kiên trì."]
+]}
+],
+"Công nghệ & Truyền thông":[
+{title:"Vấn đề với điện thoại",lines:[
+["A","我的手机坏了，怎么办？","Wǒ de shǒujī huài le, zěnme bàn?","Điện thoại của tôi hỏng rồi, làm sao đây?"],
+["B","别担心，我们去修理店看看。","Bié dānxīn, wǒmen qù xiūlǐdiàn kànkan.","Đừng lo, chúng ta đi tiệm sửa xem sao."]
+]}
+]
+}
+}
+};
+
+/* ============================================================
+   STATE + PERSISTENCE
+   ============================================================ */
+const STORE_KEY = "panda_minhtue_v1";
+function loadState(){
+  try{
+    const raw = localStorage.getItem(STORE_KEY);
+    if(raw) return JSON.parse(raw);
+  }catch(e){}
+  return {
+    scores:{hsk1:0,hsk2:0,hsk3:0},
+    streak:0, lastActiveDate:null,
+    mastery:{}, // key: level|topic -> {correct,total}
+    showPinyin:true, showMeaning:true
+  };
+}
+let STATE = loadState();
+
+function saveState(){
+  try{ localStorage.setItem(STORE_KEY, JSON.stringify(STATE)); }catch(e){}
+}
+
+function todayStr(){ return new Date().toISOString().slice(0,10); }
+
+function bumpStreak(){
+  const today = todayStr();
+  if(STATE.lastActiveDate === today) return;
+  const y = new Date(); y.setDate(y.getDate()-1);
+  const yesterday = y.toISOString().slice(0,10);
+  if(STATE.lastActiveDate === yesterday){ STATE.streak += 1; }
+  else { STATE.streak = 1; }
+  STATE.lastActiveDate = today;
+  saveState();
+}
+bumpStreak();
+
+/* ============================================================
+   UI STATE
+   ============================================================ */
+let curLevel = "hsk1";
+let curSection = "vocab";
+let curTopicIdx = 0;
+
+const LEVEL_LABEL = {hsk1:"HSK1", hsk2:"HSK2", hsk3:"HSK3"};
+
+function speak(text){
+  if(!('speechSynthesis' in window)) return;
+  const u = new SpeechSynthesisUtterance(text);
+  u.lang = 'zh-CN'; u.rate = 0.85;
+  window.speechSynthesis.cancel();
+  window.speechSynthesis.speak(u);
+}
+
+function praise(good){
+  const el = document.getElementById('praiseToast');
+  el.className = 'praise-toast show ' + (good?'good':'bad');
+  el.innerHTML = good
+    ? '🐼🎉 <span>Minh Tuệ thật tuyệt vời!</span>'
+    : '🐼💪 <span>Minh Tuệ cố gắng ôn lại chỗ này và ghi nhớ nó nha!</span>';
+  clearTimeout(window._praiseTimer);
+  window._praiseTimer = setTimeout(()=>{ el.className='praise-toast'; }, 2200);
+}
+
+function addScore(level, pts){
+  STATE.scores[level] = (STATE.scores[level]||0) + pts;
+  saveState();
+  renderTopBar();
+}
+
+function recordMastery(level, topicName, correct){
+  const key = level+"|"+topicName;
+  if(!STATE.mastery[key]) STATE.mastery[key] = {correct:0,total:0};
+  STATE.mastery[key].total += 1;
+  if(correct) STATE.mastery[key].correct += 1;
+  saveState();
+}
+
+/* ============================================================
+   RENDER: top bar
+   ============================================================ */
+function renderTopBar(){
+  document.getElementById('streakCount').textContent = STATE.streak;
+  document.getElementById('score-hsk1').textContent = (STATE.scores.hsk1||0)+" điểm";
+  document.getElementById('score-hsk2').textContent = (STATE.scores.hsk2||0)+" điểm";
+  document.getElementById('score-hsk3').textContent = (STATE.scores.hsk3||0)+" điểm";
+  document.querySelectorAll('.level-tab').forEach(b=>{
+    b.classList.toggle('active', b.dataset.lvl===curLevel);
+  });
+  document.documentElement.style.setProperty('--accent', getComputedStyle(document.documentElement).getPropertyValue('--'+curLevel));
+}
+
+document.querySelectorAll('.level-tab').forEach(btn=>{
+  btn.addEventListener('click', ()=>{
+    curLevel = btn.dataset.lvl; curTopicIdx = 0;
+    renderTopBar(); renderAll();
+  });
+});
+document.querySelectorAll('.section-nav button').forEach(btn=>{
+  btn.addEventListener('click', ()=>{
+    document.querySelectorAll('.section-nav button').forEach(b=>b.classList.remove('active'));
+    btn.classList.add('active');
+    curSection = btn.dataset.sec; curTopicIdx = 0;
+    renderAll();
+  });
+});
+
+document.getElementById('pinyinToggle').addEventListener('click', function(){
+  STATE.showPinyin = !STATE.showPinyin; saveState();
+  this.querySelector('.switch').classList.toggle('on', STATE.showPinyin);
+  renderAll();
+});
+document.getElementById('meaningToggle').addEventListener('click', function(){
+  STATE.showMeaning = !STATE.showMeaning; saveState();
+  this.querySelector('.switch').classList.toggle('on', STATE.showMeaning);
+  renderAll();
+});
+
+/* ============================================================
+   RENDER: topic selector (for vocab / fill / order / dialogue)
+   ============================================================ */
+function renderTopicSelector(){
+  const area = document.getElementById('topicArea');
+  if(curSection==='grammar'){ area.innerHTML=''; return; }
+  const topics = DATA[curLevel].topics;
+  let html = '<div class="topic-grid">';
+  topics.forEach((t,i)=>{
+    const key = curLevel+"|"+t.name;
+    const m = STATE.mastery[key];
+    const pct = m && m.total ? Math.round(100*m.correct/m.total) : null;
+    html += `<button class="topic-card ${i===curTopicIdx?'active':''}" data-idx="${i}">
+      <b>${t.name}</b><span>${t.words.length} từ</span>
+      ${pct!==null?`<span class="mastery">${pct}%</span>`:''}
+      </button>`;
+  });
+  html += '</div>';
+  area.innerHTML = html;
+  area.querySelectorAll('.topic-card').forEach(c=>{
+    c.addEventListener('click', ()=>{ curTopicIdx = parseInt(c.dataset.idx); renderAll(); });
+  });
+}
+
+/* ============================================================
+   RENDER: main panel dispatch
+   ============================================================ */
+function renderAll(){
+  renderTopBar();
+  renderTopicSelector();
+  const panel = document.getElementById('mainPanel');
+  panel.innerHTML = '';
+  if(curSection==='vocab') renderVocab(panel);
+  else if(curSection==='grammar') renderGrammar(panel);
+  else if(curSection==='fill') renderFill(panel);
+  else if(curSection==='order') renderOrder(panel);
+  else if(curSection==='dialogue') renderDialogue(panel);
+}
+
+/* ---- VOCAB LIST + quiz ---- */
+function renderVocab(panel){
+  const lvl = DATA[curLevel]; const topic = lvl.topics[curTopicIdx];
+  const speakClass = curLevel==='hsk2'?'b2':(curLevel==='hsk3'?'b3':'');
+  let html = `<div class="panel"><h3 class="section-title">📚 ${topic.name}</h3>`;
+  topic.words.forEach((w,i)=>{
+    html += `<div class="word-card">
+      <button class="speak-btn ${speakClass}" onclick="speak('${w[0]}')">🔊</button>
+      <div class="word-info">
+        <div class="word-hanzi" style="display:inline-block;font-size:22px;">${w[0]}</div>
+        <div class="word-pinyin ${STATE.showPinyin?'':'hidden-note'}">${w[1]}</div>
+        <div class="word-meaning ${STATE.showMeaning?'':'hidden-note'}">${w[2]}</div>
+        <div class="word-example">${w[3]} <button class="small-btn" onclick="speak('${w[3]}')">🔊 câu</button><br>
+          <span class="${STATE.showPinyin?'':'hidden-note'}">${w[4]}</span> — <span class="${STATE.showMeaning?'':'hidden-note'}">${w[5]}</span>
+        </div>
+      </div>
+    </div>`;
+  });
+  html += `</div>
+    <button class="check-btn" onclick="startVocabQuiz()">📝 Làm bài kiểm tra từ vựng (${topic.words.length} từ)</button>`;
+  panel.innerHTML = html;
+}
+
+function startVocabQuiz(){
+  const topic = DATA[curLevel].topics[curTopicIdx];
+  const words = [...topic.words];
+  const questions = words.map(w=>{
+    const wrongPool = words.filter(x=>x[0]!==w[0]).sort(()=>Math.random()-0.5).slice(0,3);
+    const opts = [w[2], ...wrongPool.map(x=>x[2])].sort(()=>Math.random()-0.5);
+    return {hanzi:w[0], pinyin:w[1], answer:w[2], opts, correctIdx: opts.indexOf(w[2]), audio:w[0]};
+  }).sort(()=>Math.random()-0.5);
+  runQuiz(questions, topic.name, (q)=>{
+    return `<div class="word-hanzi" style="font-size:40px;margin-bottom:4px;">${q.hanzi} <button class="speak-btn" onclick="speak('${q.hanzi}')">🔊</button></div>
+      <div class="pinyin-hint ${STATE.showPinyin?'':'hidden-note'}">${q.pinyin}</div>`;
+  });
+}
+
+/* ---- GRAMMAR ---- */
+function renderGrammar(panel){
+  const lvl = DATA[curLevel];
+  let html = `<div class="panel"><h3 class="section-title">🧩 Ngữ pháp ${LEVEL_LABEL[curLevel]}</h3>`;
+  lvl.grammar.forEach(g=>{
+    html += `<div class="grammar-item">
+      <b>${g.title}</b>
+      <div>${g.exp}</div>
+      <div class="ex">Ví dụ: ${g.ex} <button class="small-btn" onclick="speak('${(g.ex.match(/[\u4e00-\u9fa5]+/g)||[]).join('')}')">🔊</button></div>
+    </div>`;
+  });
+  html += `</div><button class="check-btn" onclick="startGrammarQuiz()">📝 Làm bài kiểm tra ngữ pháp (${lvl.grammarQuiz.length} câu)</button>`;
+  panel.innerHTML = html;
+}
+
+function startGrammarQuiz(){
+  const bank = DATA[curLevel].grammarQuiz;
+  const questions = [...bank].sort(()=>Math.random()-0.5).map(item=>{
+    return {qtext:item.q, opts:item.opts, correctIdx:item.a};
+  });
+  runQuiz(questions, "Ngữ pháp "+LEVEL_LABEL[curLevel], (q)=>{
+    return `<div class="quiz-q">${q.qtext}</div>`;
+  }, true);
+}
+
+/* ---- FILL IN BLANK (derived from vocab example sentences) ---- */
+function renderFill(panel){
+  const topic = DATA[curLevel].topics[curTopicIdx];
+  panel.innerHTML = `<div class="panel"><h3 class="section-title">✏️ Điền từ - ${topic.name}</h3>
+    <div class="empty-note">Chọn từ đúng để hoàn thành câu, dựa trên các câu ví dụ của chủ đề này.</div></div>
+    <button class="check-btn" onclick="startFillQuiz()">▶️ Bắt đầu (${topic.words.length} câu)</button>`;
+}
+
+function startFillQuiz(){
+  const topic = DATA[curLevel].topics[curTopicIdx];
+  const words = topic.words;
+  const questions = words.map(w=>{
+    const sentence = w[3];
+    const blanked = sentence.replace(w[0], "___");
+    const wrongPool = words.filter(x=>x[0]!==w[0]).sort(()=>Math.random()-0.5).slice(0,3);
+    const opts = [w[0], ...wrongPool.map(x=>x[0])].sort(()=>Math.random()-0.5);
+    return {qtext:blanked, full:sentence, pinyin:w[4], meaning:w[5], opts, correctIdx:opts.indexOf(w[0])};
+  }).sort(()=>Math.random()-0.5);
+  runQuiz(questions, topic.name+" (điền từ)", (q)=>{
+    return `<div class="quiz-q">${q.qtext}
+      <span class="pinyin-hint ${STATE.showMeaning?'':'hidden-note'}" style="font-size:13px;color:#8a8a9a;">${q.meaning}</span>
+      <button class="speak-btn" style="margin-top:8px;" onclick="speak('${q.full}')">🔊</button></div>`;
+  });
+}
+
+/* ---- WORD ORDER (scramble) ---- */
+function renderOrder(panel){
+  const topic = DATA[curLevel].topics[curTopicIdx];
+  panel.innerHTML = `<div class="panel"><h3 class="section-title">🔀 Sắp xếp câu - ${topic.name}</h3>
+    <div class="empty-note">Sắp xếp các từ/chữ để tạo thành câu đúng, dựa trên câu ví dụ của chủ đề.</div></div>
+    <button class="check-btn" onclick="startOrderGame()">▶️ Bắt đầu (${topic.words.length} câu)</button>`;
+}
+
+function tokenizeZh(s){
+  // split Vietnamese-pinyin-free hanzi sentence into segments by punctuation, keep words whole via jieba-lite: split by common single-char + known multi-char tokens is complex;
+  // simplified: split into characters but merge using word list length matching
+  return s.replace(/[。！？，]/g,'').split('');
+}
+
+let orderState = null;
+function startOrderGame(){
+  const topic = DATA[curLevel].topics[curTopicIdx];
+  const sentences = topic.words.map(w=>({hanzi:w[3].replace(/[。！？，]/g,''), pinyin:w[4], meaning:w[5]}));
+  orderState = {list: sentences.sort(()=>Math.random()-0.5), idx:0, correctCount:0};
+  renderOrderQuestion();
+}
+
+function renderOrderQuestion(){
+  const panel = document.getElementById('mainPanel');
+  if(orderState.idx >= orderState.list.length){
+    const pct = Math.round(100*orderState.correctCount/orderState.list.length);
+    panel.innerHTML = `<div class="panel"><h3 class="section-title">🎉 Hoàn thành!</h3>
+      <p>Minh Tuệ đã đúng ${orderState.correctCount}/${orderState.list.length} câu (${pct}%).</p>
+      <button class="next-btn" onclick="renderAll()">Quay lại</button></div>`;
+    addScore(curLevel, orderState.correctCount*2);
+    return;
+  }
+  const cur = orderState.list[orderState.idx];
+  const chars = cur.hanzi.split('');
+  const shuffled = chars.map((c,i)=>({c,i})).sort(()=>Math.random()-0.5);
+  panel.innerHTML = `<div class="panel">
+    <div class="quiz-progress">Câu ${orderState.idx+1} / ${orderState.list.length}</div>
+    <p class="empty-note">Nhấn vào từng chữ theo đúng thứ tự để tạo câu:</p>
+    <div class="order-target" id="orderTarget"></div>
+    <div class="order-pool" id="orderPool"></div>
+    <div id="orderFeedback"></div>
+  </div>`;
+  const target = document.getElementById('orderTarget');
+  const pool = document.getElementById('orderPool');
+  let placed = [];
+  function renderTiles(){
+    pool.innerHTML='';
+    shuffled.forEach(t=>{
+      if(placed.includes(t.i)) return;
+      const btn = document.createElement('button');
+      btn.className='tile'; btn.textContent=t.c;
+      btn.onclick=()=>{ placed.push(t.i); renderTarget(); renderTiles(); };
+      pool.appendChild(btn);
+    });
+  }
+  function renderTarget(){
+    target.innerHTML='';
+    placed.forEach(i=>{
+      const btn = document.createElement('button');
+      btn.className='tile placed'; btn.textContent=chars[i];
+      btn.onclick=()=>{ placed = placed.filter(x=>x!==i); renderTarget(); renderTiles(); };
+      target.appendChild(btn);
+    });
+    if(placed.length===chars.length){
+      checkOrder();
+    }
+  }
+  function checkOrder(){
+    const answer = placed.join('');
+    const correct = answer === cur.hanzi;
+    orderState.correctCount += correct?1:0;
+    recordMastery(curLevel, DATA[curLevel].topics[curTopicIdx].name, correct);
+    praise(correct);
+    document.getElementById('orderFeedback').innerHTML = `<div class="feedback ${correct?'good':'bad'}">
+      ${correct? '✅ Chính xác!' : '❌ Chưa đúng. Câu đúng là: '+cur.hanzi}
+      <div style="font-weight:600;font-size:13px;margin-top:4px;">${STATE.showPinyin?cur.pinyin:''} ${STATE.showMeaning?' — '+cur.meaning:''}</div>
+    </div>
+    <button class="next-btn" onclick="orderState.idx++;renderOrderQuestion();">Câu tiếp theo ▶️</button>`;
+  }
+  renderTiles();
+}
+
+/* ---- DIALOGUES ---- */
+function renderDialogue(panel){
+  const lvl = DATA[curLevel]; const topic = lvl.topics[curTopicIdx];
+  const dset = (lvl.dialogues && lvl.dialogues[topic.name]) || [];
+  if(dset.length===0){
+    panel.innerHTML = `<div class="panel"><h3 class="section-title">💬 Hội thoại - ${topic.name}</h3>
+      <div class="empty-note">Chủ đề này chưa có hội thoại mẫu — mình có thể soạn thêm nếu bạn muốn mở rộng nhé.</div></div>`;
+    return;
+  }
+  let html = `<div class="panel"><h3 class="section-title">💬 Hội thoại - ${topic.name}</h3>`;
+  dset.forEach(d=>{
+    html += `<div style="margin-bottom:18px;"><b>${d.title}</b><div style="margin-top:8px;">`;
+    d.lines.forEach(l=>{
+      html += `<div class="dialogue-line">
+        <div class="dialogue-role">${l[0]}</div>
+        <div class="dialogue-bubble">
+          <div style="font-size:16px;font-weight:700;">${l[1]} <button class="small-btn" onclick="speak('${l[1]}')">🔊</button></div>
+          <div class="word-pinyin ${STATE.showPinyin?'':'hidden-note'}" style="font-size:13px;">${l[2]}</div>
+          <div class="word-meaning ${STATE.showMeaning?'':'hidden-note'}" style="font-size:13px;">${l[3]}</div>
+        </div>
+      </div>`;
+    });
+    html += `</div></div>`;
+  });
+  html += `</div>`;
+  panel.innerHTML = html;
+}
+
+/* ============================================================
+   GENERIC QUIZ RUNNER
+   ============================================================ */
+function runQuiz(questions, label, renderQuestionHtml, isGrammar){
+  const panel = document.getElementById('mainPanel');
+  let idx = 0, correctCount = 0;
+  function render(){
+    if(idx >= questions.length){
+      const pct = Math.round(100*correctCount/questions.length);
+      panel.innerHTML = `<div class="panel"><h3 class="section-title">🎉 Hoàn thành ${label}!</h3>
+        <p>Minh Tuệ đã đúng ${correctCount}/${questions.length} câu (${pct}%).</p>
+        <button class="next-btn" onclick="renderAll()">Quay lại</button></div>`;
+      addScore(curLevel, correctCount*2);
+      return;
+    }
+    const q = questions[idx];
+    const qHtml = renderQuestionHtml(q);
+    let optsHtml = q.opts.map((o,i)=>`<button class="quiz-opt" data-i="${i}">${o}</button>`).join('');
+    panel.innerHTML = `<div class="panel">
+      <div class="quiz-progress">${label} — Câu ${idx+1}/${questions.length}</div>
+      ${qHtml}
+      <div class="quiz-options">${optsHtml}</div>
+      <div id="quizFeedback"></div>
+    </div>`;
+    panel.querySelectorAll('.quiz-opt').forEach(btn=>{
+      btn.addEventListener('click', ()=>{
+        if(panel.querySelector('.quiz-opt.correct')||panel.querySelector('.quiz-opt.wrong')) return;
+        const chosen = parseInt(btn.dataset.i);
+        const correct = chosen === q.correctIdx;
+        if(correct) correctCount++;
+        panel.querySelectorAll('.quiz-opt').forEach((b,i)=>{
+          if(i===q.correctIdx) b.classList.add('correct');
+          else if(i===chosen) b.classList.add('wrong');
+        });
+        const topicName = (DATA[curLevel].topics[curTopicIdx]||{name:label}).name;
+        recordMastery(curLevel, topicName, correct);
+        praise(correct);
+        document.getElementById('quizFeedback').innerHTML =
+          `<button class="next-btn" onclick="__quizNext()">Câu tiếp theo ▶️</button>`;
+        window.__quizNext = ()=>{ idx++; render(); };
+      });
+    });
+  }
+  render();
+}
+
+/* ============================================================
+   INIT
+   ============================================================ */
+document.getElementById('pinyinToggle').querySelector('.switch').classList.toggle('on', STATE.showPinyin);
+document.getElementById('meaningToggle').querySelector('.switch').classList.toggle('on', STATE.showMeaning);
+renderAll();
+</script>
+</body>
+</html>
