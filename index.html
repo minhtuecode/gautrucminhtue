@@ -113,6 +113,8 @@ button{font-family:'Nunito',sans-serif;cursor:pointer;}
 .empty-note{color:#9a9aab;font-size:13.5px;padding:10px 2px;}
 .section-title{font-size:19px;margin:2px 0 12px;}
 .small-btn{border:none;border-radius:10px;padding:8px 12px;font-size:12.5px;font-weight:800;background:#f2f2f6;color:#666;}
+.app-footer{text-align:center;font-size:12.5px;color:#a8a8b8;padding:22px 10px 6px;font-weight:700;}
+.app-footer span{color:var(--accent);font-weight:800;}
 </style>
 </head>
 <body>
@@ -149,6 +151,8 @@ button{font-family:'Nunito',sans-serif;cursor:pointer;}
   <div id="topicArea"></div>
   <div id="mainPanel"></div>
 
+  <footer class="app-footer">🐼 Made by <span>Minh Tuệ</span> · Gấu Trúc Minh Tuệ © 2026</footer>
+
 </div>
 <div class="praise-toast" id="praiseToast"></div>
 
@@ -176,7 +180,15 @@ topics:[
 ["朋友","péngyou","bạn bè","他是我的好朋友。","Tā shì wǒ de hǎo péngyou.","Anh ấy là bạn tốt của tôi."],
 ["老师","lǎoshī","giáo viên","老师教我们汉语。","Lǎoshī jiāo wǒmen Hànyǔ.","Cô giáo dạy chúng tôi tiếng Hán."],
 ["学生","xuésheng","học sinh","我是学生。","Wǒ shì xuésheng.","Tôi là học sinh."],
-["名字","míngzi","tên","你叫什么名字？","Nǐ jiào shénme míngzi?","Bạn tên là gì?"]
+["名字","míngzi","tên","你叫什么名字？","Nǐ jiào shénme míngzi?","Bạn tên là gì?"],
+["你","nǐ","bạn","你是学生吗？","Nǐ shì xuésheng ma?","Bạn là học sinh phải không?"],
+["我","wǒ","tôi","我是明慧。","Wǒ shì Míng Huì.","Tôi là Minh Tuệ."],
+["您","nín","ngài (kính trọng)","您好，请坐。","Nín hǎo, qǐng zuò.","Kính chào, mời ngồi."],
+["大家","dàjiā","mọi người","大家好！","Dàjiā hǎo!","Xin chào mọi người!"],
+["哥哥","gēge","anh trai","我哥哥很高。","Wǒ gēge hěn gāo.","Anh trai tôi rất cao."],
+["姐姐","jiějie","chị gái","姐姐在做饭。","Jiějie zài zuò fàn.","Chị gái đang nấu cơm."],
+["弟弟","dìdi","em trai","弟弟喜欢踢球。","Dìdi xǐhuan tī qiú.","Em trai thích đá bóng."],
+["妹妹","mèimei","em gái","妹妹今年五岁。","Mèimei jīnnián wǔ suì.","Em gái năm nay 5 tuổi."]
 ]},
 {name:"Số đếm & Thời gian", words:[
 ["一","yī","một","我有一本书。","Wǒ yǒu yì běn shū.","Tôi có một quyển sách."],
@@ -193,7 +205,15 @@ topics:[
 ["月","yuè","tháng","五月很热。","Wǔ yuè hěn rè.","Tháng năm rất nóng."],
 ["号","hào","ngày (trong tháng)","今天几号？","Jīntiān jǐ hào?","Hôm nay là ngày mấy?"],
 ["星期","xīngqī","tuần / thứ","今天星期一。","Jīntiān xīngqīyī.","Hôm nay là thứ hai."],
-["岁","suì","tuổi","我八岁了。","Wǒ bā suì le.","Tôi tám tuổi rồi."]
+["岁","suì","tuổi","我八岁了。","Wǒ bā suì le.","Tôi tám tuổi rồi."],
+["五","wǔ","năm (số)","我有五本书。","Wǒ yǒu wǔ běn shū.","Tôi có năm quyển sách."],
+["六","liù","sáu","现在六点。","Xiànzài liù diǎn.","Bây giờ là sáu giờ."],
+["七","qī","bảy","我七点起床。","Wǒ qī diǎn qǐchuáng.","Tôi thức dậy lúc bảy giờ."],
+["八","bā","tám","我妹妹八岁。","Wǒ mèimei bā suì.","Em gái tôi tám tuổi."],
+["九","jiǔ","chín","九月开学。","Jiǔ yuè kāixué.","Tháng chín khai giảng."],
+["十","shí","mười","我家有十本书。","Wǒ jiā yǒu shí běn shū.","Nhà tôi có mười quyển sách."],
+["上午","shàngwǔ","buổi sáng","上午我们上课。","Shàngwǔ wǒmen shàngkè.","Buổi sáng chúng tôi học."],
+["下午","xiàwǔ","buổi chiều","下午我去公园。","Xiàwǔ wǒ qù gōngyuán.","Buổi chiều tôi đi công viên."]
 ]},
 {name:"Đồ ăn & Đồ uống", words:[
 ["吃","chī","ăn","我想吃苹果。","Wǒ xiǎng chī píngguǒ.","Tôi muốn ăn táo."],
@@ -210,7 +230,15 @@ topics:[
 ["好吃","hǎochī","ngon","这个蛋糕很好吃。","Zhège dàngāo hěn hǎochī.","Cái bánh này rất ngon."],
 ["饭店","fàndiàn","nhà hàng","我们去饭店吃饭。","Wǒmen qù fàndiàn chī fàn.","Chúng tôi đi nhà hàng ăn cơm."],
 ["水果","shuǐguǒ","trái cây","我喜欢吃水果。","Wǒ xǐhuan chī shuǐguǒ.","Tôi thích ăn trái cây."],
-["鱼","yú","cá","这条鱼很大。","Zhè tiáo yú hěn dà.","Con cá này rất to."]
+["鱼","yú","cá","这条鱼很大。","Zhè tiáo yú hěn dà.","Con cá này rất to."],
+["面包","miànbāo","bánh mì","早上我吃面包。","Zǎoshang wǒ chī miànbāo.","Buổi sáng tôi ăn bánh mì."],
+["饺子","jiǎozi","sủi cảo","妈妈会包饺子。","Māma huì bāo jiǎozi.","Mẹ biết gói sủi cảo."],
+["包子","bāozi","bánh bao","这个包子很好吃。","Zhège bāozi hěn hǎochī.","Cái bánh bao này rất ngon."],
+["杯子","bēizi","cái cốc","这个杯子是我的。","Zhège bēizi shì wǒ de.","Cái cốc này là của tôi."],
+["早饭","zǎofàn","bữa sáng","我七点吃早饭。","Wǒ qī diǎn chī zǎofàn.","Tôi ăn sáng lúc bảy giờ."],
+["午饭","wǔfàn","bữa trưa","午饭我吃米饭。","Wǔfàn wǒ chī mǐfàn.","Bữa trưa tôi ăn cơm."],
+["晚饭","wǎnfàn","bữa tối","晚饭我们吃鱼。","Wǎnfàn wǒmen chī yú.","Bữa tối chúng tôi ăn cá."],
+["做饭","zuò fàn","nấu cơm","妈妈在做饭。","Māma zài zuò fàn.","Mẹ đang nấu cơm."]
 ]},
 {name:"Trường học & Học tập", words:[
 ["学习","xuéxí","học tập","我喜欢学习汉语。","Wǒ xǐhuan xuéxí Hànyǔ.","Tôi thích học tiếng Hán."],
@@ -227,7 +255,15 @@ topics:[
 ["回答","huídá","trả lời","请回答问题。","Qǐng huídá wèntí.","Hãy trả lời câu hỏi."],
 ["懂","dǒng","hiểu","我不懂这个字。","Wǒ bù dǒng zhège zì.","Tôi không hiểu chữ này."],
 ["会","huì","biết (kỹ năng)","我会说汉语。","Wǒ huì shuō Hànyǔ.","Tôi biết nói tiếng Hán."],
-["学","xué","học","他在学中文。","Tā zài xué Zhōngwén.","Anh ấy đang học tiếng Trung."]
+["学","xué","học","他在学中文。","Tā zài xué Zhōngwén.","Anh ấy đang học tiếng Trung."],
+["大学","dàxué","đại học","姐姐在大学学习。","Jiějie zài dàxué xuéxí.","Chị gái học ở đại học."],
+["大学生","dàxuéshēng","sinh viên đại học","他是大学生。","Tā shì dàxuéshēng.","Anh ấy là sinh viên đại học."],
+["小学","xiǎoxué","tiểu học","我在小学上学。","Wǒ zài xiǎoxué shàngxué.","Tôi học ở trường tiểu học."],
+["中学","zhōngxué","trung học","哥哥在中学学习。","Gēge zài zhōngxué xuéxí.","Anh trai học ở trường trung học."],
+["上课","shàngkè","vào học","八点上课。","Bā diǎn shàngkè.","Tám giờ vào học."],
+["下课","xiàkè","tan học","我们十二点下课。","Wǒmen shí’èr diǎn xiàkè.","Chúng tôi tan học lúc 12 giờ."],
+["上学","shàngxué","đi học","我每天上学。","Wǒ měitiān shàngxué.","Mỗi ngày tôi đi học."],
+["课","kè","tiết học, bài học","今天有汉语课。","Jīntiān yǒu Hànyǔ kè.","Hôm nay có tiết tiếng Hán."]
 ]},
 {name:"Cuộc sống hàng ngày", words:[
 ["起床","qǐchuáng","thức dậy","我七点起床。","Wǒ qī diǎn qǐchuáng.","Tôi thức dậy lúc 7 giờ."],
@@ -244,7 +280,15 @@ topics:[
 ["打电话","dǎ diànhuà","gọi điện thoại","我给妈妈打电话。","Wǒ gěi māma dǎ diànhuà.","Tôi gọi điện cho mẹ."],
 ["买","mǎi","mua","我想买苹果。","Wǒ xiǎng mǎi píngguǒ.","Tôi muốn mua táo."],
 ["喜欢","xǐhuan","thích","我喜欢猫。","Wǒ xǐhuan māo.","Tôi thích mèo."],
-["忙","máng","bận","今天我很忙。","Jīntiān wǒ hěn máng.","Hôm nay tôi rất bận."]
+["忙","máng","bận","今天我很忙。","Jīntiān wǒ hěn máng.","Hôm nay tôi rất bận."],
+["穿","chuān","mặc (quần áo)","今天你穿什么？","Jīntiān nǐ chuān shénme?","Hôm nay bạn mặc gì?"],
+["开","kāi","mở","请开门。","Qǐng kāi mén.","Hãy mở cửa."],
+["开车","kāichē","lái xe","爸爸会开车。","Bàba huì kāichē.","Bố biết lái xe."],
+["觉得","juéde","cảm thấy","我觉得很高兴。","Wǒ juéde hěn gāoxìng.","Tôi cảm thấy rất vui."],
+["知道","zhīdào","biết","我知道这个字。","Wǒ zhīdào zhège zì.","Tôi biết chữ này."],
+["住","zhù","sống, ở","我住在河内。","Wǒ zhù zài Hénèi.","Tôi sống ở Hà Nội."],
+["见","jiàn","gặp","明天见！","Míngtiān jiàn!","Ngày mai gặp lại!"],
+["卖","mài","bán","这里卖水果。","Zhèlǐ mài shuǐguǒ.","Ở đây bán trái cây."]
 ]},
 {name:"Địa điểm & Phương hướng", words:[
 ["这儿","zhèr","ở đây","请到这儿来。","Qǐng dào zhèr lái.","Hãy đến đây."],
@@ -261,7 +305,15 @@ topics:[
 ["火车站","huǒchēzhàn","ga tàu","火车站很远。","Huǒchēzhàn hěn yuǎn.","Ga tàu rất xa."],
 ["房间","fángjiān","phòng","这是我的房间。","Zhè shì wǒ de fángjiān.","Đây là phòng của tôi."],
 ["中国","Zhōngguó","Trung Quốc","我去过中国。","Wǒ qùguo Zhōngguó.","Tôi từng đến Trung Quốc."],
-["北京","Běijīng","Bắc Kinh","北京是中国的首都。","Běijīng shì Zhōngguó de shǒudū.","Bắc Kinh là thủ đô của Trung Quốc."]
+["北京","Běijīng","Bắc Kinh","北京是中国的首都。","Běijīng shì Zhōngguó de shǒudū.","Bắc Kinh là thủ đô của Trung Quốc."],
+["外","wài","bên ngoài","猫在外面。","Māo zài wàimiàn.","Con mèo ở bên ngoài."],
+["外边","wàibian","bên ngoài","外边在下雨。","Wàibian zài xiàyǔ.","Bên ngoài trời đang mưa."],
+["那边","nàbiān","đằng kia","书店在那边。","Shūdiàn zài nàbiān.","Hiệu sách ở đằng kia."],
+["这边","zhèbiān","bên này","请到这边来。","Qǐng dào zhèbiān lái.","Hãy đến bên này."],
+["书店","shūdiàn","hiệu sách","我去书店买书。","Wǒ qù shūdiàn mǎi shū.","Tôi đi hiệu sách mua sách."],
+["电影院","diànyǐngyuàn","rạp chiếu phim","我们去电影院。","Wǒmen qù diànyǐngyuàn.","Chúng tôi đi rạp chiếu phim."],
+["火车","huǒchē","tàu hỏa","我坐火车去。","Wǒ zuò huǒchē qù.","Tôi đi tàu hỏa."],
+["车","chē","xe","这是我的车。","Zhè shì wǒ de chē.","Đây là xe của tôi."]
 ]}
 ],
 grammar:[
@@ -313,7 +365,25 @@ dialogues:{
 ]},
 {title:"Giới thiệu gia đình",lines:[
 ["A","你家有几口人？","Nǐ jiā yǒu jǐ kǒu rén?","Nhà bạn có mấy người?"],
-["B","我家有四口人：爸爸、妈妈、哥哥和我。","Wǒ jiā yǒu sì kǒu rén: bàba, māma, gēge hé wǒ.","Nhà tôi có bốn người: bố, mẹ, anh trai và tôi."]
+["B","我家有四口人：爸爸、妈妈、哥哥和我。","Wǒ jiā yǒu sì kǒu rén: bàba, māma, gēge hé wǒ.","Nhà tôi có bốn người: bố, mẹ, anh trai và tôi."],
+["A","你哥哥做什么工作？","Nǐ gēge zuò shénme gōngzuò?","Anh trai bạn làm công việc gì?"],
+["B","他是老师，他也很喜欢孩子。","Tā shì lǎoshī, tā yě hěn xǐhuan háizi.","Anh ấy là giáo viên, anh ấy cũng rất thích trẻ con."]
+]},
+{title:"Chào tạm biệt",lines:[
+["A","谢谢你今天的帮助。","Xièxie nǐ jīntiān de bāngzhù.","Cảm ơn sự giúp đỡ của bạn hôm nay."],
+["B","没关系，这是我应该做的。","Méi guānxi, zhè shì wǒ yīnggāi zuò de.","Không sao, đây là việc tôi nên làm."],
+["A","明天见，再见！","Míngtiān jiàn, zàijiàn!","Ngày mai gặp lại, tạm biệt!"]
+]}
+],
+"Số đếm & Thời gian":[
+{title:"Hỏi giờ",lines:[
+["A","现在几点了？","Xiànzài jǐ diǎn le?","Bây giờ mấy giờ rồi?"],
+["B","现在八点，你要上课了。","Xiànzài bā diǎn, nǐ yào shàngkè le.","Bây giờ 8 giờ, bạn phải vào học rồi."],
+["A","谢谢，我现在就去学校。","Xièxie, wǒ xiànzài jiù qù xuéxiào.","Cảm ơn, tôi đi đến trường ngay đây."]
+]},
+{title:"Hỏi ngày sinh nhật",lines:[
+["A","你今年几岁了？","Nǐ jīnnián jǐ suì le?","Năm nay bạn mấy tuổi rồi?"],
+["B","我八岁了，下个月过生日。","Wǒ bā suì le, xià ge yuè guò shēngrì.","Tôi 8 tuổi rồi, tháng sau là sinh nhật."]
 ]}
 ],
 "Đồ ăn & Đồ uống":[
@@ -322,6 +392,47 @@ dialogues:{
 ["B","我想吃米饭和鱼。","Wǒ xiǎng chī mǐfàn hé yú.","Tôi muốn ăn cơm và cá."],
 ["A","你喝什么？","Nǐ hē shénme?","Bạn uống gì?"],
 ["B","我喝茶，谢谢。","Wǒ hē chá, xièxie.","Tôi uống trà, cảm ơn."]
+]},
+{title:"Bữa sáng ở nhà",lines:[
+["A","早饭你想吃什么？","Zǎofàn nǐ xiǎng chī shénme?","Bữa sáng bạn muốn ăn gì?"],
+["B","我想吃面包和鸡蛋。","Wǒ xiǎng chī miànbāo hé jīdàn.","Tôi muốn ăn bánh mì và trứng gà."],
+["A","好的，还要喝牛奶吗？","Hǎo de, hái yào hē niúnǎi ma?","Được rồi, có muốn uống sữa nữa không?"],
+["B","要，谢谢妈妈！","Yào, xièxie māma!","Có ạ, cảm ơn mẹ!"]
+]}
+],
+"Trường học & Học tập":[
+{title:"Trước giờ vào học",lines:[
+["A","你写完汉字了吗？","Nǐ xiěwán hànzì le ma?","Bạn viết xong chữ Hán chưa?"],
+["B","还没有，这个字太难了，我不懂。","Hái méiyǒu, zhège zì tài nán le, wǒ bù dǒng.","Chưa, chữ này quá khó, tôi không hiểu."],
+["A","别着急，我来帮你。","Bié zháojí, wǒ lái bāng nǐ.","Đừng lo, để tôi giúp bạn."]
+]},
+{title:"Hỏi bài",lines:[
+["A","老师，我有一个问题。","Lǎoshī, wǒ yǒu yí ge wèntí.","Thưa cô, em có một câu hỏi."],
+["B","请说，我来回答你。","Qǐng shuō, wǒ lái huídá nǐ.","Em nói đi, cô sẽ trả lời."]
+]}
+],
+"Cuộc sống hàng ngày":[
+{title:"Một ngày của Minh Tuệ",lines:[
+["A","你每天几点起床？","Nǐ měitiān jǐ diǎn qǐchuáng?","Mỗi ngày bạn thức dậy lúc mấy giờ?"],
+["B","我七点起床，晚上十点睡觉。","Wǒ qī diǎn qǐchuáng, wǎnshang shí diǎn shuìjiào.","Tôi thức dậy lúc 7 giờ, tối đi ngủ lúc 10 giờ."],
+["A","你喜欢做什么？","Nǐ xǐhuan zuò shénme?","Bạn thích làm gì?"],
+["B","我喜欢看书和听音乐。","Wǒ xǐhuan kàn shū hé tīng yīnyuè.","Tôi thích đọc sách và nghe nhạc."]
+]},
+{title:"Gọi điện cho mẹ",lines:[
+["A","喂，妈妈，我下课了。","Wéi, māma, wǒ xiàkè le.","Alô mẹ, con tan học rồi."],
+["B","好，你现在回家吗？","Hǎo, nǐ xiànzài huíjiā ma?","Được, con về nhà bây giờ à?"],
+["A","是的，我马上回家。","Shì de, wǒ mǎshàng huíjiā.","Vâng, con về nhà ngay đây."]
+]}
+],
+"Địa điểm & Phương hướng":[
+{title:"Hỏi đường",lines:[
+["A","请问，医院在哪儿？","Qǐngwèn, yīyuàn zài nǎr?","Xin hỏi, bệnh viện ở đâu?"],
+["B","医院在前面，不远。","Yīyuàn zài qiánmiàn, bù yuǎn.","Bệnh viện ở phía trước, không xa."],
+["A","谢谢你！","Xièxie nǐ!","Cảm ơn bạn!"]
+]},
+{title:"Đi taxi",lines:[
+["A","你好，我要去火车站。","Nǐ hǎo, wǒ yào qù huǒchēzhàn.","Chào bạn, tôi muốn đến ga tàu."],
+["B","好的，请上车。","Hǎo de, qǐng shàng chē.","Được, mời lên xe."]
 ]}
 ]
 }
@@ -344,7 +455,15 @@ topics:[
 ["介绍","jièshào","giới thiệu","我来介绍一下。","Wǒ lái jièshào yíxià.","Để tôi giới thiệu một chút."],
 ["认识","rènshi","quen biết","很高兴认识你。","Hěn gāoxìng rènshi nǐ.","Rất vui được quen bạn."],
 ["准备","zhǔnbèi","chuẩn bị","我准备好了。","Wǒ zhǔnbèi hǎo le.","Tôi chuẩn bị xong rồi."],
-["努力","nǔlì","nỗ lực","他工作很努力。","Tā gōngzuò hěn nǔlì.","Anh ấy làm việc rất nỗ lực."]
+["努力","nǔlì","nỗ lực","他工作很努力。","Tā gōngzuò hěn nǔlì.","Anh ấy làm việc rất nỗ lực."],
+["告诉","gàosu","nói cho biết","请告诉我时间。","Qǐng gàosu wǒ shíjiān.","Hãy nói cho tôi biết thời gian."],
+["帮忙","bāngmáng","giúp đỡ","你能帮忙吗？","Nǐ néng bāngmáng ma?","Bạn có thể giúp đỡ không?"],
+["让","ràng","để cho, khiến","老师让我们练习。","Lǎoshī ràng wǒmen liànxí.","Cô giáo cho chúng tôi luyện tập."],
+["教","jiāo","dạy","老师教我们汉语。","Lǎoshī jiāo wǒmen Hànyǔ.","Cô giáo dạy chúng tôi tiếng Hán."],
+["教室","jiàoshì","phòng học","教室很干净。","Jiàoshì hěn gānjìng.","Phòng học rất sạch sẽ."],
+["打","dǎ","đánh, chơi (thể thao)","他喜欢打球。","Tā xǐhuan dǎ qiú.","Anh ấy thích chơi bóng."],
+["位","wèi","(lượng từ lịch sự chỉ người)","这位是我的老师。","Zhè wèi shì wǒ de lǎoshī.","Đây là thầy giáo của tôi."],
+["希望","xīwàng","hy vọng","我希望你成功。","Wǒ xīwàng nǐ chénggōng.","Tôi hy vọng bạn thành công."]
 ]},
 {name:"Sức khỏe & Cơ thể", words:[
 ["头","tóu","đầu","我的头很疼。","Wǒ de tóu hěn téng.","Đầu tôi rất đau."],
@@ -361,7 +480,15 @@ topics:[
 ["检查","jiǎnchá","kiểm tra","医生给我检查身体。","Yīshēng gěi wǒ jiǎnchá shēntǐ.","Bác sĩ kiểm tra cơ thể cho tôi."],
 ["舒服","shūfu","thoải mái, khỏe","我今天不舒服。","Wǒ jīntiān bù shūfu.","Hôm nay tôi không khỏe."],
 ["累","lèi","mệt","我很累，想休息。","Wǒ hěn lèi, xiǎng xiūxi.","Tôi rất mệt, muốn nghỉ ngơi."],
-["疼","téng","đau","我的肚子很疼。","Wǒ de dùzi hěn téng.","Bụng tôi rất đau."]
+["疼","téng","đau","我的肚子很疼。","Wǒ de dùzi hěn téng.","Bụng tôi rất đau."],
+["药店","yàodiàn","hiệu thuốc","药店在医院旁边。","Yàodiàn zài yīyuàn pángbiān.","Hiệu thuốc ở bên cạnh bệnh viện."],
+["洗手间","xǐshǒujiān","nhà vệ sinh","洗手间在那边。","Xǐshǒujiān zài nàbiān.","Nhà vệ sinh ở đằng kia."],
+["洗","xǐ","rửa, giặt","请洗手。","Qǐng xǐ shǒu.","Hãy rửa tay."],
+["跑","pǎo","chạy","他跑得很快。","Tā pǎo de hěn kuài.","Anh ấy chạy rất nhanh."],
+["跑步","pǎobù","chạy bộ","我每天跑步。","Wǒ měitiān pǎobù.","Mỗi ngày tôi chạy bộ."],
+["看病","kànbìng","khám bệnh","我要去看病。","Wǒ yào qù kànbìng.","Tôi phải đi khám bệnh."],
+["笑","xiào","cười","她笑得很开心。","Tā xiào de hěn kāixīn.","Cô ấy cười rất vui vẻ."],
+["哭","kū","khóc","小孩子在哭。","Xiǎo háizi zài kū.","Đứa bé đang khóc."]
 ]},
 {name:"Thời tiết & Mùa", words:[
 ["天气","tiānqì","thời tiết","今天天气怎么样？","Jīntiān tiānqì zěnmeyàng?","Hôm nay thời tiết thế nào?"],
@@ -378,7 +505,11 @@ topics:[
 ["秋天","qiūtiān","mùa thu","秋天的树叶是黄色的。","Qiūtiān de shùyè shì huángsè de.","Lá cây mùa thu màu vàng."],
 ["冬天","dōngtiān","mùa đông","冬天我喜欢喝热茶。","Dōngtiān wǒ xǐhuan hē rè chá.","Mùa đông tôi thích uống trà nóng."],
 ["温度","wēndù","nhiệt độ","今天的温度是多少？","Jīntiān de wēndù shì duōshao?","Nhiệt độ hôm nay là bao nhiêu?"],
-["云","yún","mây","天上有很多云。","Tiānshàng yǒu hěn duō yún.","Trên trời có rất nhiều mây."]
+["云","yún","mây","天上有很多云。","Tiānshàng yǒu hěn duō yún.","Trên trời có rất nhiều mây."],
+["阴","yīn","âm u","今天天阴。","Jīntiān tiān yīn.","Hôm nay trời âm u."],
+["风","fēng","gió","今天风很大。","Jīntiān fēng hěn dà.","Hôm nay gió rất to."],
+["花","huā","hoa","公园里有很多花。","Gōngyuán lǐ yǒu hěn duō huā.","Trong công viên có rất nhiều hoa."],
+["鸟","niǎo","chim","树上有小鸟。","Shù shang yǒu xiǎo niǎo.","Trên cây có chim nhỏ."]
 ]},
 {name:"Mua sắm & Tiền bạc", words:[
 ["钱","qián","tiền","我没有钱了。","Wǒ méiyǒu qián le.","Tôi hết tiền rồi."],
@@ -395,7 +526,15 @@ topics:[
 ["小","xiǎo","nhỏ","这双鞋有点小。","Zhè shuāng xié yǒudiǎn xiǎo.","Đôi giày này hơi nhỏ."],
 ["试","shì","thử","我可以试一下吗？","Wǒ kěyǐ shì yíxià ma?","Tôi có thể thử một chút được không?"],
 ["选择","xuǎnzé","lựa chọn","这里有很多选择。","Zhèlǐ yǒu hěn duō xuǎnzé.","Ở đây có rất nhiều lựa chọn."],
-["付钱","fùqián","trả tiền","我在这儿付钱。","Wǒ zài zhèr fùqián.","Tôi trả tiền ở đây."]
+["付钱","fùqián","trả tiền","我在这儿付钱。","Wǒ zài zhèr fùqián.","Tôi trả tiền ở đây."],
+["白色","báisè","màu trắng","这件衣服是白色的。","Zhè jiàn yīfu shì báisè de.","Cái áo này màu trắng."],
+["黑色","hēisè","màu đen","我喜欢黑色的鞋。","Wǒ xǐhuan hēisè de xié.","Tôi thích giày màu đen."],
+["红色","hóngsè","màu đỏ","她穿红色的衣服。","Tā chuān hóngsè de yīfu.","Cô ấy mặc áo màu đỏ."],
+["绿色","lǜsè","màu xanh lá","树叶是绿色的。","Shùyè shì lǜsè de.","Lá cây màu xanh lá."],
+["裤子","kùzi","quần","这条裤子很好看。","Zhè tiáo kùzi hěn hǎokàn.","Cái quần này rất đẹp."],
+["商场","shāngchǎng","trung tâm thương mại","周末我们去商场。","Zhōumò wǒmen qù shāngchǎng.","Cuối tuần chúng tôi đi trung tâm thương mại."],
+["不错","búcuò","khá tốt, không tệ","这个不错。","Zhège búcuò.","Cái này khá tốt."],
+["手表","shǒubiǎo","đồng hồ đeo tay","这块手表很贵。","Zhè kuài shǒubiǎo hěn guì.","Chiếc đồng hồ này rất đắt."]
 ]},
 {name:"Giao thông & Du lịch", words:[
 ["坐","zuò","ngồi / đi (phương tiện)","我坐公共汽车上班。","Wǒ zuò gōnggòngqìchē shàngbān.","Tôi đi xe buýt đi làm."],
@@ -412,7 +551,15 @@ topics:[
 ["近","jìn","gần","超市离这儿很近。","Chāoshì lí zhèr hěn jìn.","Siêu thị cách đây rất gần."],
 ["路","lù","đường","这条路很长。","Zhè tiáo lù hěn cháng.","Con đường này rất dài."],
 ["城市","chéngshì","thành phố","河内是一个大城市。","Hénèi shì yí ge dà chéngshì.","Hà Nội là một thành phố lớn."],
-["国家","guójiā","quốc gia","越南是一个美丽的国家。","Yuènán shì yí ge měilì de guójiā.","Việt Nam là một quốc gia xinh đẹp."]
+["国家","guójiā","quốc gia","越南是一个美丽的国家。","Yuènán shì yí ge měilì de guójiā.","Việt Nam là một quốc gia xinh đẹp."],
+["车站","chēzhàn","trạm xe","公共汽车站在前面。","Gōnggòngqìchē zhàn zài qiánmiàn.","Trạm xe buýt ở phía trước."],
+["站","zhàn","trạm, ga","下一站是学校。","Xià yí zhàn shì xuéxiào.","Trạm tiếp theo là trường học."],
+["出国","chūguó","ra nước ngoài","他要出国留学。","Tā yào chūguó liúxué.","Anh ấy sẽ ra nước ngoài du học."],
+["出去","chūqù","đi ra ngoài","我们出去玩吧。","Wǒmen chūqù wán ba.","Chúng ta ra ngoài chơi đi."],
+["回来","huílái","quay về","他明天回来。","Tā míngtiān huílái.","Anh ấy ngày mai quay về."],
+["回去","huíqù","quay lại","我们该回去了。","Wǒmen gāi huíqù le.","Chúng ta nên quay lại rồi."],
+["旁边","pángbiān","bên cạnh","银行在超市旁边。","Yínháng zài chāoshì pángbiān.","Ngân hàng ở bên cạnh siêu thị."],
+["离","lí","cách (khoảng cách)","学校离我家不远。","Xuéxiào lí wǒ jiā bù yuǎn.","Trường học cách nhà tôi không xa."]
 ]},
 {name:"Sở thích & Giải trí", words:[
 ["唱歌","chànggē","hát","她唱歌唱得很好。","Tā chànggē chàng de hěn hǎo.","Cô ấy hát rất hay."],
@@ -429,7 +576,14 @@ topics:[
 ["有意思","yǒu yìsi","thú vị","这本书很有意思。","Zhè běn shū hěn yǒu yìsi.","Quyển sách này rất thú vị."],
 ["快乐","kuàilè","vui vẻ","祝你生日快乐！","Zhù nǐ shēngrì kuàilè!","Chúc bạn sinh nhật vui vẻ!"],
 ["玩","wán","chơi","孩子们在外面玩。","Háizimen zài wàimiàn wán.","Các bé đang chơi ở ngoài."],
-["礼物","lǐwù","quà tặng","这是给你的礼物。","Zhè shì gěi nǐ de lǐwù.","Đây là quà tặng cho bạn."]
+["礼物","lǐwù","quà tặng","这是给你的礼物。","Zhè shì gěi nǐ de lǐwù.","Đây là quà tặng cho bạn."],
+["篮球","lánqiú","bóng rổ","篮球是我的爱好。","Lánqiú shì wǒ de àihào.","Bóng rổ là sở thích của tôi."],
+["足球","zúqiú","bóng đá","弟弟喜欢足球。","Dìdi xǐhuan zúqiú.","Em trai thích bóng đá."],
+["门票","ménpiào","vé vào cửa","门票多少钱？","Ménpiào duōshao qián?","Vé vào cửa bao nhiêu tiền?"],
+["跳","tiào","nhảy","小兔子会跳。","Xiǎo tùzi huì tiào.","Con thỏ con biết nhảy."],
+["忘","wàng","quên","别忘了带雨伞。","Bié wàngle dài yǔsǎn.","Đừng quên mang ô."],
+["等","děng","chờ","请等我一下。","Qǐng děng wǒ yíxià.","Xin hãy chờ tôi một chút."],
+["快","kuài","nhanh","你走快一点儿。","Nǐ zǒu kuài yìdiǎnr.","Bạn đi nhanh một chút."]
 ]}
 ],
 grammar:[
@@ -472,12 +626,17 @@ grammarQuiz:[
 {q:"孩子___了。(Đứa bé bị sốt.)",opts:["发烧","咳嗽","检查","生病"],a:0}
 ],
 dialogues:{
-"Mua sắm & Tiền bạc":[
-{title:"Đi mua giày",lines:[
-["A","请问，这双鞋多少钱？","Qǐngwèn, zhè shuāng xié duōshao qián?","Xin hỏi, đôi giày này bao nhiêu tiền?"],
-["B","这双鞋两百块。","Zhè shuāng xié liǎng bǎi kuài.","Đôi giày này 200 đồng."],
-["A","有点儿贵，可以便宜一点吗？","Yǒudiǎnr guì, kěyǐ piányi yìdiǎn ma?","Hơi đắt, có thể bớt chút được không?"],
-["B","好的，一百八十块吧。","Hǎo de, yìbǎi bāshí kuài ba.","Được, 180 đồng nhé."]
+"Công việc & Nghề nghiệp":[
+{title:"Giới thiệu công việc",lines:[
+["A","你在哪个公司工作？","Nǐ zài nǎge gōngsī gōngzuò?","Bạn làm việc ở công ty nào?"],
+["B","我在一家银行工作，是经理。","Wǒ zài yì jiā yínháng gōngzuò, shì jīnglǐ.","Tôi làm việc ở một ngân hàng, là giám đốc."],
+["A","你每天几点上班？","Nǐ měitiān jǐ diǎn shàngbān?","Mỗi ngày bạn đi làm lúc mấy giờ?"],
+["B","我八点上班，六点下班。","Wǒ bā diǎn shàngbān, liù diǎn xiàbān.","Tôi đi làm lúc 8 giờ, tan làm lúc 6 giờ."]
+]},
+{title:"Nhờ giúp đỡ ở văn phòng",lines:[
+["A","你能帮我一个忙吗？","Nǐ néng bāng wǒ yí ge máng ma?","Bạn có thể giúp tôi một việc không?"],
+["B","当然可以，你需要做什么？","Dāngrán kěyǐ, nǐ xūyào zuò shénme?","Đương nhiên được, bạn cần làm gì?"],
+["A","请帮我准备明天的文件。","Qǐng bāng wǒ zhǔnbèi míngtiān de wénjiàn.","Hãy giúp tôi chuẩn bị tài liệu cho ngày mai."]
 ]}
 ],
 "Sức khỏe & Cơ thể":[
@@ -485,6 +644,58 @@ dialogues:{
 ["A","你怎么了？","Nǐ zěnme le?","Bạn bị sao vậy?"],
 ["B","我头疼，还有点儿发烧。","Wǒ tóu téng, hái yǒudiǎnr fāshāo.","Tôi đau đầu, còn hơi sốt."],
 ["A","你应该去医院检查一下。","Nǐ yīnggāi qù yīyuàn jiǎnchá yíxià.","Bạn nên đi bệnh viện kiểm tra một chút."]
+]},
+{title:"Ở hiệu thuốc",lines:[
+["A","你好，我想买感冒药。","Nǐ hǎo, wǒ xiǎng mǎi gǎnmào yào.","Chào chị, tôi muốn mua thuốc cảm."],
+["B","好的，你还咳嗽吗？","Hǎo de, nǐ hái késou ma?","Được, anh còn ho không?"],
+["A","咳嗽好一点了，谢谢。","Késou hǎo yìdiǎn le, xièxie.","Ho đỡ hơn rồi, cảm ơn."]
+]}
+],
+"Thời tiết & Mùa":[
+{title:"Nói về thời tiết",lines:[
+["A","今天天气怎么样？","Jīntiān tiānqì zěnmeyàng?","Hôm nay thời tiết thế nào?"],
+["B","今天刮风，也有点儿冷。","Jīntiān guāfēng, yě yǒudiǎnr lěng.","Hôm nay có gió, cũng hơi lạnh."],
+["A","那我们多穿一点衣服吧。","Nà wǒmen duō chuān yìdiǎn yīfu ba.","Vậy chúng ta mặc thêm áo đi."]
+]},
+{title:"Mùa yêu thích",lines:[
+["A","你最喜欢哪个季节？","Nǐ zuì xǐhuan nǎge jìjié?","Bạn thích mùa nào nhất?"],
+["B","我最喜欢秋天，天气很凉快。","Wǒ zuì xǐhuan qiūtiān, tiānqì hěn liángkuai.","Tôi thích mùa thu nhất, thời tiết rất mát mẻ."]
+]}
+],
+"Mua sắm & Tiền bạc":[
+{title:"Đi mua giày",lines:[
+["A","请问，这双鞋多少钱？","Qǐngwèn, zhè shuāng xié duōshao qián?","Xin hỏi, đôi giày này bao nhiêu tiền?"],
+["B","这双鞋两百块。","Zhè shuāng xié liǎng bǎi kuài.","Đôi giày này 200 đồng."],
+["A","有点儿贵，可以便宜一点吗？","Yǒudiǎnr guì, kěyǐ piányi yìdiǎn ma?","Hơi đắt, có thể bớt chút được không?"],
+["B","好的，一百八十块吧。","Hǎo de, yìbǎi bāshí kuài ba.","Được, 180 đồng nhé."]
+]},
+{title:"Ở siêu thị",lines:[
+["A","苹果多少钱一斤？","Píngguǒ duōshao qián yì jīn?","Táo bao nhiêu tiền một cân?"],
+["B","苹果十五块一斤，很新鲜。","Píngguǒ shíwǔ kuài yì jīn, hěn xīnxiān.","Táo 15 đồng một cân, rất tươi."],
+["A","给我来两斤吧。","Gěi wǒ lái liǎng jīn ba.","Cho tôi hai cân nhé."]
+]}
+],
+"Giao thông & Du lịch":[
+{title:"Đi du lịch",lines:[
+["A","暑假你打算去哪儿旅游？","Shǔjià nǐ dǎsuàn qù nǎr lǚyóu?","Kỳ nghỉ hè bạn định đi du lịch đâu?"],
+["B","我打算坐飞机去北京。","Wǒ dǎsuàn zuò fēijī qù Běijīng.","Tôi định đi máy bay đến Bắc Kinh."],
+["A","别忘了带护照！","Bié wàngle dài hùzhào!","Đừng quên mang hộ chiếu!"]
+]},
+{title:"Hỏi đường đến ga",lines:[
+["A","请问，火车站离这儿远吗？","Qǐngwèn, huǒchēzhàn lí zhèr yuǎn ma?","Xin hỏi, ga tàu cách đây có xa không?"],
+["B","不远，坐地铁十分钟就到。","Bù yuǎn, zuò dìtiě shí fēnzhōng jiù dào.","Không xa, đi tàu điện ngầm 10 phút là đến."]
+]}
+],
+"Sở thích & Giải trí":[
+{title:"Rủ nhau đi chơi",lines:[
+["A","周末你想做什么？","Zhōumò nǐ xiǎng zuò shénme?","Cuối tuần bạn muốn làm gì?"],
+["B","我想去踢足球，你要一起来吗？","Wǒ xiǎng qù tī zúqiú, nǐ yào yìqǐ lái ma?","Tôi muốn đi đá bóng, bạn có muốn đi cùng không?"],
+["A","好啊，我也喜欢运动！","Hǎo a, wǒ yě xǐhuan yùndòng!","Được đó, tôi cũng thích vận động!"]
+]},
+{title:"Sở thích của tôi",lines:[
+["A","你的爱好是什么？","Nǐ de àihào shì shénme?","Sở thích của bạn là gì?"],
+["B","我喜欢唱歌和画画儿，你呢？","Wǒ xǐhuan chànggē hé huàhuàr, nǐ ne?","Tôi thích hát và vẽ tranh, còn bạn?"],
+["A","我喜欢看电影，特别是有意思的电影。","Wǒ xǐhuan kàn diànyǐng, tèbié shì yǒu yìsi de diànyǐng.","Tôi thích xem phim, đặc biệt là phim thú vị."]
 ]}
 ]
 }
@@ -507,7 +718,14 @@ topics:[
 ["诚实","chéngshí","thật thà","做人要诚实。","Zuòrén yào chéngshí.","Làm người phải thật thà."],
 ["骄傲","jiāo'ào","tự hào / kiêu ngạo","妈妈为我感到骄傲。","Māma wèi wǒ gǎndào jiāo'ào.","Mẹ cảm thấy tự hào về tôi."],
 ["性格","xìnggé","tính cách","她的性格很开朗。","Tā de xìnggé hěn kāilǎng.","Tính cách cô ấy rất cởi mở."],
-["感觉","gǎnjué","cảm giác","我感觉很舒服。","Wǒ gǎnjué hěn shūfu.","Tôi cảm thấy rất thoải mái."]
+["感觉","gǎnjué","cảm giác","我感觉很舒服。","Wǒ gǎnjué hěn shūfu.","Tôi cảm thấy rất thoải mái."],
+["安静","ānjìng","yên tĩnh","图书馆很安静。","Túshūguǎn hěn ānjìng.","Thư viện rất yên tĩnh."],
+["着急","zháojí","lo lắng, sốt ruột","别着急，慢慢来。","Bié zháojí, mànmàn lái.","Đừng lo lắng, từ từ thôi."],
+["开心","kāixīn","vui vẻ","今天我很开心。","Jīntiān wǒ hěn kāixīn.","Hôm nay tôi rất vui."],
+["满意","mǎnyì","hài lòng","老师对我很满意。","Lǎoshī duì wǒ hěn mǎnyì.","Thầy giáo rất hài lòng về tôi."],
+["奇怪","qíguài","kỳ lạ","这件事很奇怪。","Zhè jiàn shì hěn qíguài.","Chuyện này rất kỳ lạ."],
+["突然","tūrán","đột nhiên","突然下雨了。","Tūrán xiàyǔ le.","Trời đột nhiên đổ mưa."],
+["小心","xiǎoxīn","cẩn thận","过马路要小心。","Guò mǎlù yào xiǎoxīn.","Qua đường phải cẩn thận."]
 ]},
 {name:"Học tập nâng cao & Kỹ năng", words:[
 ["复习","fùxí","ôn tập","考试前要复习。","Kǎoshì qián yào fùxí.","Trước khi thi phải ôn tập."],
@@ -524,7 +742,13 @@ topics:[
 ["忘记","wàngjì","quên","我忘记他的名字了。","Wǒ wàngjì tā de míngzi le.","Tôi đã quên tên anh ấy rồi."],
 ["重要","zhòngyào","quan trọng","健康很重要。","Jiànkāng hěn zhòngyào.","Sức khỏe rất quan trọng."],
 ["优秀","yōuxiù","xuất sắc","她是一个优秀的学生。","Tā shì yí ge yōuxiù de xuésheng.","Cô ấy là một học sinh xuất sắc."],
-["继续","jìxù","tiếp tục","请继续努力。","Qǐng jìxù nǔlì.","Hãy tiếp tục nỗ lực."]
+["继续","jìxù","tiếp tục","请继续努力。","Qǐng jìxù nǔlì.","Hãy tiếp tục nỗ lực."],
+["简单","jiǎndān","đơn giản","这个问题很简单。","Zhège wèntí hěn jiǎndān.","Vấn đề này rất đơn giản."],
+["容易","róngyì","dễ","汉字不容易写。","Hànzì bù róngyì xiě.","Chữ Hán không dễ viết."],
+["认为","rènwéi","cho rằng","我认为这样对。","Wǒ rènwéi zhèyàng duì.","Tôi cho rằng làm như vậy là đúng."],
+["需要","xūyào","cần","学习需要时间。","Xuéxí xūyào shíjiān.","Học tập cần thời gian."],
+["要求","yāoqiú","yêu cầu","老师的要求很高。","Lǎoshī de yāoqiú hěn gāo.","Yêu cầu của thầy giáo rất cao."],
+["水平","shuǐpíng","trình độ","他的汉语水平很高。","Tā de Hànyǔ shuǐpíng hěn gāo.","Trình độ tiếng Hán của anh ấy rất cao."]
 ]},
 {name:"Xã hội & Quan hệ", words:[
 ["关系","guānxi","mối quan hệ","我们的关系很好。","Wǒmen de guānxi hěn hǎo.","Mối quan hệ của chúng tôi rất tốt."],
@@ -541,7 +765,14 @@ topics:[
 ["活动","huódòng","hoạt động","学校有很多活动。","Xuéxiào yǒu hěn duō huódòng.","Trường học có rất nhiều hoạt động."],
 ["参加","cānjiā","tham gia","我想参加这个活动。","Wǒ xiǎng cānjiā zhège huódòng.","Tôi muốn tham gia hoạt động này."],
 ["聚会","jùhuì","buổi họp mặt","周末我们有一个聚会。","Zhōumò wǒmen yǒu yí ge jùhuì.","Cuối tuần chúng tôi có buổi họp mặt."],
-["联系","liánxì","liên hệ","请随时联系我。","Qǐng suíshí liánxì wǒ.","Hãy liên hệ tôi bất cứ lúc nào."]
+["联系","liánxì","liên hệ","请随时联系我。","Qǐng suíshí liánxì wǒ.","Hãy liên hệ tôi bất cứ lúc nào."],
+["关心","guānxīn","quan tâm","妈妈很关心我。","Māma hěn guānxīn wǒ.","Mẹ rất quan tâm tôi."],
+["了解","liǎojiě","hiểu rõ","我想了解中国文化。","Wǒ xiǎng liǎojiě Zhōngguó wénhuà.","Tôi muốn hiểu rõ văn hóa Trung Quốc."],
+["同意","tóngyì","đồng ý","我同意你的看法。","Wǒ tóngyì nǐ de kànfǎ.","Tôi đồng ý với ý kiến của bạn."],
+["照顾","zhàogù","chăm sóc","她照顾生病的爷爷。","Tā zhàogù shēngbìng de yéye.","Cô ấy chăm sóc ông nội bị bệnh."],
+["讲","jiǎng","nói, giảng","老师给我们讲故事。","Lǎoshī gěi wǒmen jiǎng gùshi.","Thầy giáo kể chuyện cho chúng tôi."],
+["欢迎","huānyíng","chào đón","欢迎你来我家。","Huānyíng nǐ lái wǒ jiā.","Chào đón bạn đến nhà tôi."],
+["客人","kèrén","khách","家里来客人了。","Jiā lǐ lái kèrén le.","Nhà có khách đến."]
 ]},
 {name:"Công nghệ & Truyền thông", words:[
 ["电脑","diànnǎo","máy tính","我用电脑学习。","Wǒ yòng diànnǎo xuéxí.","Tôi dùng máy tính để học."],
@@ -558,7 +789,14 @@ topics:[
 ["发展","fāzhǎn","phát triển","科技发展得很快。","Kējì fāzhǎn de hěn kuài.","Khoa học kỹ thuật phát triển rất nhanh."],
 ["方便","fāngbiàn","tiện lợi","手机让生活更方便。","Shǒujī ràng shēnghuó gèng fāngbiàn.","Điện thoại làm cuộc sống tiện lợi hơn."],
 ["科学","kēxué","khoa học","他喜欢科学。","Tā xǐhuan kēxué.","Anh ấy thích khoa học."],
-["技术","jìshù","kỹ thuật","这是新技术。","Zhè shì xīn jìshù.","Đây là kỹ thuật mới."]
+["技术","jìshù","kỹ thuật","这是新技术。","Zhè shì xīn jìshù.","Đây là kỹ thuật mới."],
+["网站","wǎngzhàn","trang web","这个网站很有用。","Zhège wǎngzhàn hěn yǒuyòng.","Trang web này rất hữu ích."],
+["游戏","yóuxì","trò chơi","弟弟喜欢玩游戏。","Dìdi xǐhuan wán yóuxì.","Em trai thích chơi trò chơi."],
+["邮件","yóujiàn","thư điện tử","请给我发邮件。","Qǐng gěi wǒ fā yóujiàn.","Xin hãy gửi thư điện tử cho tôi."],
+["照相","zhàoxiàng","chụp ảnh","我们在公园照相。","Wǒmen zài gōngyuán zhàoxiàng.","Chúng tôi chụp ảnh ở công viên."],
+["新闻","xīnwén","tin tức","爸爸每天看新闻。","Bàba měitiān kàn xīnwén.","Bố xem tin tức mỗi ngày."],
+["信","xìn","thư, tin nhắn","我给你写了一封信。","Wǒ gěi nǐ xiěle yì fēng xìn.","Tôi đã viết cho bạn một lá thư."],
+["影响","yǐngxiǎng","ảnh hưởng","天气影响我们的计划。","Tiānqì yǐngxiǎng wǒmen de jìhuà.","Thời tiết ảnh hưởng đến kế hoạch của chúng tôi."]
 ]},
 {name:"Thiên nhiên & Môi trường", words:[
 ["环境","huánjìng","môi trường","保护环境很重要。","Bǎohù huánjìng hěn zhòngyào.","Bảo vệ môi trường rất quan trọng."],
@@ -575,7 +813,14 @@ topics:[
 ["阳光","yángguāng","ánh nắng","今天阳光很好。","Jīntiān yángguāng hěn hǎo.","Hôm nay ánh nắng rất đẹp."],
 ["干净","gānjìng","sạch sẽ","保持环境干净。","Bǎochí huánjìng gānjìng.","Giữ môi trường sạch sẽ."],
 ["自然","zìrán","tự nhiên","大自然很美。","Dà zìrán hěn měi.","Thiên nhiên rất đẹp."],
-["地球","dìqiú","trái đất","我们只有一个地球。","Wǒmen zhǐyǒu yí ge dìqiú.","Chúng ta chỉ có một trái đất."]
+["地球","dìqiú","trái đất","我们只有一个地球。","Wǒmen zhǐyǒu yí ge dìqiú.","Chúng ta chỉ có một trái đất."],
+["太阳","tàiyáng","mặt trời","太阳从东边升起。","Tàiyáng cóng dōngbian shēngqǐ.","Mặt trời mọc từ phía đông."],
+["月亮","yuèliang","mặt trăng","今晚的月亮很圆。","Jīnwǎn de yuèliang hěn yuán.","Trăng đêm nay rất tròn."],
+["季节","jìjié","mùa","我最喜欢的季节是秋天。","Wǒ zuì xǐhuan de jìjié shì qiūtiān.","Mùa tôi thích nhất là mùa thu."],
+["草","cǎo","cỏ","羊在吃草。","Yáng zài chī cǎo.","Con cừu đang ăn cỏ."],
+["树","shù","cây","公园里有很多树。","Gōngyuán lǐ yǒu hěn duō shù.","Trong công viên có rất nhiều cây."],
+["羊","yáng","cừu, dê","山上有很多羊。","Shān shang yǒu hěn duō yáng.","Trên núi có rất nhiều cừu."],
+["马","mǎ","ngựa","那匹马跑得很快。","Nà pǐ mǎ pǎo de hěn kuài.","Con ngựa đó chạy rất nhanh."]
 ]},
 {name:"Kế hoạch & Tương lai", words:[
 ["计划","jìhuà","kế hoạch","我有一个学习计划。","Wǒ yǒu yí ge xuéxí jìhuà.","Tôi có một kế hoạch học tập."],
@@ -592,7 +837,11 @@ topics:[
 ["可能","kěnéng","có thể","明天可能下雨。","Míngtiān kěnéng xiàyǔ.","Ngày mai có thể mưa."],
 ["应该","yīnggāi","nên","你应该早点睡觉。","Nǐ yīnggāi zǎodiǎn shuìjiào.","Bạn nên đi ngủ sớm hơn."],
 ["一定","yídìng","nhất định","你一定会成功的。","Nǐ yídìng huì chénggōng de.","Bạn nhất định sẽ thành công."],
-["选择","xuǎnzé","lựa chọn","人生充满选择。","Rénshēng chōngmǎn xuǎnzé.","Cuộc sống đầy những lựa chọn."]
+["选择","xuǎnzé","lựa chọn","人生充满选择。","Rénshēng chōngmǎn xuǎnzé.","Cuộc sống đầy những lựa chọn."],
+["愿意","yuànyì","sẵn lòng","我愿意帮助你。","Wǒ yuànyì bāngzhù nǐ.","Tôi sẵn lòng giúp bạn."],
+["终于","zhōngyú","cuối cùng","他终于成功了。","Tā zhōngyú chénggōng le.","Anh ấy cuối cùng đã thành công."],
+["后来","hòulái","sau đó","后来我们成了好朋友。","Hòulái wǒmen chéngle hǎo péngyou.","Sau đó chúng tôi trở thành bạn tốt."],
+["然后","ránhòu","sau đó, rồi thì","先复习，然后做练习。","Xiān fùxí, ránhòu zuò liànxí.","Ôn tập trước, sau đó làm bài luyện tập."]
 ]}
 ],
 grammar:[
@@ -635,18 +884,71 @@ grammarQuiz:[
 {q:"手机让生活更___。(Điện thoại làm cuộc sống tiện lợi hơn.)",opts:["方便","科学","技术","发展"],a:0}
 ],
 dialogues:{
-"Kế hoạch & Tương lai":[
-{title:"Nói về ước mơ",lines:[
-["A","你的梦想是什么？","Nǐ de mèngxiǎng shì shénme?","Ước mơ của bạn là gì?"],
-["B","我的梦想是当一名医生，帮助更多人。","Wǒ de mèngxiǎng shì dāng yì míng yīshēng, bāngzhù gèng duō rén.","Ước mơ của tôi là trở thành bác sĩ, giúp đỡ nhiều người hơn."],
-["A","为了这个目标，你有什么计划？","Wèile zhège mùbiāo, nǐ yǒu shénme jìhuà?","Để đạt mục tiêu đó, bạn có kế hoạch gì?"],
-["B","我打算每天认真学习，一定要坚持下去。","Wǒ dǎsuàn měitiān rènzhēn xuéxí, yídìng yào jiānchí xiàqù.","Tôi dự định mỗi ngày học tập nghiêm túc, nhất định phải kiên trì."]
+"Cảm xúc & Tính cách":[
+{title:"An ủi bạn",lines:[
+["A","你今天看起来很难过，怎么了？","Nǐ jīntiān kànqǐlai hěn nánguò, zěnme le?","Hôm nay bạn trông rất buồn, sao vậy?"],
+["B","考试没考好，我有点儿失望。","Kǎoshì méi kǎohǎo, wǒ yǒudiǎnr shīwàng.","Thi không tốt, tôi hơi thất vọng."],
+["A","别难过，下次努力就好了！","Bié nánguò, xiàcì nǔlì jiù hǎo le!","Đừng buồn, lần sau cố gắng là được rồi!"]
+]},
+{title:"Khen ngợi bạn học",lines:[
+["A","你的性格真开朗，大家都喜欢你。","Nǐ de xìnggé zhēn kāilǎng, dàjiā dōu xǐhuan nǐ.","Tính cách của bạn thật cởi mở, mọi người đều thích bạn."],
+["B","谢谢你，你也很热情啊！","Xièxie nǐ, nǐ yě hěn rèqíng a!","Cảm ơn bạn, bạn cũng rất nhiệt tình mà!"]
+]}
+],
+"Học tập nâng cao & Kỹ năng":[
+{title:"Ôn thi cùng bạn",lines:[
+["A","这次考试你复习得怎么样？","Zhè cì kǎoshì nǐ fùxí de zěnmeyàng?","Kỳ thi lần này bạn ôn tập thế nào rồi?"],
+["B","我复习得差不多了，但语法还有点儿难。","Wǒ fùxí de chàbuduō le, dàn yǔfǎ hái yǒudiǎnr nán.","Tôi ôn tập gần xong rồi, nhưng ngữ pháp vẫn còn hơi khó."],
+["A","我们一起练习吧，互相帮助。","Wǒmen yìqǐ liànxí ba, hùxiāng bāngzhù.","Chúng ta cùng luyện tập đi, giúp đỡ lẫn nhau."]
+]},
+{title:"Xin lời khuyên học tập",lines:[
+["A","怎样才能提高汉语水平？","Zěnyàng cáinéng tígāo Hànyǔ shuǐpíng?","Làm thế nào để nâng cao trình độ tiếng Hán?"],
+["B","要多听、多说，还要每天坚持练习。","Yào duō tīng, duō shuō, hái yào měitiān jiānchí liànxí.","Phải nghe nhiều, nói nhiều, còn phải kiên trì luyện tập mỗi ngày."]
+]}
+],
+"Xã hội & Quan hệ":[
+{title:"Mời tham gia hoạt động",lines:[
+["A","周末学校有一个活动，你想参加吗？","Zhōumò xuéxiào yǒu yí ge huódòng, nǐ xiǎng cānjiā ma?","Cuối tuần trường có một hoạt động, bạn có muốn tham gia không?"],
+["B","好啊，是什么活动？","Hǎo a, shì shénme huódòng?","Được đó, hoạt động gì vậy?"],
+["A","是一个文化聚会，可以认识新朋友。","Shì yí ge wénhuà jùhuì, kěyǐ rènshi xīn péngyou.","Là một buổi họp mặt văn hóa, có thể quen thêm bạn mới."]
+]},
+{title:"Hàng xóm tốt bụng",lines:[
+["A","谢谢你昨天帮我照顾小猫。","Xièxie nǐ zuótiān bāng wǒ zhàogù xiǎomāo.","Cảm ơn bạn hôm qua đã giúp tôi chăm sóc con mèo con."],
+["B","不客气，邻居就应该互相帮助。","Bú kèqi, línjū jiù yīnggāi hùxiāng bāngzhù.","Không có gì, hàng xóm nên giúp đỡ lẫn nhau mà."]
 ]}
 ],
 "Công nghệ & Truyền thông":[
 {title:"Vấn đề với điện thoại",lines:[
 ["A","我的手机坏了，怎么办？","Wǒ de shǒujī huài le, zěnme bàn?","Điện thoại của tôi hỏng rồi, làm sao đây?"],
 ["B","别担心，我们去修理店看看。","Bié dānxīn, wǒmen qù xiūlǐdiàn kànkan.","Đừng lo, chúng ta đi tiệm sửa xem sao."]
+]},
+{title:"Chia sẻ video",lines:[
+["A","我拍了一个很有意思的视频。","Wǒ pāile yí ge hěn yǒu yìsi de shìpín.","Tôi đã quay một video rất thú vị."],
+["B","发给我看看吧！","Fā gěi wǒ kànkan ba!","Gửi cho tôi xem thử đi!"],
+["A","好，我马上用手机发给你。","Hǎo, wǒ mǎshàng yòng shǒujī fā gěi nǐ.","Được, tôi dùng điện thoại gửi ngay cho bạn."]
+]}
+],
+"Thiên nhiên & Môi trường":[
+{title:"Đi dã ngoại",lines:[
+["A","这里的空气真新鲜，天空也很蓝。","Zhèlǐ de kōngqì zhēn xīnxiān, tiānkōng yě hěn lán.","Không khí ở đây thật trong lành, bầu trời cũng rất xanh."],
+["B","是啊，我们要保护这么美的自然环境。","Shì a, wǒmen yào bǎohù zhème měi de zìrán huánjìng.","Đúng vậy, chúng ta phải bảo vệ môi trường tự nhiên đẹp thế này."]
+]},
+{title:"Bảo vệ động vật",lines:[
+["A","森林里有很多可爱的动物。","Sēnlín lǐ yǒu hěn duō kě’ài de dòngwù.","Trong rừng có rất nhiều động vật đáng yêu."],
+["B","对，所以我们不能污染环境，要保护它们。","Duì, suǒyǐ wǒmen bùnéng wūrǎn huánjìng, yào bǎohù tāmen.","Đúng, vì vậy chúng ta không được làm ô nhiễm môi trường, phải bảo vệ chúng."]
+]}
+],
+"Kế hoạch & Tương lai":[
+{title:"Nói về ước mơ",lines:[
+["A","你的梦想是什么？","Nǐ de mèngxiǎng shì shénme?","Ước mơ của bạn là gì?"],
+["B","我的梦想是当一名医生，帮助更多人。","Wǒ de mèngxiǎng shì dāng yì míng yīshēng, bāngzhù gèng duō rén.","Ước mơ của tôi là trở thành bác sĩ, giúp đỡ nhiều người hơn."],
+["A","为了这个目标，你有什么计划？","Wèile zhège mùbiāo, nǐ yǒu shénme jìhuà?","Để đạt mục tiêu đó, bạn có kế hoạch gì?"],
+["B","我打算每天认真学习，一定要坚持下去。","Wǒ dǎsuàn měitiān rènzhēn xuéxí, yídìng yào jiānchí xiàqù.","Tôi dự định mỗi ngày học tập nghiêm túc, nhất định phải kiên trì."]
+]},
+{title:"Quyết định quan trọng",lines:[
+["A","你决定好未来要做什么了吗？","Nǐ juédìng hǎo wèilái yào zuò shénme le ma?","Bạn đã quyết định tương lai muốn làm gì chưa?"],
+["B","还没完全决定，但我希望能有一个好机会。","Hái méi wánquán juédìng, dàn wǒ xīwàng néng yǒu yí ge hǎo jīhuì.","Vẫn chưa hoàn toàn quyết định, nhưng tôi hy vọng có được một cơ hội tốt."],
+["A","不管怎样，你一定要坚持自己的目标。","Bùguǎn zěnyàng, nǐ yídìng yào jiānchí zìjǐ de mùbiāo.","Dù thế nào, bạn nhất định phải kiên trì mục tiêu của mình."]
 ]}
 ]
 }
