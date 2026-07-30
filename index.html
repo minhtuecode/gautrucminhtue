@@ -146,6 +146,7 @@ button{font-family:'Nunito',sans-serif;cursor:pointer;}
     <button data-sec="fill">✏️ Điền từ</button>
     <button data-sec="order">🔀 Sắp xếp câu</button>
     <button data-sec="dialogue">💬 Hội thoại</button>
+    <button data-sec="reading">📖 Bài đọc</button>
   </div>
 
   <div id="topicArea"></div>
@@ -356,6 +357,136 @@ grammarQuiz:[
 {q:"书在桌子___。(Sách ở trên bàn.)",opts:["里","上","下","前面"],a:1}
 ],
 fillTemplates:{},orderTemplates:{},
+readings:[
+{title:"Giờ vào học",tag:"Trường học",lines:[
+["A","现在几点？","Xiànzài jǐ diǎn?","Bây giờ mấy giờ?"],
+["B","现在八点，我们要上课了。","Xiànzài bā diǎn, wǒmen yào shàngkè le.","Bây giờ 8 giờ, chúng ta phải vào học rồi."],
+["A","好，我们走吧！","Hǎo, wǒmen zǒu ba!","Được, chúng ta đi thôi!"]
+]},
+{title:"Bạn học mới",tag:"Trường học",lines:[
+["A","你好，我是新同学。","Nǐ hǎo, wǒ shì xīn tóngxué.","Chào bạn, mình là học sinh mới."],
+["B","你好！欢迎你，我叫小英。","Nǐ hǎo! Huānyíng nǐ, wǒ jiào Xiǎo Yīng.","Chào bạn! Chào mừng bạn, mình tên Tiểu Anh."],
+["A","谢谢，很高兴认识你。","Xièxie, hěn gāoxìng rènshi nǐ.","Cảm ơn, rất vui được quen bạn."]
+]},
+{title:"Làm bài tập",tag:"Trường học",lines:[
+["A","你写完作业了吗？","Nǐ xiěwán zuòyè le ma?","Bạn làm xong bài tập chưa?"],
+["B","还没有，还有一点儿。","Hái méiyǒu, hái yǒu yìdiǎnr.","Chưa, còn một chút nữa."],
+["A","加油，快写完了！","Jiāyóu, kuài xiěwán le!","Cố lên, sắp xong rồi!"]
+]},
+{title:"Đợi xe buýt",tag:"Xe buýt & Tàu điện",lines:[
+["A","公共汽车来了吗？","Gōnggòngqìchē lái le ma?","Xe buýt đến chưa?"],
+["B","还没有，再等五分钟。","Hái méiyǒu, zài děng wǔ fēnzhōng.","Chưa, chờ thêm 5 phút nữa."],
+["A","好的，我们坐下等吧。","Hǎo de, wǒmen zuòxià děng ba.","Được, chúng ta ngồi xuống chờ đi."]
+]},
+{title:"Lên xe buýt",tag:"Xe buýt & Tàu điện",lines:[
+["A","请问，这辆车去学校吗？","Qǐngwèn, zhè liàng chē qù xuéxiào ma?","Xin hỏi, xe này đi đến trường học không?"],
+["B","是的，上车吧。","Shì de, shàngchē ba.","Đúng vậy, lên xe đi."],
+["A","谢谢师傅！","Xièxie shīfu!","Cảm ơn bác tài!"]
+]},
+{title:"Đi tàu điện ngầm",tag:"Xe buýt & Tàu điện",lines:[
+["A","地铁站在哪儿？","Dìtiě zhàn zài nǎr?","Ga tàu điện ngầm ở đâu?"],
+["B","就在前面，走两分钟就到。","Jiù zài qiánmiàn, zǒu liǎng fēnzhōng jiù dào.","Ở ngay phía trước, đi bộ 2 phút là tới."]
+]},
+{title:"Mua vé tàu",tag:"Tàu hỏa",lines:[
+["A","我要买一张去河内的火车票。","Wǒ yào mǎi yì zhāng qù Hénèi de huǒchē piào.","Tôi muốn mua một vé tàu đi Hà Nội."],
+["B","好的，一张票八十块。","Hǎo de, yì zhāng piào bāshí kuài.","Được, một vé 80 đồng."],
+["A","给你钱，谢谢！","Gěi nǐ qián, xièxie!","Gửi tiền cho bạn, cảm ơn!"]
+]},
+{title:"Tìm chỗ ngồi",tag:"Tàu hỏa",lines:[
+["A","我的座位在哪儿？","Wǒ de zuòwèi zài nǎr?","Chỗ ngồi của tôi ở đâu?"],
+["B","你的票是十二号。","Nǐ de piào shì shí’èr hào.","Vé của bạn là số 12."],
+["A","谢谢，我找到了。","Xièxie, wǒ zhǎodào le.","Cảm ơn, tôi tìm thấy rồi."]
+]},
+{title:"Trên tàu",tag:"Tàu hỏa",lines:[
+["A","火车几点到？","Huǒchē jǐ diǎn dào?","Mấy giờ tàu đến?"],
+["B","下午三点到。","Xiàwǔ sān diǎn dào.","Đến lúc 3 giờ chiều."]
+]},
+{title:"Ở sân bay",tag:"Máy bay",lines:[
+["A","飞机几点起飞？","Fēijī jǐ diǎn qǐfēi?","Mấy giờ máy bay cất cánh?"],
+["B","十点起飞，现在可以上飞机了。","Shí diǎn qǐfēi, xiànzài kěyǐ shàng fēijī le.","10 giờ cất cánh, bây giờ có thể lên máy bay rồi."]
+]},
+{title:"Hành lý",tag:"Máy bay",lines:[
+["A","你的行李很重啊。","Nǐ de xíngli hěn zhòng a.","Hành lý của bạn nặng quá."],
+["B","是啊，里面都是衣服。","Shì a, lǐmiàn dōu shì yīfu.","Đúng vậy, bên trong toàn là quần áo."]
+]},
+{title:"Xuất trình hộ chiếu",tag:"Máy bay",lines:[
+["A","请给我看一下您的护照。","Qǐng gěi wǒ kàn yíxià nín de hùzhào.","Xin cho tôi xem hộ chiếu của bạn."],
+["B","好的，给您。","Hǎo de, gěi nín.","Vâng, gửi cô/chú."]
+]},
+{title:"Đặt xe qua app",tag:"Gọi xe công nghệ",lines:[
+["A","你用手机叫车了吗？","Nǐ yòng shǒujī jiào chē le ma?","Bạn gọi xe qua điện thoại chưa?"],
+["B","叫了，车五分钟就到。","Jiàole, chē wǔ fēnzhōng jiù dào.","Gọi rồi, xe 5 phút nữa là đến."]
+]},
+{title:"Thanh toán online",tag:"Gọi xe công nghệ",lines:[
+["A","可以用手机付钱吗？","Kěyǐ yòng shǒujī fùqián ma?","Có thể dùng điện thoại trả tiền không?"],
+["B","可以，扫一下这个码就行。","Kěyǐ, sǎo yíxià zhège mǎ jiù xíng.","Được, quét mã này là được."]
+]},
+{title:"Chờ xe đến",tag:"Gọi xe công nghệ",lines:[
+["A","司机到哪儿了？","Sījī dào nǎr le?","Tài xế đến đâu rồi?"],
+["B","快到了，你在门口等吧。","Kuài dào le, nǐ zài ménkǒu děng ba.","Sắp đến rồi, bạn chờ ở cửa đi."]
+]},
+{title:"Thử áo",tag:"Mua sắm quần áo",lines:[
+["A","我可以试一下这件衣服吗？","Wǒ kěyǐ shì yíxià zhè jiàn yīfu ma?","Tôi có thể thử cái áo này được không?"],
+["B","可以，试衣间在那边。","Kěyǐ, shìyījiān zài nàbiān.","Được, phòng thử đồ ở đằng kia."]
+]},
+{title:"Mặc cả",tag:"Mua sắm quần áo",lines:[
+["A","这件太贵了，便宜一点吧。","Zhè jiàn tài guì le, piányi yìdiǎn ba.","Cái này đắt quá, bớt chút đi."],
+["B","好吧，给你便宜十块。","Hǎo ba, gěi nǐ piányi shí kuài.","Được, bớt cho bạn 10 đồng."]
+]},
+{title:"Kích cỡ",tag:"Mua sắm quần áo",lines:[
+["A","有大一点的吗？","Yǒu dà yìdiǎn de ma?","Có cái to hơn một chút không?"],
+["B","有，这件是大号的。","Yǒu, zhè jiàn shì dà hào de.","Có, cái này là cỡ lớn."]
+]},
+{title:"Chọn màu áo",tag:"Chọn màu sắc",lines:[
+["A","你喜欢什么颜色？","Nǐ xǐhuan shénme yánsè?","Bạn thích màu gì?"],
+["B","我喜欢蓝色，你呢？","Wǒ xǐhuan lánsè, nǐ ne?","Tôi thích màu xanh dương, còn bạn?"],
+["A","我喜欢红色。","Wǒ xǐhuan hóngsè.","Tôi thích màu đỏ."]
+]},
+{title:"Đổi màu giày",tag:"Chọn màu sắc",lines:[
+["A","有没有白色的鞋？","Yǒu méiyǒu báisè de xié?","Có giày màu trắng không?"],
+["B","有，你看这双怎么样？","Yǒu, nǐ kàn zhè shuāng zěnmeyàng?","Có, bạn xem đôi này thế nào?"]
+]},
+{title:"Sắc màu công viên",tag:"Chọn màu sắc",lines:[
+["A","公园里的花是什么颜色的？","Gōngyuán lǐ de huā shì shénme yánsè de?","Hoa trong công viên màu gì?"],
+["B","有红色的，也有黄色的。","Yǒu hóngsè de, yě yǒu huángsè de.","Có màu đỏ, cũng có màu vàng."]
+]},
+{title:"Mua trái cây",tag:"Siêu thị",lines:[
+["A","苹果多少钱一斤？","Píngguǒ duōshao qián yì jīn?","Táo bao nhiêu tiền một cân?"],
+["B","十块钱一斤。","Shí kuài qián yì jīn.","10 đồng một cân."]
+]},
+{title:"Tìm đồ trong siêu thị",tag:"Siêu thị",lines:[
+["A","请问，牛奶在哪儿？","Qǐngwèn, niúnǎi zài nǎr?","Xin hỏi, sữa ở đâu?"],
+["B","在那边的架子上。","Zài nàbiān de jiàzi shang.","Ở trên kệ đằng kia."]
+]},
+{title:"Thanh toán ở quầy",tag:"Siêu thị",lines:[
+["A","一共多少钱？","Yígòng duōshao qián?","Tổng cộng bao nhiêu tiền?"],
+["B","一共三十五块。","Yígòng sānshíwǔ kuài.","Tổng cộng 35 đồng."]
+]},
+{title:"Buổi sáng",tag:"Sinh hoạt hàng ngày",lines:[
+["A","你几点起床？","Nǐ jǐ diǎn qǐchuáng?","Bạn thức dậy lúc mấy giờ?"],
+["B","我六点半起床，然后吃早饭。","Wǒ liù diǎn bàn qǐchuáng, ránhòu chī zǎofàn.","Tôi thức dậy lúc 6 rưỡi, sau đó ăn sáng."]
+]},
+{title:"Về nhà",tag:"Sinh hoạt hàng ngày",lines:[
+["A","你几点回家？","Nǐ jǐ diǎn huíjiā?","Bạn về nhà lúc mấy giờ?"],
+["B","我五点回家，先做作业。","Wǒ wǔ diǎn huíjiā, xiān zuò zuòyè.","Tôi về nhà lúc 5 giờ, làm bài tập trước."]
+]},
+{title:"Trước khi ngủ",tag:"Sinh hoạt hàng ngày",lines:[
+["A","你几点睡觉？","Nǐ jǐ diǎn shuìjiào?","Bạn đi ngủ lúc mấy giờ?"],
+["B","我十点睡觉，睡得很好。","Wǒ shí diǎn shuìjiào, shuì de hěn hǎo.","Tôi ngủ lúc 10 giờ, ngủ rất ngon."]
+]},
+{title:"Kế hoạch cuối tuần",tag:"Du lịch cuối tuần",lines:[
+["A","周末你要做什么？","Zhōumò nǐ yào zuò shénme?","Cuối tuần bạn định làm gì?"],
+["B","我要跟家人去公园玩。","Wǒ yào gēn jiārén qù gōngyuán wán.","Tôi sẽ đi công viên chơi cùng gia đình."]
+]},
+{title:"Chụp ảnh du lịch",tag:"Du lịch cuối tuần",lines:[
+["A","这里很漂亮，我们照相吧。","Zhèlǐ hěn piàoliang, wǒmen zhàoxiàng ba.","Ở đây đẹp quá, chúng ta chụp ảnh đi."],
+["B","好啊，我用手机照。","Hǎo a, wǒ yòng shǒujī zhào.","Được, tôi dùng điện thoại chụp."]
+]},
+{title:"Kết thúc chuyến đi",tag:"Du lịch cuối tuần",lines:[
+["A","今天玩得开心吗？","Jīntiān wán de kāixīn ma?","Hôm nay chơi có vui không?"],
+["B","很开心，我们下次再来。","Hěn kāixīn, wǒmen xiàcì zài lái.","Rất vui, lần sau chúng ta lại đến."]
+]}
+],
 dialogues:{
 "Chào hỏi & Gia đình":[
 {title:"Làm quen",lines:[
@@ -625,6 +756,129 @@ grammarQuiz:[
 {q:"我的___很疼。(Đầu tôi rất đau.)",opts:["头","脚","手","嘴"],a:0},
 {q:"孩子___了。(Đứa bé bị sốt.)",opts:["发烧","咳嗽","检查","生病"],a:0}
 ],
+readings:[
+{title:"Ôn thi",tag:"Trường học",lines:[
+["A","明天考试，你复习好了吗？","Míngtiān kǎoshì, nǐ fùxí hǎo le ma?","Ngày mai thi rồi, bạn ôn tập xong chưa?"],
+["B","差不多了，但是语法有点儿难。","Chàbuduō le, dànshì yǔfǎ yǒudiǎnr nán.","Gần xong rồi, nhưng ngữ pháp hơi khó."],
+["A","我们一起再练习一下吧。","Wǒmen yìqǐ zài liànxí yíxià ba.","Chúng ta cùng luyện tập thêm chút nữa đi."]
+]},
+{title:"Giờ ra chơi",tag:"Trường học",lines:[
+["A","下课以后你想做什么？","Xiàkè yǐhòu nǐ xiǎng zuò shénme?","Sau khi tan học bạn muốn làm gì?"],
+["B","我想去操场打篮球。","Wǒ xiǎng qù cāochǎng dǎ lánqiú.","Tôi muốn ra sân chơi bóng rổ."]
+]},
+{title:"Nhóm học tập",tag:"Trường học",lines:[
+["A","我们可以组成一个学习小组吗？","Wǒmen kěyǐ zǔchéng yí ge xuéxí xiǎozǔ ma?","Chúng ta có thể lập một nhóm học tập không?"],
+["B","当然可以，这样学习更有意思。","Dāngrán kěyǐ, zhèyàng xuéxí gèng yǒu yìsi.","Đương nhiên được, như vậy học tập thú vị hơn."]
+]},
+{title:"Xe buýt đông người",tag:"Xe buýt & Tàu điện",lines:[
+["A","今天的公共汽车人真多。","Jīntiān de gōnggòngqìchē rén zhēn duō.","Xe buýt hôm nay đông người quá."],
+["B","是啊，因为现在是上班时间。","Shì a, yīnwèi xiànzài shì shàngbān shíjiān.","Đúng vậy, vì bây giờ là giờ đi làm."]
+]},
+{title:"Lỡ chuyến xe",tag:"Xe buýt & Tàu điện",lines:[
+["A","糟糕，我们错过公共汽车了。","Zāogāo, wǒmen cuòguò gōnggòngqìchē le.","Chết rồi, chúng ta lỡ xe buýt rồi."],
+["B","没关系，下一班车五分钟后就到。","Méi guānxi, xià yì bān chē wǔ fēnzhōng hòu jiù dào.","Không sao, chuyến sau 5 phút nữa là đến."]
+]},
+{title:"Đi tàu điện ngầm nhanh hơn",tag:"Xe buýt & Tàu điện",lines:[
+["A","坐地铁比坐公共汽车快多了。","Zuò dìtiě bǐ zuò gōnggòngqìchē kuài duō le.","Đi tàu điện ngầm nhanh hơn nhiều so với đi xe buýt."],
+["B","对，而且不堵车。","Duì, érqiě bù dǔchē.","Đúng vậy, hơn nữa không bị tắc đường."]
+]},
+{title:"Đặt vé online",tag:"Tàu hỏa",lines:[
+["A","你在网上买火车票了吗？","Nǐ zài wǎngshàng mǎi huǒchē piào le ma?","Bạn đã mua vé tàu trên mạng chưa?"],
+["B","买了，用手机很方便。","Mǎile, yòng shǒujī hěn fāngbiàn.","Mua rồi, dùng điện thoại rất tiện."]
+]},
+{title:"Tàu bị trễ",tag:"Tàu hỏa",lines:[
+["A","火车怎么还没到？","Huǒchē zěnme hái méi dào?","Sao tàu vẫn chưa đến?"],
+["B","可能晚点了，我们再等一下。","Kěnéng wǎndiǎn le, wǒmen zài děng yíxià.","Có thể trễ rồi, chúng ta chờ thêm chút nữa."]
+]},
+{title:"Trò chuyện trên tàu",tag:"Tàu hỏa",lines:[
+["A","你也是去河内旅游吗？","Nǐ yě shì qù Hénèi lǚyóu ma?","Bạn cũng đi Hà Nội du lịch à?"],
+["B","是的，我打算在那儿待三天。","Shì de, wǒ dǎsuàn zài nàr dāi sān tiān.","Đúng vậy, tôi định ở đó 3 ngày."]
+]},
+{title:"Check-in",tag:"Máy bay",lines:[
+["A","请问在哪儿办登机手续？","Qǐngwèn zài nǎr bàn dēngjī shǒuxù?","Xin hỏi làm thủ tục lên máy bay ở đâu?"],
+["B","在那边的柜台，请排队。","Zài nàbiān de guìtái, qǐng páiduì.","Ở quầy đằng kia, xin xếp hàng."]
+]},
+{title:"Chọn ghế ngồi",tag:"Máy bay",lines:[
+["A","你想坐靠窗还是靠走道？","Nǐ xiǎng zuò kàochuāng háishi kào zǒudào?","Bạn muốn ngồi cạnh cửa sổ hay lối đi?"],
+["B","我想坐靠窗，可以看风景。","Wǒ xiǎng zuò kàochuāng, kěyǐ kàn fēngjǐng.","Tôi muốn ngồi cạnh cửa sổ, có thể ngắm cảnh."]
+]},
+{title:"Sau khi hạ cánh",tag:"Máy bay",lines:[
+["A","飞机已经降落了，我们可以下飞机了。","Fēijī yǐjīng jiàngluò le, wǒmen kěyǐ xià fēijī le.","Máy bay đã hạ cánh rồi, chúng ta có thể xuống máy bay."],
+["B","太好了，我有点儿累了。","Tài hǎo le, wǒ yǒudiǎnr lèi le.","Tuyệt quá, tôi hơi mệt rồi."]
+]},
+{title:"Xác nhận vị trí",tag:"Gọi xe công nghệ",lines:[
+["A","司机说他到了，你在哪儿？","Sījī shuō tā dào le, nǐ zài nǎr?","Tài xế nói anh ấy đến rồi, bạn ở đâu?"],
+["B","我在超市门口，穿蓝色衣服。","Wǒ zài chāoshì ménkǒu, chuān lánsè yīfu.","Tôi ở cửa siêu thị, mặc áo màu xanh dương."]
+]},
+{title:"So sánh giá cước",tag:"Gọi xe công nghệ",lines:[
+["A","打车比坐公共汽车贵，但是更方便。","Dǎchē bǐ zuò gōnggòngqìchē guì, dànshì gèng fāngbiàn.","Gọi xe đắt hơn xe buýt, nhưng tiện hơn."],
+["B","对，特别是下雨天。","Duì, tèbié shì xiàyǔ tiān.","Đúng vậy, đặc biệt là ngày mưa."]
+]},
+{title:"Đánh giá tài xế",tag:"Gọi xe công nghệ",lines:[
+["A","这个司机开车开得又快又稳。","Zhège sījī kāichē kāi de yòu kuài yòu wěn.","Tài xế này lái xe vừa nhanh vừa vững."],
+["B","是啊，我要给他五星好评。","Shì a, wǒ yào gěi tā wǔ xīng hǎopíng.","Đúng vậy, tôi sẽ cho anh ấy đánh giá 5 sao."]
+]},
+{title:"So sánh giá",tag:"Mua sắm & Mặc cả",lines:[
+["A","这两件衣服哪个更便宜？","Zhè liǎng jiàn yīfu nǎge gèng piányi?","Hai cái áo này cái nào rẻ hơn?"],
+["B","这件比那件便宜二十块。","Zhè jiàn bǐ nà jiàn piányi èrshí kuài.","Cái này rẻ hơn cái kia 20 đồng."]
+]},
+{title:"Mặc cả thành công",tag:"Mua sắm & Mặc cả",lines:[
+["A","老板，能不能再便宜一点？","Lǎobǎn, néng bu néng zài piányi yìdiǎn?","Chủ tiệm ơi, có thể bớt thêm chút được không?"],
+["B","好吧，看你是老顾客，给你打九折。","Hǎo ba, kàn nǐ shì lǎo gùkè, gěi nǐ dǎ jiǔ zhé.","Được, thấy bạn là khách quen, giảm 10% cho bạn."]
+]},
+{title:"Trả bằng thẻ hay tiền mặt",tag:"Mua sắm & Mặc cả",lines:[
+["A","你付现金还是刷卡？","Nǐ fù xiànjīn háishi shuākǎ?","Bạn trả tiền mặt hay quẹt thẻ?"],
+["B","我用手机支付就可以了。","Wǒ yòng shǒujī zhīfù jiù kěyǐ le.","Tôi thanh toán bằng điện thoại là được."]
+]},
+{title:"Màu hợp với ai",tag:"Chọn màu sắc",lines:[
+["A","这个颜色好像不太适合我。","Zhège yánsè hǎoxiàng bú tài shìhé wǒ.","Màu này hình như không hợp với tôi lắm."],
+["B","那你试试黑色的，也很好看。","Nà nǐ shìshi hēisè de, yě hěn hǎokàn.","Vậy bạn thử màu đen xem, cũng rất đẹp."]
+]},
+{title:"Chọn màu quà tặng",tag:"Chọn màu sắc",lines:[
+["A","送女孩子什么颜色的礼物比较好？","Sòng nǚháizi shénme yánsè de lǐwù bǐjiào hǎo?","Tặng con gái quà màu gì thì tốt hơn?"],
+["B","粉色或者紫色都不错。","Fěnsè huòzhě zǐsè dōu búcuò.","Màu hồng hoặc màu tím đều khá ổn."]
+]},
+{title:"Màu sắc mùa thu",tag:"Chọn màu sắc",lines:[
+["A","秋天的树叶变成了黄色和橙色。","Qiūtiān de shùyè biànchéngle huángsè hé chéngsè.","Lá cây mùa thu chuyển thành màu vàng và cam."],
+["B","真美，我们去拍照吧。","Zhēn měi, wǒmen qù pāizhào ba.","Đẹp thật, chúng ta đi chụp ảnh đi."]
+]},
+{title:"Khuyến mãi",tag:"Siêu thị",lines:[
+["A","这个牌子的牛奶今天打折。","Zhège páizi de niúnǎi jīntiān dǎzhé.","Sữa hãng này hôm nay giảm giá."],
+["B","太好了，我们多买几盒吧。","Tài hǎo le, wǒmen duō mǎi jǐ hé ba.","Tuyệt quá, chúng ta mua thêm mấy hộp đi."]
+]},
+{title:"Quên mang túi",tag:"Siêu thị",lines:[
+["A","糟糕，我忘了带购物袋。","Zāogāo, wǒ wàngle dài gòuwù dài.","Chết rồi, tôi quên mang túi mua sắm."],
+["B","没关系，这里可以买一个。","Méi guānxi, zhèlǐ kěyǐ mǎi yí ge.","Không sao, ở đây có thể mua một cái."]
+]},
+{title:"Thanh toán tự động",tag:"Siêu thị",lines:[
+["A","现在超市都有自助结账机了。","Xiànzài chāoshì dōu yǒu zìzhù jiézhàng jī le.","Bây giờ siêu thị nào cũng có máy tự thanh toán rồi."],
+["B","对，用起来又快又方便。","Duì, yòng qǐlái yòu kuài yòu fāngbiàn.","Đúng vậy, dùng vừa nhanh vừa tiện."]
+]},
+{title:"Lịch trình bận rộn",tag:"Sinh hoạt hàng ngày",lines:[
+["A","你今天的时间表怎么这么满？","Nǐ jīntiān de shíjiānbiǎo zěnme zhème mǎn?","Sao lịch trình hôm nay của bạn kín thế?"],
+["B","因为下午还要去补习班。","Yīnwèi xiàwǔ hái yào qù bǔxíbān.","Vì buổi chiều còn phải đi học thêm."]
+]},
+{title:"Chia sẻ việc nhà",tag:"Sinh hoạt hàng ngày",lines:[
+["A","你在家帮忙做什么家务？","Nǐ zài jiā bāngmáng zuò shénme jiāwù?","Ở nhà bạn giúp làm việc nhà gì?"],
+["B","我每天洗碗，还打扫房间。","Wǒ měitiān xǐ wǎn, hái dǎsǎo fángjiān.","Mỗi ngày tôi rửa bát, còn dọn phòng."]
+]},
+{title:"Cuối ngày",tag:"Sinh hoạt hàng ngày",lines:[
+["A","今天虽然很累，但是很开心。","Jīntiān suīrán hěn lèi, dànshì hěn kāixīn.","Hôm nay tuy mệt nhưng rất vui."],
+["B","早点休息，明天继续加油。","Zǎodiǎn xiūxi, míngtiān jìxù jiāyóu.","Nghỉ ngơi sớm đi, ngày mai tiếp tục cố gắng."]
+]},
+{title:"Lên kế hoạch",tag:"Du lịch cuối tuần",lines:[
+["A","这个周末我们去哪儿玩？","Zhège zhōumò wǒmen qù nǎr wán?","Cuối tuần này chúng ta đi đâu chơi?"],
+["B","听说海边风景很美，我们去那儿吧。","Tīngshuō hǎibiān fēngjǐng hěn měi, wǒmen qù nàr ba.","Nghe nói cảnh biển rất đẹp, chúng ta đi đó đi."]
+]},
+{title:"Chuẩn bị hành lý",tag:"Du lịch cuối tuần",lines:[
+["A","别忘了带防晒霜和帽子。","Bié wàngle dài fángshàishuāng hé màozi.","Đừng quên mang kem chống nắng và mũ."],
+["B","好的，我都准备好了。","Hǎo de, wǒ dōu zhǔnbèi hǎo le.","Được, tôi chuẩn bị xong hết rồi."]
+]},
+{title:"Kỷ niệm chuyến đi",tag:"Du lịch cuối tuần",lines:[
+["A","这次旅行让我认识了很多新朋友。","Zhè cì lǚxíng ràng wǒ rènshile hěn duō xīn péngyou.","Chuyến đi này khiến tôi quen được nhiều bạn mới."],
+["B","希望我们以后还能一起旅游。","Xīwàng wǒmen yǐhòu hái néng yìqǐ lǚyóu.","Hy vọng sau này chúng ta vẫn có thể cùng du lịch."]
+]}
+],
 dialogues:{
 "Công việc & Nghề nghiệp":[
 {title:"Giới thiệu công việc",lines:[
@@ -883,6 +1137,129 @@ grammarQuiz:[
 {q:"学习要___。(Học tập cần kiên trì.)",opts:["坚持","成功","变化","可能"],a:0},
 {q:"手机让生活更___。(Điện thoại làm cuộc sống tiện lợi hơn.)",opts:["方便","科学","技术","发展"],a:0}
 ],
+readings:[
+{title:"Áp lực học tập",tag:"Trường học",lines:[
+["A","最近压力很大，作业太多了。","Zuìjìn yālì hěn dà, zuòyè tài duō le.","Gần đây áp lực lớn quá, bài tập quá nhiều."],
+["B","别着急，一步一步来就好了。","Bié zháojí, yí bù yí bù lái jiù hǎo le.","Đừng lo, làm từng bước một là được."],
+["A","谢谢你，我会调整心态的。","Xièxie nǐ, wǒ huì tiáozhěng xīntài de.","Cảm ơn bạn, tôi sẽ điều chỉnh tâm lý."]
+]},
+{title:"Chọn trường",tag:"Trường học",lines:[
+["A","你打算考哪所中学？","Nǐ dǎsuàn kǎo nǎ suǒ zhōngxué?","Bạn định thi vào trường trung học nào?"],
+["B","我还没决定，要看考试成绩。","Wǒ hái méi juédìng, yào kàn kǎoshì chéngjì.","Tôi vẫn chưa quyết định, còn tùy vào kết quả thi."]
+]},
+{title:"Học nhóm qua mạng",tag:"Trường học",lines:[
+["A","我们可以用视频通话一起复习。","Wǒmen kěyǐ yòng shìpín tōnghuà yìqǐ fùxí.","Chúng ta có thể gọi video cùng ôn tập."],
+["B","好主意，这样更方便交流。","Hǎo zhǔyi, zhèyàng gèng fāngbiàn jiāoliú.","Ý hay đó, như vậy trao đổi tiện hơn."]
+]},
+{title:"Thẻ giao thông điện tử",tag:"Xe buýt & Tàu điện",lines:[
+["A","现在坐地铁只要刷手机就行了。","Xiànzài zuò dìtiě zhǐyào shuā shǒujī jiù xíng le.","Bây giờ đi tàu điện ngầm chỉ cần quẹt điện thoại là được."],
+["B","是啊，不用买票真方便。","Shì a, bú yòng mǎi piào zhēn fāngbiàn.","Đúng vậy, không cần mua vé thật tiện."]
+]},
+{title:"Giờ cao điểm",tag:"Xe buýt & Tàu điện",lines:[
+["A","早高峰的时候地铁特别挤。","Zǎo gāofēng de shíhou dìtiě tèbié jǐ.","Giờ cao điểm buổi sáng tàu điện ngầm rất chật."],
+["B","所以我尽量早一点出门。","Suǒyǐ wǒ jǐnliàng zǎo yìdiǎn chūmén.","Vì vậy tôi cố gắng ra khỏi nhà sớm hơn."]
+]},
+{title:"Xem tuyến đường",tag:"Xe buýt & Tàu điện",lines:[
+["A","用导航软件很容易找到换乘的路线。","Yòng dǎoháng ruǎnjiàn hěn róngyì zhǎodào huànchéng de lùxiàn.","Dùng phần mềm chỉ đường rất dễ tìm được tuyến chuyển tàu."],
+["B","对，而且能看到实时到站时间。","Duì, érqiě néng kàndào shíshí dàozhàn shíjiān.","Đúng vậy, hơn nữa có thể xem thời gian đến trạm thực tế."]
+]},
+{title:"Đặt vé qua app",tag:"Tàu hỏa",lines:[
+["A","我用手机软件订了明天的火车票。","Wǒ yòng shǒujī ruǎnjiàn dìngle míngtiān de huǒchē piào.","Tôi đã dùng phần mềm điện thoại đặt vé tàu ngày mai."],
+["B","记得提前取票或者用电子票。","Jìde tíqián qǔ piào huòzhě yòng diànzǐ piào.","Nhớ lấy vé trước hoặc dùng vé điện tử."]
+]},
+{title:"Đổi vé",tag:"Tàu hỏa",lines:[
+["A","我想把票改到下午的车次。","Wǒ xiǎng bǎ piào gǎidào xiàwǔ de chēcì.","Tôi muốn đổi vé sang chuyến buổi chiều."],
+["B","可以，不过需要付一点手续费。","Kěyǐ, búguò xūyào fù yìdiǎn shǒuxùfèi.","Được, nhưng cần trả một chút phí thủ tục."]
+]},
+{title:"Trò chuyện cùng khách lạ",tag:"Tàu hỏa",lines:[
+["A","请问，这个座位有人坐吗？","Qǐngwèn, zhège zuòwèi yǒu rén zuò ma?","Xin hỏi, chỗ này có ai ngồi không?"],
+["B","没有，你坐吧。","Méiyǒu, nǐ zuò ba.","Không, bạn ngồi đi."]
+]},
+{title:"Check-in online",tag:"Máy bay",lines:[
+["A","你在网上办好登机手续了吗？","Nǐ zài wǎngshàng bànhǎo dēngjī shǒuxù le ma?","Bạn làm thủ tục lên máy bay online xong chưa?"],
+["B","办好了，直接扫二维码登机就行。","Bànhǎo le, zhíjiē sǎo èrwéimǎ dēngjī jiù xíng.","Xong rồi, chỉ cần quét mã QR để lên máy bay."]
+]},
+{title:"Delay chuyến bay",tag:"Máy bay",lines:[
+["A","由于天气原因，航班延误了两个小时。","Yóuyú tiānqì yuányīn, hángbān yánwùle liǎng ge xiǎoshí.","Do thời tiết, chuyến bay bị trễ 2 tiếng."],
+["B","真麻烦，我们只能在机场等了。","Zhēn máfan, wǒmen zhǐ néng zài jīchǎng děng le.","Thật phiền, chúng ta chỉ có thể chờ ở sân bay thôi."]
+]},
+{title:"Wifi trên máy bay",tag:"Máy bay",lines:[
+["A","这趟航班上有免费网络吗？","Zhè tàng hángbān shàng yǒu miǎnfèi wǎngluò ma?","Chuyến bay này có mạng miễn phí không?"],
+["B","好像有，我们可以问问空姐。","Hǎoxiàng yǒu, wǒmen kěyǐ wènwen kōngjiě.","Hình như có, chúng ta có thể hỏi tiếp viên."]
+]},
+{title:"So sánh app gọi xe",tag:"Gọi xe công nghệ",lines:[
+["A","这个叫车软件比那个便宜一些。","Zhège jiàochē ruǎnjiàn bǐ nàge piányi yìxiē.","App gọi xe này rẻ hơn app kia một chút."],
+["B","不过那个软件的司机评价更高。","Búguò nàge ruǎnjiàn de sījī píngjià gèng gāo.","Nhưng tài xế của app kia được đánh giá cao hơn."]
+]},
+{title:"Chia sẻ vị trí",tag:"Gọi xe công nghệ",lines:[
+["A","我把实时位置分享给你了，方便找我。","Wǒ bǎ shíshí wèizhi fēnxiǎng gěi nǐ le, fāngbiàn zhǎo wǒ.","Tôi đã chia sẻ vị trí thời gian thực cho bạn, để dễ tìm tôi."],
+["B","收到了，我马上就到。","Shōudào le, wǒ mǎshàng jiù dào.","Nhận được rồi, tôi sắp đến ngay."]
+]},
+{title:"Đánh giá dịch vụ",tag:"Gọi xe công nghệ",lines:[
+["A","通过这个软件，我们可以直接给司机评分。","Tōngguò zhège ruǎnjiàn, wǒmen kěyǐ zhíjiē gěi sījī píngfēn.","Thông qua phần mềm này, chúng ta có thể trực tiếp đánh giá tài xế."],
+["B","这样以后的乘客能了解服务质量。","Zhèyàng yǐhòu de chéngkè néng liǎojiě fúwù zhìliàng.","Như vậy hành khách sau này có thể hiểu chất lượng dịch vụ."]
+]},
+{title:"Săn khuyến mãi online",tag:"Mua sắm & Mặc cả",lines:[
+["A","这件外套在网上打五折。","Zhè jiàn wàitào zài wǎngshàng dǎ wǔ zhé.","Cái áo khoác này trên mạng giảm 50%."],
+["B","真的吗？我也要去看看。","Zhēn de ma? Wǒ yě yào qù kànkan.","Thật á? Tôi cũng phải đi xem thử."]
+]},
+{title:"Trả góp",tag:"Mua sắm & Mặc cả",lines:[
+["A","这个手机可以分期付款吗？","Zhège shǒujī kěyǐ fēnqī fùkuǎn ma?","Điện thoại này có thể trả góp không?"],
+["B","可以，每个月还一点就行。","Kěyǐ, měi ge yuè huán yìdiǎn jiù xíng.","Được, mỗi tháng trả một chút là được."]
+]},
+{title:"Đổi trả hàng",tag:"Mua sắm & Mặc cả",lines:[
+["A","如果不合适，可以退货吗？","Rúguǒ bù héshì, kěyǐ tuìhuò ma?","Nếu không vừa, có thể trả hàng không?"],
+["B","可以，七天内都能退换。","Kěyǐ, qī tiān nèi dōu néng tuìhuàn.","Được, trong vòng 7 ngày đều có thể đổi trả."]
+]},
+{title:"Màu sắc thời trang",tag:"Chọn màu sắc",lines:[
+["A","今年流行什么颜色？","Jīnnián liúxíng shénme yánsè?","Năm nay thịnh hành màu gì?"],
+["B","听说米色和浅绿色很受欢迎。","Tīngshuō mǐsè hé qiǎn lǜsè hěn shòu huānyíng.","Nghe nói màu be và xanh lá nhạt rất được ưa chuộng."]
+]},
+{title:"Phối màu trang trí",tag:"Chọn màu sắc",lines:[
+["A","房间的颜色对心情有影响吗？","Fángjiān de yánsè duì xīnqíng yǒu yǐngxiǎng ma?","Màu sắc của phòng có ảnh hưởng đến tâm trạng không?"],
+["B","当然，暖色调让人更放松。","Dāngrán, nuǎn sèdiào ràng rén gèng fàngsōng.","Đương nhiên, tông màu ấm khiến người ta thư giãn hơn."]
+]},
+{title:"Chọn màu xe",tag:"Chọn màu sắc",lines:[
+["A","你想买什么颜色的自行车？","Nǐ xiǎng mǎi shénme yánsè de zìxíngchē?","Bạn muốn mua xe đạp màu gì?"],
+["B","我比较喜欢黑色，比较耐脏。","Wǒ bǐjiào xǐhuan hēisè, bǐjiào nài zāng.","Tôi khá thích màu đen, đỡ bám bẩn hơn."]
+]},
+{title:"Đặt hàng giao tận nhà",tag:"Mua sắm hiện đại",lines:[
+["A","现在网上买东西，快递很快就到。","Xiànzài wǎngshàng mǎi dōngxi, kuàidì hěn kuài jiù dào.","Bây giờ mua đồ trên mạng, hàng chuyển phát nhanh rất nhanh là đến."],
+["B","对，有的当天就能送到。","Duì, yǒude dàngtiān jiù néng sòngdào.","Đúng vậy, có cái ngay trong ngày là giao được rồi."]
+]},
+{title:"Đặt đồ ăn",tag:"Mua sắm hiện đại",lines:[
+["A","今天不想做饭，我们点外卖吧。","Jīntiān bù xiǎng zuò fàn, wǒmen diǎn wàimài ba.","Hôm nay không muốn nấu cơm, chúng ta gọi đồ ăn đi."],
+["B","好啊，你想吃什么？","Hǎo a, nǐ xiǎng chī shénme?","Được đó, bạn muốn ăn gì?"]
+]},
+{title:"So sánh giá giữa các app",tag:"Mua sắm hiện đại",lines:[
+["A","这个平台的价格比另一个便宜。","Zhège píngtái de jiàgé bǐ lìng yí ge piányi.","Giá của nền tảng này rẻ hơn nền tảng kia."],
+["B","好的，那我们就用这个吧。","Hǎo de, nà wǒmen jiù yòng zhège ba.","Được, vậy chúng ta dùng cái này đi."]
+]},
+{title:"Đồng hồ thông minh",tag:"Sinh hoạt hiện đại",lines:[
+["A","这个智能手表能提醒我喝水。","Zhège zhìnéng shǒubiǎo néng tíxǐng wǒ hē shuǐ.","Cái đồng hồ thông minh này có thể nhắc tôi uống nước."],
+["B","真方便，对健康很有帮助。","Zhēn fāngbiàn, duì jiànkāng hěn yǒu bāngzhù.","Thật tiện, rất có ích cho sức khỏe."]
+]},
+{title:"Quản lý thời gian",tag:"Sinh hoạt hiện đại",lines:[
+["A","我用手机软件安排每天的计划。","Wǒ yòng shǒujī ruǎnjiàn ānpái měitiān de jìhuà.","Tôi dùng phần mềm điện thoại sắp xếp kế hoạch mỗi ngày."],
+["B","这样确实能提高效率。","Zhèyàng quèshí néng tígāo xiàolǜ.","Như vậy đúng là có thể nâng cao hiệu suất."]
+]},
+{title:"Giảm dùng điện thoại",tag:"Sinh hoạt hiện đại",lines:[
+["A","最近我尽量少用手机，多看书。","Zuìjìn wǒ jǐnliàng shǎo yòng shǒujī, duō kàn shū.","Gần đây tôi cố gắng ít dùng điện thoại, đọc sách nhiều hơn."],
+["B","这个习惯很不错，我也要试试。","Zhège xíguàn hěn búcuò, wǒ yě yào shìshi.","Thói quen này khá tốt, tôi cũng phải thử xem."]
+]},
+{title:"Lên kế hoạch bằng app",tag:"Du lịch hiện đại",lines:[
+["A","我用手机软件查了去大叻的路线。","Wǒ yòng shǒujī ruǎnjiàn chále qù Dàlè de lùxiàn.","Tôi đã dùng phần mềm điện thoại tra tuyến đường đi Đà Lạt."],
+["B","那我们按照这个计划出发吧。","Nà wǒmen ànzhào zhège jìhuà chūfā ba.","Vậy chúng ta xuất phát theo kế hoạch này đi."]
+]},
+{title:"Chia sẻ hành trình",tag:"Du lịch hiện đại",lines:[
+["A","这次旅行的照片我发到网上了。","Zhè cì lǚxíng de zhàopiàn wǒ fā dào wǎngshàng le.","Ảnh chuyến đi lần này tôi đã đăng lên mạng rồi."],
+["B","大家都说风景拍得很美。","Dàjiā dōu shuō fēngjǐng pāi de hěn měi.","Mọi người đều nói cảnh chụp rất đẹp."]
+]},
+{title:"Tổng kết chuyến đi",tag:"Du lịch hiện đại",lines:[
+["A","这次旅行虽然很累，但是收获很多。","Zhè cì lǚxíng suīrán hěn lèi, dànshì shōuhuò hěn duō.","Chuyến đi này tuy mệt nhưng thu hoạch được nhiều."],
+["B","希望下次我们能去更远的地方。","Xīwàng xiàcì wǒmen néng qù gèng yuǎn de dìfang.","Hy vọng lần sau chúng ta có thể đi nơi xa hơn."]
+]}
+],
 dialogues:{
 "Cảm xúc & Tính cách":[
 {title:"An ủi bạn",lines:[
@@ -1000,12 +1377,49 @@ let curTopicIdx = 0;
 
 const LEVEL_LABEL = {hsk1:"HSK1", hsk2:"HSK2", hsk3:"HSK3"};
 
+/* ---- TTS: xử lý riêng cho lỗi Safari/Chrome iOS cũ hay câm tiếng khi bấm loa ---- */
+let zhVoice = null;
+function pickZhVoice(){
+  if(!('speechSynthesis' in window)) return;
+  const voices = window.speechSynthesis.getVoices();
+  zhVoice = voices.find(v=>v.lang==='zh-CN')
+         || voices.find(v=>v.lang && v.lang.toLowerCase().startsWith('zh'))
+         || null;
+}
+if('speechSynthesis' in window){
+  pickZhVoice();
+  window.speechSynthesis.onvoiceschanged = pickZhVoice;
+}
+// iOS cần một lần "mở khoá" bằng cử chỉ chạm đầu tiên trước khi speechSynthesis chịu phát ra tiếng thật
+let __ttsUnlocked = false;
+function unlockTTS(){
+  if(__ttsUnlocked || !('speechSynthesis' in window)) return;
+  try{
+    const u = new SpeechSynthesisUtterance(' ');
+    u.volume = 0.01;
+    window.speechSynthesis.speak(u);
+    __ttsUnlocked = true;
+  }catch(e){}
+}
+document.addEventListener('touchend', unlockTTS, {once:true, passive:true});
+document.addEventListener('click', unlockTTS, {once:true});
+
+let __ttsUtterance = null; // giữ tham chiếu — Safari/WebKit cũ có thể "câm" tiếng nếu utterance bị dọn rác giữa chừng
 function speak(text){
   if(!('speechSynthesis' in window)) return;
+  const synth = window.speechSynthesis;
+  synth.cancel();
   const u = new SpeechSynthesisUtterance(text);
-  u.lang = 'zh-CN'; u.rate = 0.85;
-  window.speechSynthesis.cancel();
-  window.speechSynthesis.speak(u);
+  u.lang = 'zh-CN';
+  u.rate = 0.85;
+  if(zhVoice) u.voice = zhVoice;
+  __ttsUtterance = u;
+  // một số bản iOS cần khoảng trễ ngắn sau cancel() + resume() thì mới chịu phát,
+  // gọi ngay lập tức sau cancel() có thể bị bỏ qua âm thầm trên Safari/Chrome iOS cũ
+  setTimeout(()=>{
+    if(synth.paused) synth.resume();
+    synth.speak(u);
+  }, 80);
 }
 
 function praise(good){
@@ -1077,7 +1491,7 @@ document.getElementById('meaningToggle').addEventListener('click', function(){
    ============================================================ */
 function renderTopicSelector(){
   const area = document.getElementById('topicArea');
-  if(curSection==='grammar'){ area.innerHTML=''; return; }
+  if(curSection==='grammar' || curSection==='reading'){ area.innerHTML=''; return; }
   const topics = DATA[curLevel].topics;
   let html = '<div class="topic-grid">';
   topics.forEach((t,i)=>{
@@ -1109,6 +1523,36 @@ function renderAll(){
   else if(curSection==='fill') renderFill(panel);
   else if(curSection==='order') renderOrder(panel);
   else if(curSection==='dialogue') renderDialogue(panel);
+  else if(curSection==='reading') renderReading(panel);
+}
+
+/* ---- BÀI ĐỌC (tổng hợp toàn bộ hội thoại thành các bài đọc đánh số) ---- */
+function renderReading(panel){
+  const lvl = DATA[curLevel];
+  const lessons = lvl.readings || [];
+  let html = `<div class="panel"><h3 class="section-title">📖 Bài đọc ${LEVEL_LABEL[curLevel]}</h3>
+    <div class="empty-note">${lessons.length} bài đọc luyện tập, gắn với đời sống học sinh và tình huống hiện đại (đi học, đi tàu xe, mua sắm, du lịch...).</div></div>`;
+  lessons.forEach((lesson,i)=>{
+    const fullZh = lesson.lines.map(l=>l[1]).join('');
+    html += `<div class="panel" style="margin-bottom:14px;">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:4px;">
+        <b style="font-size:16px;">Bài ${i+1}: ${lesson.title}</b>
+        <button class="speak-btn" onclick="speak('${fullZh.replace(/'/g,"")}')">🔊</button>
+      </div>
+      <div style="font-size:12px;color:#8a8a9a;margin-bottom:10px;">Chủ đề: ${lesson.tag||''}</div>`;
+    lesson.lines.forEach(l=>{
+      html += `<div class="dialogue-line">
+        <div class="dialogue-role">${l[0]}</div>
+        <div class="dialogue-bubble">
+          <div style="font-size:16px;font-weight:700;">${l[1]} <button class="small-btn" onclick="speak('${l[1].replace(/'/g,"")}')">🔊</button></div>
+          <div class="word-pinyin ${STATE.showPinyin?'':'hidden-note'}" style="font-size:13px;">${l[2]}</div>
+          <div class="word-meaning ${STATE.showMeaning?'':'hidden-note'}" style="font-size:13px;">${l[3]}</div>
+        </div>
+      </div>`;
+    });
+    html += `</div>`;
+  });
+  panel.innerHTML = html;
 }
 
 /* ---- VOCAB LIST + quiz ---- */
