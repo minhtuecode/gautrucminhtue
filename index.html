@@ -6,6 +6,7 @@
 <title>🐼 Gấu Trúc Minh Tuệ - Ôn tập HSK</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/hanzi-writer@3/dist/hanzi-writer.min.js"></script>
 <style>
 :root{
   --hsk1: #3fae6a; --hsk1-light:#e6f7ec;
@@ -111,6 +112,41 @@ button{font-family:'Nunito',sans-serif;cursor:pointer;}
 .praise-toast.bad{background:#c85a3f;}
 
 .empty-note{color:#9a9aab;font-size:13.5px;padding:10px 2px;}
+
+/* ---- Writing practice (Luyện viết) ---- */
+.writing-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(52px,1fr));gap:8px;margin-top:12px;}
+.writing-char-btn{aspect-ratio:1;border:2px solid #eee;border-radius:12px;background:#fff;font-size:20px;font-weight:800;font-family:'Baloo 2',cursive;color:#333;box-shadow:0 3px 6px rgba(0,0,0,.05);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;line-height:1;padding:2px;}
+.writing-char-btn .wc-icon{font-size:13px;}
+.writing-char-btn.active{border-color:var(--accent);color:var(--accent);background:var(--hsk1-light);}
+.writing-detail{margin-top:16px;}
+.writing-head{display:flex;align-items:center;gap:14px;margin-bottom:14px;}
+.writing-hanzi-big{font-size:46px;font-weight:800;font-family:'Baloo 2',cursive;line-height:1;}
+.writing-icon{font-size:30px;line-height:1;}
+.writing-meta .pinyin{color:var(--accent);font-weight:800;font-size:16px;}
+.writing-meta .meaning{color:#555;font-size:14px;margin-top:2px;}
+.radical-list{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px;}
+.radical-chip{background:var(--hsk1-light);color:var(--hsk1);border-radius:12px;padding:7px 12px;font-size:12.5px;font-weight:700;}
+.radical-chip b{font-size:17px;margin-right:5px;font-family:'Baloo 2',cursive;}
+.mnemonic-box{background:#fff8ef;border-left:4px solid var(--gold);border-radius:10px;padding:12px 14px;font-size:13.5px;color:#5a5a4f;line-height:1.55;margin-bottom:14px;}
+.writer-stage{display:flex;justify-content:center;margin-bottom:6px;}
+#hanziWriterTarget{background:#fafafc;border-radius:16px;border:2px dashed #ddd;}
+.writer-controls{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap;}
+.writer-controls button{flex:1;min-width:100px;border:none;border-radius:12px;padding:12px 8px;font-weight:800;font-size:12.5px;}
+.writer-controls .btn-anim{background:var(--hsk2-light);color:var(--hsk2);}
+.writer-controls .btn-quiz{background:var(--accent);color:#fff;}
+.writer-controls .btn-reset{background:#f2f2f6;color:#666;}
+.writing-quiz-msg{margin-top:10px;}
+
+/* ---- Speaking practice (Luyện nói) ---- */
+.speaking-word{text-align:center;padding:18px 10px 10px;}
+.speaking-hanzi{font-size:52px;font-weight:800;font-family:'Baloo 2',cursive;line-height:1.1;}
+.speaking-word .word-pinyin{font-size:16px;margin-top:6px;}
+.speaking-word .word-meaning{font-size:14px;margin-top:2px;}
+.speaking-actions{display:flex;justify-content:center;margin:10px 0 16px;}
+.mic-btn{display:block;width:100%;border:none;border-radius:16px;padding:18px;background:var(--accent);color:#fff;font-weight:800;font-size:16px;box-shadow:var(--shadow);}
+.mic-btn.listening{background:var(--danger);animation:mic-pulse 1s infinite;}
+@keyframes mic-pulse{0%{opacity:1;}50%{opacity:.6;}100%{opacity:1;}}
+.mic-btn:disabled{opacity:.85;}
 .section-title{font-size:19px;margin:2px 0 12px;}
 .small-btn{border:none;border-radius:10px;padding:8px 12px;font-size:12.5px;font-weight:800;background:#f2f2f6;color:#666;}
 .app-footer{text-align:center;font-size:12.5px;color:#a8a8b8;padding:22px 10px 6px;font-weight:700;}
@@ -138,6 +174,8 @@ button{font-family:'Nunito',sans-serif;cursor:pointer;}
   <div class="toggle-row">
     <div class="toggle-pill" id="pinyinToggle"><div class="switch on"></div> Hiện Pinyin</div>
     <div class="toggle-pill" id="meaningToggle"><div class="switch on"></div> Hiện nghĩa tiếng Việt</div>
+    <div class="toggle-pill">✏️ <input type="text" id="studentNameInput" placeholder="Tên bé" maxlength="20"
+      style="border:none;outline:none;font-weight:800;font-size:13px;width:96px;background:transparent;color:#333;font-family:'Nunito',sans-serif;"></div>
   </div>
 
   <div class="section-nav">
@@ -147,6 +185,8 @@ button{font-family:'Nunito',sans-serif;cursor:pointer;}
     <button data-sec="order">🔀 Sắp xếp câu</button>
     <button data-sec="dialogue">💬 Hội thoại</button>
     <button data-sec="reading">📖 Bài đọc</button>
+    <button data-sec="writing">✍️ Luyện viết</button>
+    <button data-sec="speaking">🗣️ Luyện nói</button>
   </div>
 
   <div id="topicArea"></div>
@@ -1333,6 +1373,117 @@ dialogues:{
 };
 
 /* ============================================================
+   WRITING DATA — chữ Hán đơn (đã có trong từ vựng) dùng để
+   luyện thứ tự nét viết + ghi nhớ qua bộ thủ
+   ============================================================ */
+const WRITING_DATA = {
+"请":{icon:"🙏",py:"qǐng",meaning:"mời, xin",radicals:[["讠","ngôn","lời nói"],["青","qīng","xanh, tuổi trẻ"]],story:"Lời nói (讠) trong sáng như màu xanh (青) của tuổi trẻ — đó là một lời MỜI lịch sự."},
+"家":{icon:"🏠",py:"jiā",meaning:"nhà",radicals:[["宀","miên","mái nhà"],["豕","thỉ","con lợn"]],story:"Dưới mái nhà (宀) có nuôi một con lợn (豕) — ngày xưa nhà nào có lợn là nhà no đủ, đó chính là NHÀ."},
+"你":{icon:"🫵",py:"nǐ",meaning:"bạn",radicals:[["亻","nhân","người đứng"],["尔","nhĩ","ngươi (từ cổ)"]],story:"Một người (亻) đang đứng gọi 'ngươi' (尔) với bạn — đó chính là chữ BẠN."},
+"我":{icon:"🙋",py:"wǒ",meaning:"tôi",radicals:[["手","thủ","tay (biến thể)"],["戈","qua","cây thương"]],story:"Bàn tay (手, ở nét trái) cầm cây thương (戈) để tự bảo vệ mình — đó chính là TÔI."},
+"您":{icon:"🙇",py:"nín",meaning:"ngài (kính trọng)",radicals:[["你","nǐ","bạn"],["心","xīn","trái tim"]],story:"Chữ BẠN (你) đặt lên trên trái tim (心) — dùng cả tấm lòng để xưng hô kính trọng, đó là NGÀI."},
+"一":{icon:"1️⃣",py:"yī",meaning:"một",radicals:[],story:"Chỉ một nét ngang duy nhất — hình ảnh đơn giản nhất, tượng trưng cho số MỘT."},
+"二":{icon:"2️⃣",py:"èr",meaning:"hai",radicals:[],story:"Hai nét ngang xếp chồng lên nhau — tượng trưng cho số HAI."},
+"三":{icon:"3️⃣",py:"sān",meaning:"ba",radicals:[],story:"Ba nét ngang xếp chồng lên nhau — tượng trưng cho số BA."},
+"几":{icon:"❓",py:"jǐ",meaning:"mấy",radicals:[],story:"Hình chiếc bàn nhỏ có chân uốn cong — mượn hình ảnh này để hỏi số lượng: MẤY."},
+"点":{icon:"🕐",py:"diǎn",meaning:"giờ, chấm, điểm",radicals:[["占","zhàn","chiếm giữ"],["灬","huǒ","lửa (4 chấm)"]],story:"Chiếm giữ (占) một khoảnh khắc nhỏ, sáng như đốm lửa (灬) — đó là một ĐIỂM, cũng là cách nói GIỜ."},
+"年":{icon:"🎉",py:"nián",meaning:"năm",radicals:[],story:"Hình ảnh cổ vẽ người gánh bó lúa chín trở về — mỗi mùa lúa chín là một NĂM trôi qua."},
+"月":{icon:"🌙",py:"yuè",meaning:"tháng, mặt trăng",radicals:[],story:"Hình vẽ mặt trăng khuyết — mặt trăng tròn rồi khuyết một vòng chính là một THÁNG."},
+"号":{icon:"🔢",py:"hào",meaning:"ngày, số hiệu",radicals:[["口","kǒu","miệng"],["丂","kǎo","uốn khúc"]],story:"Miệng (口) cất tiếng gọi vang, uốn lượn ngân dài (丂) — đó là tiếng gọi SỐ HIỆU, gọi NGÀY."},
+"岁":{icon:"🎂",py:"suì",meaning:"tuổi",radicals:[["山","shān","núi (biến thể)"],["夕","xī","buổi tối"]],story:"Như ngọn núi (山) trải qua biết bao buổi chiều tà (夕) — mỗi vòng như vậy là thêm một TUỔI."},
+"五":{icon:"5️⃣",py:"wǔ",meaning:"năm (số)",radicals:[],story:"Hai nét ngang kẹp lấy một hình chéo ở giữa — biểu tượng cổ cho số NĂM."},
+"六":{icon:"6️⃣",py:"liù",meaning:"sáu",radicals:[],story:"Hình mái nhà nhỏ đặt trên hai chân choãi ra — biểu tượng cổ cho số SÁU."},
+"七":{icon:"7️⃣",py:"qī",meaning:"bảy",radicals:[],story:"Một nét ngang bị một nét sổ cong cắt qua — biểu tượng cổ cho số BẢY."},
+"八":{icon:"8️⃣",py:"bā",meaning:"tám",radicals:[],story:"Hai nét chéo tách ra hai bên như đang chia đôi vật gì đó — biểu tượng cổ cho số TÁM."},
+"九":{icon:"9️⃣",py:"jiǔ",meaning:"chín",radicals:[],story:"Hình một cánh tay cong ở khuỷu — biểu tượng cổ cho số CHÍN, số lớn gần như trọn vẹn."},
+"十":{icon:"🔟",py:"shí",meaning:"mười",radicals:[],story:"Một nét ngang cắt một nét sổ dọc tạo hình chữ thập — biểu tượng cho số MƯỜI, tròn đầy trọn vẹn."},
+"吃":{icon:"🍚",py:"chī",meaning:"ăn",radicals:[["口","kǒu","miệng"],["乞","qǐ","xin, cầu khẩn"]],story:"Miệng (口) mở ra xin (乞) thức ăn — đó chính là hành động ĂN."},
+"喝":{icon:"🥤",py:"hē",meaning:"uống",radicals:[["口","kǒu","miệng"],["曷","hé","sao, thế nào"]],story:"Miệng (口) cứ hỏi mãi 'sao chưa có nước' (曷) — vội vàng đưa lên UỐNG ngay."},
+"菜":{icon:"🥬",py:"cài",meaning:"món ăn, rau",radicals:[["艹","cǎo","cỏ, thực vật"],["采","cǎi","hái"]],story:"Hái (采) rau cỏ (艹) trong vườn đem về chế biến — đó là RAU, MÓN ĂN."},
+"水":{icon:"💧",py:"shuǐ",meaning:"nước",radicals:[],story:"Hình dòng nước uốn lượn chảy — tượng hình trực tiếp của NƯỚC."},
+"茶":{icon:"🍵",py:"chá",meaning:"trà",radicals:[["艹","cǎo","cỏ, thực vật"],["人","rén","người"],["木","mù","cây"]],story:"Giữa cỏ cây (艹 và 木) có bóng người (人) đang hái lá — hãm thành chén TRÀ thơm."},
+"鱼":{icon:"🐟",py:"yú",meaning:"cá",radicals:[],story:"Hình con cá với đầu, thân có vảy và đuôi xòe — tượng hình trực tiếp của con CÁ."},
+"读":{icon:"📖",py:"dú",meaning:"đọc",radicals:[["讠","ngón","lời nói"],["卖","mài","bán"]],story:"Lời nói (讠) được truyền đi khắp nơi như đem tri thức ra 'bán' (卖) cho mọi người — đó là ĐỌC."},
+"写":{icon:"✍️",py:"xiě",meaning:"viết",radicals:[["冖","mì","mái che, nét trên"],["与","yǔ","cho, trao"]],story:"Dưới một mái che (冖), tay đưa từng nét trao (与) ý nghĩ ra giấy — đó là VIẾT."},
+"书":{icon:"📚",py:"shū",meaning:"sách",radicals:[],story:"Hình ảnh những nét bút mềm mại xếp gọn lại với nhau — tượng trưng cho quyển SÁCH."},
+"本":{icon:"📓",py:"běn",meaning:"gốc, quyển (lượng từ)",radicals:[["木","mù","cây"],["一","yī","một (dấu gạch ở gốc)"]],story:"Một nét ngang (一) đánh dấu ngay phần rễ của cây (木) — đó là phần GỐC, và cũng là lượng từ đếm SÁCH."},
+"字":{icon:"🈶",py:"zì",meaning:"chữ",radicals:[["宀","miên","mái nhà"],["子","zǐ","con"]],story:"Dưới mái nhà (宀) có đứa con (子) đang chăm chỉ tập viết — mỗi nét bé viết ra là một CHỮ."},
+"懂":{icon:"💡",py:"dǒng",meaning:"hiểu",radicals:[["忄","xīn","trái tim"],["董","dǒng","quản lý, chỉ dạy"]],story:"Trái tim (忄) thấu tỏ những điều được chỉ dạy, quản lý (董) tận tình — đó là HIỂU."},
+"会":{icon:"✅",py:"huì",meaning:"biết, hội",radicals:[["人","rén","người"],["云","yún","mây"]],story:"Người (人) tụ họp đông như mây (云) hội tụ trên trời — cùng nhau BIẾT cách, cùng HỘI HỌP."},
+"学":{icon:"🎓",py:"xué",meaning:"học",radicals:[["冖","mì","mái che"],["子","zǐ","con"]],story:"Mái nhà (冖) che chở đứa trẻ (子) đang miệt mài tiếp thu điều mới — đó là HỌC."},
+"课":{icon:"🏫",py:"kè",meaning:"tiết học, bài học",radicals:[["讠","ngón","lời nói"],["果","guǒ","trái, kết quả"]],story:"Lời giảng (讠) gieo trồng rồi đơm hoa kết trái (果) thành kiến thức — đó là một TIẾT HỌC."},
+"看":{icon:"👀",py:"kàn",meaning:"xem, nhìn",radicals:[["手","shǒu","tay (biến thể)"],["目","mù","mắt"]],story:"Bàn tay (手) che ngang trên mắt (目) để nhìn ra xa hơn — đó là XEM, NHÌN."},
+"听":{icon:"👂",py:"tīng",meaning:"nghe",radicals:[["口","kǒu","miệng"],["斤","jīn","cái rìu"]],story:"Miệng (口) người nói vang lên như tiếng rìu (斤) chặt gỗ dội lại — chăm chú mà NGHE."},
+"说":{icon:"🗣️",py:"shuō",meaning:"nói",radicals:[["讠","ngón","lời nói"],["兑","duì","trao đổi, vui vẻ"]],story:"Lời nói (讠) được trao đổi vui vẻ (兑) giữa hai người — đó là NÓI CHUYỆN."},
+"走":{icon:"🚶",py:"zǒu",meaning:"đi bộ",radicals:[["土","tǔ","đất (biến thể dáng người)"],["止","zhǐ","dừng, bàn chân"]],story:"Phía trên là dáng người vung tay bước đi, phía dưới là bàn chân (止) giẫm lên mặt đất — đó là ĐI BỘ."},
+"来":{icon:"👋",py:"lái",meaning:"đến",radicals:[],story:"Hình cây lúa mạch trĩu hạt được mang từ xa về — mượn hình ảnh 'mang tới' để chỉ hành động ĐẾN."},
+"去":{icon:"🚪",py:"qù",meaning:"đi",radicals:[["土","tǔ","đất"],["厶","sī","riêng tư"]],story:"Rời khỏi mảnh đất (土) riêng (厶) của mình để bước ra ngoài — đó là ĐI."},
+"买":{icon:"🛒",py:"mǎi",meaning:"mua",radicals:[["乛","yī","tay đưa ra (nét trên)"],["贝","bèi","vỏ sò, tiền cổ"]],story:"Đưa tay (乛) ra trao vỏ sò quý — tiền cổ (贝, phần dưới) — để đổi lấy hàng hoá, đó là MUA."},
+"忙":{icon:"😰",py:"máng",meaning:"bận",radicals:[["忄","xīn","trái tim"],["亡","wáng","mất, không còn"]],story:"Trái tim (忄) như mất (亡) hết mọi khoảng thời gian rảnh rỗi — đó là BẬN RỘN."},
+"穿":{icon:"👕",py:"chuān",meaning:"mặc (quần áo)",radicals:[["穴","xué","hang, lỗ"],["牙","yá","răng"]],story:"Xỏ luồn qua một cái lỗ (穴) như chiếc răng (牙) nhọn xuyên qua tấm vải — đó là MẶC, XỎ vào người."},
+"开":{icon:"🔓",py:"kāi",meaning:"mở",radicals:[],story:"Hình hai tay đẩy thanh chốt cửa sang hai bên để lộ khoảng trống — đó là MỞ."},
+"住":{icon:"🏡",py:"zhù",meaning:"sống, ở",radicals:[["亻","rén","người"],["主","zhǔ","chủ"]],story:"Một người (亻) làm chủ (主) hẳn một nơi chốn của riêng mình — đó là SỐNG, Ở."},
+"见":{icon:"🤝",py:"jiàn",meaning:"gặp, thấy",radicals:[["目","mù","con mắt (biến thể)"],["儿","ér","đôi chân người"]],story:"Con mắt (phần trên, gốc từ 目) đặt trên đôi chân người (儿) đang bước tới — đi tìm và GẶP được nhau, THẤY được nhau."},
+"卖":{icon:"🏷️",py:"mài",meaning:"bán",radicals:[["十","shí","mười (nét trên)"],["买","mǎi","mua"]],story:"Bên trên chữ MUA (买) thêm một nét — trao thứ mình có để đổi lấy tiền của người khác, đó là BÁN."},
+"里":{icon:"📦",py:"lǐ",meaning:"bên trong",radicals:[["田","tián","ruộng"],["土","tǔ","đất"]],story:"Ruộng (田) nằm ngay trên nền đất (土) — đi sâu vào bên trong lòng đất là nơi gieo trồng, đó là BÊN TRONG."},
+"上":{icon:"⬆️",py:"shàng",meaning:"trên",radicals:[],story:"Một nét ngắn được đặt phía trên một đường ngang dài — chỉ vị trí ở TRÊN."},
+"下":{icon:"⬇️",py:"xià",meaning:"dưới",radicals:[],story:"Một nét ngắn được đặt phía dưới một đường ngang dài — chỉ vị trí ở DƯỚI."},
+"外":{icon:"🌳",py:"wài",meaning:"bên ngoài",radicals:[["夕","xī","buổi tối"],["卜","bǔ","xem bói"]],story:"Người xưa thường ra khỏi nhà xem bói (卜) vào lúc chiều tối (夕) — tức là ra BÊN NGOÀI, thay vì làm việc đó ban ngày."},
+"车":{icon:"🚗",py:"chē",meaning:"xe",radicals:[],story:"Hình chiếc xe nhìn từ trên xuống, với trục bánh xe nằm ngay giữa — đó là chiếc XE."},
+"找":{icon:"🔍",py:"zhǎo",meaning:"tìm",radicals:[["扌","shǒu","tay"],["戈","gē","cây thương (biến thể)"]],story:"Tay (扌) cầm một cây gậy dài khua khua bụi cỏ — đó là đang TÌM đồ vật bị thất lạc."},
+"让":{icon:"🤲",py:"ràng",meaning:"để cho, nhường",radicals:[["讠","ngón","lời nói"],["上","shàng","trên, nhường lên trước"]],story:"Lời nói (讠) nhường phần hơn (上) cho người khác trước — đó là NHƯỜNG, ĐỂ CHO ai làm gì."},
+"教":{icon:"👩‍🏫",py:"jiāo",meaning:"dạy",radicals:[["孝","xiào","hiếu thảo"],["攵","pū","cầm roi, gõ nhẹ"]],story:"Cầm cây roi nhỏ gõ nhẹ (攵) để chỉ bảo đứa con hiếu thảo (孝) — đó là DẠY DỖ."},
+"打":{icon:"🏓",py:"dǎ",meaning:"đánh, chơi (thể thao)",radicals:[["扌","shǒu","tay"],["丁","dīng","cái đinh"]],story:"Bàn tay (扌) cầm búa đóng chiếc đinh (丁) — đó là ĐÁNH, và cũng dùng để nói CHƠI một môn thể thao bằng tay."},
+"位":{icon:"🪑",py:"wèi",meaning:"vị (lượng từ chỉ người)",radicals:[["亻","rén","người"],["立","lì","đứng"]],story:"Một người (亻) đứng (立) vững vàng ở đúng vị trí của mình — đó là một VỊ (kính trọng khi đếm người)."},
+"头":{icon:"👤",py:"tóu",meaning:"đầu",radicals:[],story:"Nét chấm nhỏ trên đỉnh tượng trưng như búi tóc trên đỉnh đầu — đó là cái ĐẦU."},
+"嘴":{icon:"👄",py:"zuǐ",meaning:"miệng",radicals:[["口","kǒu","miệng"],["此","cǐ","này"],["角","jiǎo","góc, sừng"]],story:"Cái miệng (口) nhọn như mỏ chim (此+角 ghép thành 觜, hình cái mỏ) — đó chính là cái MIỆNG."},
+"手":{icon:"✋",py:"shǒu",meaning:"tay",radicals:[],story:"Hình bàn tay xòe rộng với các ngón tay — tượng hình trực tiếp của bàn TAY."},
+"脚":{icon:"🦶",py:"jiǎo",meaning:"chân",radicals:[["月","ròu","thịt, bộ phận cơ thể"],["却","què","lùi lại"]],story:"Bộ phận cơ thể (月) giúp ta bước tới hoặc lùi lại (却) — đó là đôi CHÂN."},
+"药":{icon:"💊",py:"yào",meaning:"thuốc",radicals:[["艹","cǎo","cỏ, thực vật"],["约","yuē","thu gọn, hẹn"]],story:"Cỏ cây (艹) được bào chế, thu gọn (约) lại thành từng viên nhỏ — đó là THUỐC."},
+"累":{icon:"😩",py:"lèi",meaning:"mệt",radicals:[["田","tián","ruộng"],["糸","mì","sợi tơ, dây"]],story:"Gánh cả thửa ruộng (田) nặng trĩu như từng bó dây tơ (糸) chất chồng lên vai — khiến người ta MỆT MỎI."},
+"疼":{icon:"🤕",py:"téng",meaning:"đau",radicals:[["疒","nè","bệnh tật (mái nghiêng)"],["冬","dōng","mùa đông"]],story:"Cơn bệnh (疒) ập đến như cái lạnh thấu xương của mùa đông (冬) — đó là cảm giác ĐAU."},
+"洗":{icon:"🧼",py:"xǐ",meaning:"rửa, giặt",radicals:[["氵","shuǐ","nước"],["先","xiān","trước"]],story:"Nước (氵) là thứ cần dùng trước tiên (先) để làm sạch mọi thứ — đó là RỬA, GIẶT."},
+"跑":{icon:"🏃",py:"pǎo",meaning:"chạy",radicals:[["足","zú","chân"],["包","bāo","gói, bọc"]],story:"Đôi chân (足) cuộn tròn (包) đưa từng bước liên tục thật nhanh — đó là CHẠY."},
+"笑":{icon:"😄",py:"xiào",meaning:"cười",radicals:[["竹","zhú","tre, trúc"],["夭","yāo","dáng nghiêng uyển chuyển"]],story:"Như khóm tre (竹) khẽ nghiêng đung đưa (夭) trước làn gió — dáng vẻ tươi vui khi CƯỜI."},
+"哭":{icon:"😢",py:"kū",meaning:"khóc",radicals:[["口","kǒu","miệng (x2)"],["犬","quǎn","chó"]],story:"Hai cái miệng (口口) than khóc thảm thiết như tiếng chó (犬) tru lên trong đêm — đó là KHÓC."},
+"热":{icon:"🥵",py:"rè",meaning:"nóng",radicals:[["执","zhí","nắm giữ (biến thể)"],["灬","huǒ","lửa (4 chấm)"]],story:"Nắm giữ (phần trên) ngọn lửa (灬) ngay trong lòng bàn tay — cảm giác thật NÓNG."},
+"冷":{icon:"🥶",py:"lěng",meaning:"lạnh",radicals:[["冫","bīng","băng giá (2 chấm)"],["令","lìng","ra lệnh"]],story:"Băng giá (冫) kéo đến như thể theo lệnh (令) của trời đông — đó là cảm giác LẠNH."},
+"云":{icon:"☁️",py:"yún",meaning:"mây",radicals:[],story:"Hình những làn hơi nước cuộn xoáy bay lên trời — tượng hình của đám MÂY."},
+"阴":{icon:"🌥️",py:"yīn",meaning:"âm u",radicals:[["阝","fù","gò đất, quả núi"],["月","yuè","mặt trăng"]],story:"Ngọn núi (阝) che khuất mất ánh trăng (月) — bầu trời trở nên ÂM U."},
+"风":{icon:"💨",py:"fēng",meaning:"gió",radicals:[],story:"Hình cánh buồm cong đón lấy luồng khí đang chuyển động — đó là GIÓ."},
+"花":{icon:"🌸",py:"huā",meaning:"hoa",radicals:[["艹","cǎo","cỏ, thực vật"],["化","huà","biến hoá, thay đổi"]],story:"Cây cỏ (艹) biến hoá (化) rồi bung nở rực rỡ — đó là HOA."},
+"鸟":{icon:"🐦",py:"niǎo",meaning:"chim",radicals:[],story:"Hình chú chim với một chấm mắt tròn cùng đôi cánh, chiếc đuôi xoè — tượng hình của con CHIM."},
+"钱":{icon:"💰",py:"qián",meaning:"tiền",radicals:[["钅","jīn","kim loại"],["戋","jiān","nhỏ, mỏng"]],story:"Kim loại (钅) được đúc mỏng, nhỏ (戋) thành từng đồng xu tròn — đó là TIỀN."},
+"块":{icon:"🪙",py:"kuài",meaning:"đồng (tiền), cục, miếng",radicals:[["土","tǔ","đất"],["夬","guài","dứt khoát, quyết đoán"]],story:"Một mảnh đất (土) được cắt dứt khoát (夬) thành từng CỤC, từng MIẾNG — cũng dùng để đếm ĐỒNG tiền."},
+"贵":{icon:"💸",py:"guì",meaning:"đắt",radicals:[["中","zhōng","ở giữa (biến thể, dạng giỏ)"],["贝","bèi","vỏ sò, tiền"]],story:"Phía trên như một chiếc giỏ chất đầy vỏ sò quý (贝) — hàng hoá nhiều tiền của như vậy chính là ĐẮT."},
+"鞋":{icon:"👟",py:"xié",meaning:"giày",radicals:[["革","gé","da thuộc"],["圭","guī","viên ngọc khuê"]],story:"Tấm da thuộc (革) được khâu khéo léo, quý như viên ngọc (圭) — đó là đôi GIÀY."},
+"大":{icon:"🐘",py:"dà",meaning:"to",radicals:[],story:"Hình một người dang rộng hai tay hai chân hết cỡ — tượng trưng cho sự TO LỚN."},
+"小":{icon:"🐭",py:"xiǎo",meaning:"nhỏ",radicals:[],story:"Ba nét nhỏ xíu chụm lại như những hạt cát li ti — tượng trưng cho điều gì đó thật NHỎ."},
+"试":{icon:"📝",py:"shì",meaning:"thử",radicals:[["讠","ngón","lời nói"],["式","shì","kiểu, khuôn mẫu"]],story:"Dùng lời nói (讠) đúng theo khuôn mẫu (式) để kiểm tra xem có đúng không — đó là THỬ."},
+"坐":{icon:"🪑",py:"zuò",meaning:"ngồi",radicals:[["人","rén","người (x2)"],["土","tǔ","đất"]],story:"Hai người (人人) cùng ngồi xuống trên nền đất (土) — đó là NGỒI."},
+"骑":{icon:"🚲",py:"qí",meaning:"cưỡi",radicals:[["马","mǎ","ngựa"],["奇","qí","lạ, một mình"]],story:"Ngồi một mình (奇) trên lưng con ngựa (马) — đó là CƯỠI."},
+"远":{icon:"🏔️",py:"yuǎn",meaning:"xa",radicals:[["辶","chuò","đi (bộ quai)"],["元","yuán","gốc, ban đầu"]],story:"Cứ đi (辶) mãi mà vẫn chưa quay lại được điểm gốc ban đầu (元) — vì quãng đường quá XA."},
+"近":{icon:"📍",py:"jìn",meaning:"gần",radicals:[["辶","chuò","đi (bộ quai)"],["斤","jīn","cái rìu"]],story:"Chỉ cần vài bước đi (辶), gần bằng khoảng cách vung một nhát rìu (斤) — đó là GẦN."},
+"路":{icon:"🛣️",py:"lù",meaning:"đường",radicals:[["足","zú","chân"],["各","gè","mỗi, riêng"]],story:"Mỗi bước chân (足) đi theo lối riêng (各) của mình — những bước chân ấy tạo nên con ĐƯỜNG."},
+"站":{icon:"🚉",py:"zhàn",meaning:"trạm, ga; đứng",radicals:[["立","lì","đứng"],["占","zhàn","chiếm giữ"]],story:"Đứng (立) chiếm giữ (占) một vị trí cố định để đón khách lên xuống — đó là TRẠM, GA."},
+"离":{icon:"↔️",py:"lí",meaning:"cách (khoảng cách), rời khỏi",radicals:[],story:"Hình dáng như một chú chim vừa rời tổ bay đi xa — mang nghĩa RỜI KHỎI, CÁCH XA."},
+"玩":{icon:"🎮",py:"wán",meaning:"chơi",radicals:[["王","wáng","ngọc (biến thể của 玉)"],["元","yuán","gốc, ban đầu"]],story:"Cầm trên tay viên ngọc (王/玉) đẹp mắt, nghịch tới nghịch lui không chán — đó là CHƠI."},
+"跳":{icon:"🤸",py:"tiào",meaning:"nhảy",radicals:[["足","zú","chân"],["兆","zhào","điềm báo, chia tách"]],story:"Đôi chân (足) bật tách hẳn (兆) khỏi mặt đất trong chốc lát — đó là NHẢY."},
+"忘":{icon:"🤔",py:"wàng",meaning:"quên",radicals:[["亡","wáng","mất, không còn"],["心","xīn","trái tim"]],story:"Điều gì đó đã mất (亡) khỏi trái tim (心), không còn lưu giữ nữa — đó là QUÊN."},
+"等":{icon:"⏳",py:"děng",meaning:"chờ",radicals:[["竹","zhú","tre, trúc"],["寺","sì","chùa, nha môn"]],story:"Đứng dưới rặng tre (竹) trước cổng nha môn (寺), kiên nhẫn đứng yên — đó là CHỜ ĐỢI."},
+"快":{icon:"⚡",py:"kuài",meaning:"nhanh",radicals:[["忄","xīn","trái tim"],["夬","guài","dứt khoát, quyết đoán"]],story:"Trái tim (忄) quyết đoán dứt khoát (夬), không chần chừ do dự — đó là NHANH."},
+"讲":{icon:"🎤",py:"jiǎng",meaning:"nói, giảng",radicals:[["讠","ngón","lời nói"],["井","jǐng","cái giếng"]],story:"Lời nói (讠) vang xa như tiếng vọng lại từ đáy giếng sâu (井) — đó là GIẢNG, NÓI."},
+"信":{icon:"✉️",py:"xìn",meaning:"thư, tin nhắn",radicals:[["亻","rén","người"],["言","yán","lời nói"]],story:"Lời nói (言) của một người (亻) được ghi lại rồi gửi đi xa — đó là bức THƯ, cũng mang nghĩa TIN TƯỞNG."},
+"河":{icon:"🏞️",py:"hé",meaning:"sông",radicals:[["氵","shuǐ","nước"],["可","kě","có thể"]],story:"Dòng nước (氵) có thể (可) chảy mãi không bao giờ ngừng — đó là con SÔNG."},
+"山":{icon:"⛰️",py:"shān",meaning:"núi",radicals:[],story:"Hình ba đỉnh núi nhấp nhô liền kề nhau — tượng hình trực tiếp của NÚI."},
+"海":{icon:"🌊",py:"hǎi",meaning:"biển",radicals:[["氵","shuǐ","nước"],["每","měi","mỗi một"]],story:"Mỗi (每) dòng nước (氵) từ trăm ngàn con sông đều đổ dồn về một nơi — đó là BIỂN."},
+"草":{icon:"🌿",py:"cǎo",meaning:"cỏ",radicals:[["艹","cǎo","cỏ (bộ chỉ thị)"],["早","zǎo","sớm"]],story:"Cỏ (艹) mọc lên từ sáng sớm (早) phủ khắp cánh đồng — đó là CỎ."},
+"树":{icon:"🌳",py:"shù",meaning:"cây",radicals:[["木","mù","cây, gỗ"],["对","duì","đúng, đối diện (biến thể)"]],story:"Thân gỗ (木) đứng thẳng vững chãi giữa đất trời — đó là CÂY."},
+"羊":{icon:"🐑",py:"yáng",meaning:"cừu, dê",radicals:[],story:"Hình đầu con dê với cặp sừng cong nổi bật ở phía trên — tượng hình của con CỪU, con DÊ."},
+"马":{icon:"🐴",py:"mǎ",meaning:"ngựa",radicals:[],story:"Hình con ngựa với chiếc bờm tung bay và bốn chân đang phi — tượng hình của con NGỰA."},
+};
+
+/* ============================================================
    STATE + PERSISTENCE
    ============================================================ */
 const STORE_KEY = "panda_minhtue_v1";
@@ -1345,10 +1496,12 @@ function loadState(){
     scores:{hsk1:0,hsk2:0,hsk3:0},
     streak:0, lastActiveDate:null,
     mastery:{}, // key: level|topic -> {correct,total}
-    showPinyin:true, showMeaning:true
+    showPinyin:true, showMeaning:true,
+    studentName:"Minh Tuệ"
   };
 }
 let STATE = loadState();
+if(!STATE.studentName){ STATE.studentName = "Minh Tuệ"; } // tương thích dữ liệu đã lưu từ trước
 
 function saveState(){
   try{ localStorage.setItem(STORE_KEY, JSON.stringify(STATE)); }catch(e){}
@@ -1374,11 +1527,13 @@ bumpStreak();
 let curLevel = "hsk1";
 let curSection = "vocab";
 let curTopicIdx = 0;
+let curWritingChar = null;
+let hanziWriterInstance = null;
 
 const LEVEL_LABEL = {hsk1:"HSK1", hsk2:"HSK2", hsk3:"HSK3"};
 
 /* ---- TTS: xử lý riêng cho lỗi Safari/Chrome iOS cũ hay câm tiếng khi bấm loa ---- */
-let zhVoice = null;
+let zhVoice = null, viVoice = null;
 function pickZhVoice(){
   if(!('speechSynthesis' in window)) return;
   const voices = window.speechSynthesis.getVoices();
@@ -1386,9 +1541,16 @@ function pickZhVoice(){
          || voices.find(v=>v.lang && v.lang.toLowerCase().startsWith('zh'))
          || null;
 }
+function pickViVoice(){
+  if(!('speechSynthesis' in window)) return;
+  const voices = window.speechSynthesis.getVoices();
+  viVoice = voices.find(v=>v.lang==='vi-VN')
+         || voices.find(v=>v.lang && v.lang.toLowerCase().startsWith('vi'))
+         || null;
+}
 if('speechSynthesis' in window){
-  pickZhVoice();
-  window.speechSynthesis.onvoiceschanged = pickZhVoice;
+  pickZhVoice(); pickViVoice();
+  window.speechSynthesis.onvoiceschanged = function(){ pickZhVoice(); pickViVoice(); };
 }
 // iOS cần một lần "mở khoá" bằng cử chỉ chạm đầu tiên trước khi speechSynthesis chịu phát ra tiếng thật
 let __ttsUnlocked = false;
@@ -1422,14 +1584,31 @@ function speak(text){
   }, 80);
 }
 
+let __ttsUtteranceVi = null;
+function speakVi(text){
+  if(!('speechSynthesis' in window)) return;
+  const synth = window.speechSynthesis;
+  synth.cancel();
+  const u = new SpeechSynthesisUtterance(text);
+  u.lang = 'vi-VN';
+  u.rate = 1;
+  if(viVoice) u.voice = viVoice;
+  __ttsUtteranceVi = u;
+  setTimeout(()=>{
+    if(synth.paused) synth.resume();
+    synth.speak(u);
+  }, 80);
+}
+
 function praise(good){
+  const name = (STATE.studentName||'').trim() || 'Bé';
+  const msg = good ? `${name} thật tuyệt vời!` : `${name} cố gắng ôn lại chỗ này và ghi nhớ nó nha!`;
   const el = document.getElementById('praiseToast');
   el.className = 'praise-toast show ' + (good?'good':'bad');
-  el.innerHTML = good
-    ? '🐼🎉 <span>Minh Tuệ thật tuyệt vời!</span>'
-    : '🐼💪 <span>Minh Tuệ cố gắng ôn lại chỗ này và ghi nhớ nó nha!</span>';
+  el.innerHTML = good ? `🐼🎉 <span>${msg}</span>` : `🐼💪 <span>${msg}</span>`;
   clearTimeout(window._praiseTimer);
   window._praiseTimer = setTimeout(()=>{ el.className='praise-toast'; }, 2200);
+  speakVi(msg);
 }
 
 function addScore(level, pts){
@@ -1491,7 +1670,7 @@ document.getElementById('meaningToggle').addEventListener('click', function(){
    ============================================================ */
 function renderTopicSelector(){
   const area = document.getElementById('topicArea');
-  if(curSection==='grammar' || curSection==='reading'){ area.innerHTML=''; return; }
+  if(curSection==='grammar' || curSection==='reading' || curSection==='writing'){ area.innerHTML=''; return; }
   const topics = DATA[curLevel].topics;
   let html = '<div class="topic-grid">';
   topics.forEach((t,i)=>{
@@ -1524,6 +1703,8 @@ function renderAll(){
   else if(curSection==='order') renderOrder(panel);
   else if(curSection==='dialogue') renderDialogue(panel);
   else if(curSection==='reading') renderReading(panel);
+  else if(curSection==='writing') renderWriting(panel);
+  else if(curSection==='speaking') renderSpeaking(panel);
 }
 
 /* ---- BÀI ĐỌC (tổng hợp toàn bộ hội thoại thành các bài đọc đánh số) ---- */
@@ -1710,7 +1891,7 @@ function renderOrderQuestion(){
     }
   }
   function checkOrder(){
-    const answer = placed.join('');
+    const answer = placed.map(i=>chars[i]).join('');
     const correct = answer === cur.hanzi;
     orderState.correctCount += correct?1:0;
     recordMastery(curLevel, DATA[curLevel].topics[curTopicIdx].name, correct);
@@ -1799,10 +1980,232 @@ function runQuiz(questions, label, renderQuestionHtml, isGrammar){
 }
 
 /* ============================================================
+   LUYỆN VIẾT — thứ tự nét (Hanzi Writer) + ghi nhớ qua bộ thủ
+   ============================================================ */
+function getWritingCharsForLevel(){
+  const seen = new Set();
+  const list = [];
+  DATA[curLevel].topics.forEach(t=>{
+    t.words.forEach(w=>{
+      const hz = w[0];
+      if(hz.length===1 && WRITING_DATA[hz] && !seen.has(hz)){
+        seen.add(hz);
+        list.push(hz);
+      }
+    });
+  });
+  return list;
+}
+
+function renderWriting(panel){
+  const chars = getWritingCharsForLevel();
+  if(!curWritingChar || !chars.includes(curWritingChar)) curWritingChar = chars[0] || null;
+
+  let html = `<div class="panel">
+    <h3 class="section-title">✍️ Luyện viết chữ Hán</h3>
+    <p class="empty-note">Bộ chữ dưới đây được gom lại từ chính các từ vựng đơn (1 chữ) mà Minh Tuệ đã học ở ${LEVEL_LABEL[curLevel]} — chọn một chữ để xem thứ tự nét và luyện đồ theo dấu mờ.</p>`;
+  if(chars.length===0){
+    html += `<div class="empty-note">Cấp độ này chưa có chữ Hán đơn nào trong từ vựng để luyện viết.</div></div>`;
+    panel.innerHTML = html;
+    return;
+  }
+  html += `<div class="writing-grid">`;
+  chars.forEach(c=>{
+    const wd = WRITING_DATA[c];
+    html += `<button class="writing-char-btn ${c===curWritingChar?'active':''}" data-char="${c}"><span class="wc-icon">${wd.icon}</span><span>${c}</span></button>`;
+  });
+  html += `</div></div>`;
+
+  if(curWritingChar) html += renderWritingDetailShell(curWritingChar);
+
+  panel.innerHTML = html;
+
+  panel.querySelectorAll('.writing-char-btn').forEach(b=>{
+    b.addEventListener('click', ()=>{
+      curWritingChar = b.dataset.char;
+      renderWriting(panel);
+    });
+  });
+
+  if(curWritingChar) initHanziWriter(curWritingChar);
+}
+
+function renderWritingDetailShell(c){
+  const d = WRITING_DATA[c];
+  const radicalsHtml = d.radicals.map(r=>`<div class="radical-chip"><b>${r[0]}</b>${r[1]} - ${r[2]}</div>`).join('');
+  return `<div class="panel writing-detail">
+    <div class="writing-head">
+      <div class="writing-hanzi-big">${c}</div>
+      <div class="writing-icon">${d.icon}</div>
+      <div class="writing-meta">
+        <div class="pinyin">${d.py}</div>
+        <div class="meaning">${d.meaning}</div>
+      </div>
+      <button class="speak-btn" style="margin-left:auto;" onclick="speak('${c}')">🔊</button>
+    </div>
+    ${radicalsHtml ? `<div class="radical-list">${radicalsHtml}</div>` : ''}
+    <div class="mnemonic-box">💡 ${d.story}</div>
+    <div class="writer-stage"><div id="hanziWriterTarget"></div></div>
+    <div class="writing-quiz-msg" id="writingQuizMsg"></div>
+    <div class="writer-controls">
+      <button class="btn-anim" onclick="playWriterAnim()">▶️ Xem thứ tự nét</button>
+      <button class="btn-quiz" onclick="startWriterQuiz()">✍️ Luyện đồ nét</button>
+      <button class="btn-reset" onclick="resetWriter()">🔁 Vẽ lại</button>
+    </div>
+  </div>`;
+}
+
+function initHanziWriter(c){
+  const target = document.getElementById('hanziWriterTarget');
+  if(!target) return;
+  target.innerHTML = '';
+  document.getElementById('writingQuizMsg').innerHTML = '';
+  if(typeof HanziWriter === 'undefined'){
+    target.innerHTML = '<div class="empty-note" style="padding:40px 10px;text-align:center;">Không tải được thư viện luyện viết (cần kết nối internet). Vui lòng kiểm tra mạng và thử lại.</div>';
+    return;
+  }
+  try{
+    hanziWriterInstance = HanziWriter.create(target, c, {
+      width: 220,
+      height: 220,
+      padding: 10,
+      strokeColor: '#2b2b33',
+      outlineColor: '#e2e2ea',
+      highlightColor: getComputedStyle(document.documentElement).getPropertyValue('--'+curLevel).trim() || '#3fae6a',
+      drawingWidth: 26,
+      showOutline: true,
+      strokeAnimationSpeed: 1,
+      delayBetweenStrokes: 250,
+      onLoadCharDataError: function(){
+        target.innerHTML = '<div class="empty-note" style="padding:40px 10px;text-align:center;">Không tải được dữ liệu nét viết cho chữ này (cần kết nối internet).</div>';
+      }
+    });
+  }catch(e){
+    target.innerHTML = '<div class="empty-note" style="padding:40px 10px;text-align:center;">Trình luyện viết chưa sẵn sàng, vui lòng thử lại.</div>';
+  }
+}
+
+function playWriterAnim(){
+  if(hanziWriterInstance) hanziWriterInstance.animateCharacter();
+}
+
+function resetWriter(){
+  if(curWritingChar) initHanziWriter(curWritingChar);
+}
+
+function startWriterQuiz(){
+  if(!hanziWriterInstance) return;
+  document.getElementById('writingQuizMsg').innerHTML =
+    '<div class="empty-note">Hãy đồ theo nét mờ theo đúng thứ tự — sai thì Panda sẽ gợi ý nét đúng nhé!</div>';
+  hanziWriterInstance.quiz({
+    onComplete: function(summary){
+      const good = summary.totalMistakes <= 2;
+      document.getElementById('writingQuizMsg').innerHTML =
+        `<div class="feedback ${good?'good':'bad'}">${good?'✅':'💪'} Hoàn thành! Tổng số lần đồ sai: ${summary.totalMistakes}</div>`;
+      recordMastery(curLevel, 'Luyện viết', good);
+      addScore(curLevel, good?3:1);
+      praise(good);
+    }
+  });
+}
+
+/* ============================================================
+   LUYỆN NÓI — nhận diện giọng nói (Web Speech API) để chấm phát âm
+   ============================================================ */
+function speechSupported(){
+  return ('webkitSpeechRecognition' in window) || ('SpeechRecognition' in window);
+}
+
+function renderSpeaking(panel){
+  const topic = DATA[curLevel].topics[curTopicIdx];
+  panel.innerHTML = `<div class="panel"><h3 class="section-title">🗣️ Luyện nói - ${topic.name}</h3>
+    <div class="empty-note">Nghe mẫu, rồi bấm micro để nói theo — Panda sẽ nghe và chấm xem bé phát âm đã chuẩn chưa. ${speechSupported()?'':'⚠️ Trình duyệt hiện tại chưa hỗ trợ nhận diện giọng nói — hãy thử mở app bằng Chrome trên máy tính hoặc Android.'}</div></div>
+    <button class="check-btn" onclick="startSpeakingGame()">▶️ Bắt đầu (${topic.words.length} từ)</button>`;
+}
+
+let speakingState = null;
+function startSpeakingGame(){
+  const topic = DATA[curLevel].topics[curTopicIdx];
+  const list = topic.words.map(w=>({hanzi:w[0], pinyin:w[1], meaning:w[2]}));
+  speakingState = {list: list.sort(()=>Math.random()-0.5), idx:0, correctCount:0};
+  renderSpeakingQuestion();
+}
+
+function renderSpeakingQuestion(){
+  const panel = document.getElementById('mainPanel');
+  if(speakingState.idx >= speakingState.list.length){
+    const pct = Math.round(100*speakingState.correctCount/speakingState.list.length);
+    panel.innerHTML = `<div class="panel"><h3 class="section-title">🎉 Hoàn thành!</h3>
+      <p>Minh Tuệ đã nói đúng ${speakingState.correctCount}/${speakingState.list.length} từ (${pct}%).</p>
+      <button class="next-btn" onclick="renderAll()">Quay lại</button></div>`;
+    addScore(curLevel, speakingState.correctCount*2);
+    return;
+  }
+  const cur = speakingState.list[speakingState.idx];
+  const supported = speechSupported();
+  panel.innerHTML = `<div class="panel">
+    <div class="quiz-progress">Câu ${speakingState.idx+1} / ${speakingState.list.length}</div>
+    <div class="speaking-word">
+      <div class="speaking-hanzi">${cur.hanzi}</div>
+      <div class="word-pinyin ${STATE.showPinyin?'':'hidden-note'}">${cur.pinyin}</div>
+      <div class="word-meaning ${STATE.showMeaning?'':'hidden-note'}">${cur.meaning}</div>
+    </div>
+    <div class="speaking-actions"><button class="small-btn" onclick="speak('${cur.hanzi}')">🔊 Nghe mẫu</button></div>
+    ${supported
+      ? `<button class="mic-btn" id="micBtn" onclick="startListening('${cur.hanzi}')">🎤 Bấm để nói</button>`
+      : `<button class="next-btn" onclick="speakingState.idx++;renderSpeakingQuestion();">Bỏ qua ▶️</button>`}
+    <div id="speakingFeedback"></div>
+  </div>`;
+}
+
+function startListening(target){
+  const micBtn = document.getElementById('micBtn');
+  const feedback = document.getElementById('speakingFeedback');
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  const recognition = new SR();
+  recognition.lang = 'zh-CN';
+  recognition.interimResults = false;
+  recognition.maxAlternatives = 3;
+  micBtn.disabled = true;
+  micBtn.classList.add('listening');
+  micBtn.textContent = '🎙️ Đang nghe...';
+  feedback.innerHTML = '';
+
+  recognition.onresult = function(e){
+    const alts = [];
+    for(let i=0;i<e.results[0].length;i++) alts.push(e.results[0][i].transcript.trim());
+    const cleanTarget = target.replace(/[，。！？、\s]/g,'');
+    const correct = alts.some(a=>a.replace(/[，。！？、\s]/g,'').includes(cleanTarget));
+    speakingState.correctCount += correct?1:0;
+    recordMastery(curLevel, DATA[curLevel].topics[curTopicIdx].name, correct);
+    praise(correct);
+    feedback.innerHTML = `<div class="feedback ${correct?'good':'bad'}">
+      ${correct? '✅ Phát âm chuẩn!' : '❌ Panda nghe chưa đúng, thử lại nhé.'}
+      <div style="font-weight:600;font-size:13px;margin-top:4px;">Panda nghe được: "${alts[0]||'(không rõ)'}"</div>
+    </div>
+    <button class="next-btn" onclick="speakingState.idx++;renderSpeakingQuestion();">Từ tiếp theo ▶️</button>`;
+  };
+  recognition.onerror = function(e){
+    feedback.innerHTML = `<div class="feedback bad">⚠️ Không nghe được (${e.error}). Hãy cho phép quyền micro rồi bấm lại micro để thử lại.</div>`;
+    micBtn.disabled = false; micBtn.classList.remove('listening'); micBtn.textContent = '🎤 Bấm để nói';
+  };
+  recognition.onend = function(){
+    micBtn.disabled = false; micBtn.classList.remove('listening'); micBtn.textContent = '🎤 Bấm để nói';
+  };
+  recognition.start();
+}
+
+/* ============================================================
    INIT
    ============================================================ */
 document.getElementById('pinyinToggle').querySelector('.switch').classList.toggle('on', STATE.showPinyin);
 document.getElementById('meaningToggle').querySelector('.switch').classList.toggle('on', STATE.showMeaning);
+const studentNameInput = document.getElementById('studentNameInput');
+studentNameInput.value = STATE.studentName || '';
+studentNameInput.addEventListener('input', function(){
+  STATE.studentName = this.value;
+  saveState();
+});
 renderAll();
 </script>
 </body>
