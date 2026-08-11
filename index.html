@@ -137,6 +137,24 @@ button{font-family:'Nunito',sans-serif;cursor:pointer;}
 .writer-controls .btn-reset{background:#f2f2f6;color:#666;}
 .writing-quiz-msg{margin-top:10px;}
 
+.writing-group-tabs{display:flex;gap:6px;margin:10px 0 4px;flex-wrap:wrap;}
+.writing-group-tabs button{border:none;border-radius:10px;padding:7px 11px;background:#f2f2f6;font-weight:700;font-size:12px;color:#666677;}
+.writing-group-tabs button.active{background:var(--accent);color:#fff;}
+.writing-group-label{margin:14px 2px 4px;font-weight:800;font-size:13px;color:#555;display:flex;align-items:center;gap:6px;}
+.writing-group-count{font-weight:600;font-size:11px;color:#9a9aab;}
+
+.writing-examples{background:#f4f8ff;border-radius:10px;padding:10px 12px;margin-bottom:14px;}
+.writing-examples-title{font-weight:800;font-size:12.5px;color:#4a6fa5;margin-bottom:6px;}
+.writing-example-item{display:flex;align-items:center;gap:6px;font-size:13px;padding:3px 0;flex-wrap:wrap;}
+.writing-example-item .ex-hanzi{font-weight:800;font-family:'Baloo 2',cursive;font-size:16px;}
+.writing-example-item .ex-pinyin{color:var(--accent);font-weight:700;font-size:12.5px;}
+.writing-example-item .ex-meaning{color:#666;font-size:12.5px;}
+.speak-btn.small{padding:2px 6px;font-size:12px;margin-left:auto;}
+
+.writing-nav{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:14px;}
+.writing-nav-btn{flex:1;border:none;border-radius:12px;padding:12px 8px;font-weight:800;font-size:12.5px;background:var(--hsk1-light);color:var(--hsk1);}
+.writing-nav-pos{font-size:12px;color:#9a9aab;font-weight:700;white-space:nowrap;}
+
 /* ---- Speaking practice (Luyện nói) ---- */
 .speaking-word{text-align:center;padding:18px 10px 10px;}
 .speaking-hanzi{font-size:52px;font-weight:800;font-family:'Baloo 2',cursive;line-height:1.1;}
@@ -1481,6 +1499,351 @@ const WRITING_DATA = {
 "树":{icon:"🌳",py:"shù",meaning:"cây",radicals:[["木","mù","cây, gỗ"],["对","duì","đúng, đối diện (biến thể)"]],story:"Thân gỗ (木) đứng thẳng vững chãi giữa đất trời — đó là CÂY."},
 "羊":{icon:"🐑",py:"yáng",meaning:"cừu, dê",radicals:[],story:"Hình đầu con dê với cặp sừng cong nổi bật ở phía trên — tượng hình của con CỪU, con DÊ."},
 "马":{icon:"🐴",py:"mǎ",meaning:"ngựa",radicals:[],story:"Hình con ngựa với chiếc bờm tung bay và bốn chân đang phi — tượng hình của con NGỰA."},
+/* --- Mở rộng: chữ Hán trong từ ghép (HSK1-3) --- */
+"不":{icon:"🚫",py:"bù",meaning:"không",radicals:[],story:"Hình một cánh chim bay vút lên không trung, mượn làm từ phủ định KHÔNG."},
+"东":{icon:"🌅",py:"dōng",meaning:"phía đông",radicals:[["木","mù","cây"],["日","rì","mặt trời (ẩn giữa)"]],story:"Mặt trời (日) mọc lên sau lùm cây (木) — đó là hướng ĐÔNG, nơi mặt trời mọc mỗi sớm."},
+"中":{icon:"🎯",py:"zhōng",meaning:"giữa, Trung (Quốc)",radicals:[["口","kǒu","khung, hình vuông"],["丨","gǔn","nét sổ xuyên qua"]],story:"Một mũi tên (丨) xuyên thẳng vào chính giữa tấm bia (口) — đó là GIỮA, TRUNG tâm."},
+"为":{icon:"🙌",py:"wéi",meaning:"vì, làm",radicals:[],story:"Chữ giản thể từ hình bàn tay dẫn dắt — mang nghĩa LÀM, VÌ."},
+"乐":{icon:"🎵",py:"lè",meaning:"vui, nhạc",radicals:[],story:"Hình chiếc trống cổ đặt trên giá — âm NHẠC vang lên khiến lòng người VUI."},
+"习":{icon:"🔁",py:"xí",meaning:"học, luyện",radicals:[],story:"Gốc là hình đôi cánh non tập vỗ bay nhiều lần — kiên trì lặp lại chính là HỌC, LUYỆN TẬP."},
+"了":{icon:"✅",py:"le",meaning:"rồi, xong",radicals:[],story:"Hình đứa bé đã được quấn tã xong xuôi — mang nghĩa hoàn tất, ĐÃ XONG RỒI."},
+"事":{icon:"📋",py:"shì",meaning:"việc, sự việc",radicals:[],story:"Hình bàn tay cầm cây bút ghi chép công văn — đó là VIỆC, SỰ VIỆC cần giải quyết."},
+"于":{icon:"📍",py:"yú",meaning:"ở, tại",radicals:[],story:"Một chữ cổ đơn giản chỉ vị trí — dùng để nói Ở, TẠI đâu đó."},
+"互":{icon:"🤝",py:"hù",meaning:"lẫn nhau",radicals:[],story:"Hình hai vật đan chéo vào nhau hỗ trợ — đó là LẪN NHAU, TƯƠNG HỖ."},
+"京":{icon:"🏯",py:"jīng",meaning:"kinh đô",radicals:[["亠","tóu","mái nhà cao"],["口","kǒu","cổng thành"],["小","xiǎo","chi tiết bên dưới"]],story:"Mái nhà cao vút (亠) trên cổng thành (口) đồ sộ — đó là KINH ĐÔ."},
+"亮":{icon:"💡",py:"liàng",meaning:"sáng",radicals:[["亠","tóu","mái nhà, đỉnh cao"],["儿","ér","đôi chân người"]],story:"Ánh đèn treo cao (亠+口) chiếu rọi xuống người bên dưới (儿) — căn phòng thật SÁNG."},
+"人":{icon:"🧍",py:"rén",meaning:"người",radicals:[],story:"Hình hai chân đang bước đi — tượng hình trực tiếp của NGƯỜI."},
+"今":{icon:"📅",py:"jīn",meaning:"hiện nay, nay",radicals:[],story:"Chữ cổ hình một nắp đậy kín trên miệng bình — mượn âm để chỉ thời điểm HIỆN NAY."},
+"介":{icon:"🔗",py:"jiè",meaning:"giới thiệu",radicals:[["人","rén","người"],["八","bā","chia tách hai bên"]],story:"Một người (人) đứng giữa, chia đôi ranh giới (八) hai bên để làm cầu nối — đó là GIỚI THIỆU."},
+"付":{icon:"💵",py:"fù",meaning:"trả (tiền)",radicals:[["亻","rén","người"],["寸","cùn","bàn tay, tấc"]],story:"Người (亻) đưa tay (寸) trao tiền tận nơi — đó là TRẢ, GIAO."},
+"件":{icon:"📦",py:"jiàn",meaning:"kiện, cái (lượng từ)",radicals:[["亻","rén","người"],["牛","niú","con trâu (vật lớn)"]],story:"Một người (亻) mổ xẻ con trâu (牛) thành từng phần tách rời — mỗi phần là một KIỆN."},
+"休":{icon:"😴",py:"xiū",meaning:"nghỉ ngơi",radicals:[["亻","rén","người"],["木","mù","cây"]],story:"Một người (亻) tựa lưng vào gốc cây (木) để NGHỈ NGƠI."},
+"优":{icon:"🌟",py:"yōu",meaning:"ưu tú, xuất sắc",radicals:[["亻","rén","người"],["尤","yóu","đặc biệt, vượt trội"]],story:"Một người (亻) có gì đó đặc biệt vượt trội (尤) hơn hẳn — đó là ƯU TÚ."},
+"体":{icon:"🧘",py:"tǐ",meaning:"cơ thể",radicals:[["亻","rén","người"],["本","běn","gốc, cội rễ"]],story:"Con người (亻) có phần gốc rễ (本) chính là thân THỂ của mình."},
+"作":{icon:"🛠️",py:"zuò",meaning:"làm",radicals:[["亻","rén","người"],["乍","zhà","chợt, bắt đầu"]],story:"Một người (亻) chợt bắt tay (乍) vào việc — đó là LÀM."},
+"便":{icon:"✅",py:"biàn",meaning:"tiện lợi",radicals:[["亻","rén","người"],["更","gèng","thay đổi, càng"]],story:"Người (亻) luôn thay đổi (更) cách làm sao cho dễ dàng nhất — đó là TIỆN LỢI."},
+"保":{icon:"🛡️",py:"bǎo",meaning:"bảo vệ, giữ",radicals:[["亻","rén","người"],["呆","dāi","ôm giữ (đứa trẻ)"]],story:"Một người (亻) ôm chặt lấy đứa trẻ trong lòng — đó là BẢO VỆ, GIỮ GÌN."},
+"做":{icon:"🔨",py:"zuò",meaning:"làm",radicals:[["亻","rén","người"],["故","gù","việc, duyên cớ"]],story:"Một người (亻) bắt tay thực hiện một việc (故) cụ thể — đó là LÀM."},
+"傲":{icon:"😤",py:"ào",meaning:"kiêu ngạo",radicals:[["亻","rén","người"],["敖","áo","rong chơi, ngạo mạn"]],story:"Một người (亻) rong chơi phóng túng (敖), coi thường mọi thứ — đó là KIÊU NGẠO."},
+"儿":{icon:"👶",py:"ér",meaning:"con, trẻ em",radicals:[],story:"Hình đứa trẻ nhỏ với đôi chân cong — đó là CON, TRẺ EM."},
+"光":{icon:"✨",py:"guāng",meaning:"ánh sáng",radicals:[["火","huǒ","lửa (biến thể)"],["儿","ér","đôi chân người"]],story:"Ngọn lửa (火) tỏa sáng chiếu rọi xuống người bên dưới (儿) — đó là ÁNH SÁNG."},
+"公":{icon:"🏛️",py:"gōng",meaning:"công cộng",radicals:[["八","bā","chia đều hai bên"],["厶","sī","riêng tư"]],story:"Chia sẻ (八) cả những gì vốn riêng tư (厶) cho mọi người — đó là CÔNG CỘNG."},
+"共":{icon:"🤲",py:"gòng",meaning:"cùng, chung",radicals:[],story:"Hình hai tay cùng nhau nâng đỡ một vật — đó là CÙNG NHAU, CHUNG."},
+"关":{icon:"🚪",py:"guān",meaning:"đóng, liên quan",radicals:[],story:"Hình cây then cài ngang cánh cửa — ĐÓNG lại, và mang nghĩa LIÊN QUAN."},
+"兴":{icon:"🎊",py:"xīng",meaning:"hứng thú",radicals:[],story:"Hình nhiều bàn tay cùng nâng một vật lên cao reo hò — đó là HỨNG THÚ."},
+"再":{icon:"🔁",py:"zài",meaning:"lại, nữa",radicals:[],story:"Hình một vật được xếp chồng thêm một lớp nữa — mang nghĩa LẠI, THÊM MỘT LẦN NỮA."},
+"冬":{icon:"❄️",py:"dōng",meaning:"mùa đông",radicals:[["夂","zhǐ","bước chân chậm"],["冫","bīng","băng giá"]],story:"Những bước chân chậm chạp (夂) trên nền băng giá (冫) — đó là MÙA ĐÔNG."},
+"决":{icon:"✅",py:"jué",meaning:"quyết định",radicals:[["冫","shuǐ","nước (biến thể)"],["夬","guài","dứt khoát"]],story:"Dòng nước (氵) được khơi thông dứt khoát (夬) — đó là QUYẾT ĐỊNH."},
+"净":{icon:"🧽",py:"jìng",meaning:"sạch",radicals:[["冫","bīng","nước, băng (biến thể)"],["争","zhēng","giành lấy, loại bỏ"]],story:"Dùng nước (冫) tranh (争) loại bỏ hết bụi bẩn — đó là SẠCH."},
+"准":{icon:"🎯",py:"zhǔn",meaning:"chuẩn, cho phép",radicals:[["冫","bīng","nước (biến thể)"],["隹","zhuī","chim đuôi ngắn"]],story:"Con chim (隹) bay thẳng như mặt nước phẳng lặng (冫) — đó là CHUẨN XÁC."},
+"凉":{icon:"🍃",py:"liáng",meaning:"mát mẻ",radicals:[["冫","bīng","băng giá, lạnh"],["京","jīng","kinh đô (âm hài thanh)"]],story:"Hơi lạnh (冫) thoảng nhẹ như làn gió từ kinh đô (京) thổi về — đó là MÁT MẺ."},
+"出":{icon:"🚶‍♂️",py:"chū",meaning:"ra, đi ra",radicals:[],story:"Hình bàn chân bước ra khỏi hang động — đó là RA, ĐI RA ngoài."},
+"分":{icon:"✂️",py:"fēn",meaning:"chia, phút",radicals:[["八","bā","chia ra hai bên"],["刀","dāo","con dao"]],story:"Dùng con dao (刀) để chia (八) một vật ra làm nhiều phần — đó là CHIA, PHÚT."},
+"划":{icon:"📐",py:"huà",meaning:"vạch, tính toán",radicals:[["戈","gē","đường gạch (biến thể)"],["刂","dāo","con dao"]],story:"Dùng dao (刂) rạch một đường (戈) rõ ràng — đó là VẠCH, TÍNH TOÁN."},
+"刮":{icon:"🌬️",py:"guā",meaning:"cạo, gió mạnh",radicals:[["舌","shé","cái lưỡi"],["刂","dāo","con dao"]],story:"Lưỡi dao (刂) lướt qua bề mặt (舌) — đó là CẠO, cũng chỉ GIÓ THỔI MẠNH."},
+"前":{icon:"⏩",py:"qián",meaning:"trước",radicals:[["丷","bā","chia hai (biến thể)"],["月","ròu","thịt (biến thể)"],["刂","dāo","con dao"]],story:"Con dao (刂) xẻ đi phần thịt (月) phía đầu thuyền để tiến lên — đó là TRƯỚC."},
+"力":{icon:"💪",py:"lì",meaning:"sức, lực",radicals:[],story:"Hình cái cày uốn cong dùng hết sức người — tượng trưng cho SỨC, LỰC."},
+"办":{icon:"📝",py:"bàn",meaning:"làm, xử lý",radicals:[["力","lì","sức lực"]],story:"Dồn hết sức lực (力) vào giữa để giải quyết công việc — đó là LÀM, XỬ LÝ."},
+"功":{icon:"🏆",py:"gōng",meaning:"công lao",radicals:[["工","gōng","công cụ, thợ"],["力","lì","sức lực"]],story:"Dùng công cụ (工) cùng sức lực (力) bền bỉ tạo nên thành quả — đó là CÔNG LAO."},
+"加":{icon:"➕",py:"jiā",meaning:"thêm, cộng",radicals:[["力","lì","sức lực"],["口","kǒu","miệng"]],story:"Dùng thêm sức lực (力) và lời động viên (口) để hỗ trợ nhau — đó là THÊM, CỘNG."},
+"务":{icon:"📋",py:"wù",meaning:"công việc",radicals:[["力","lì","sức lực"]],story:"Dồn hết sức lực để hoàn thành từng bước — đó là CÔNG VIỆC, NHIỆM VỤ."},
+"动":{icon:"🏃‍♂️",py:"dòng",meaning:"động, cử động",radicals:[["云","yún","mây (biến thể)"],["力","lì","sức lực"]],story:"Dùng sức lực (力) tạo ra chuyển động như đám mây (云) trôi — đó là ĐỘNG."},
+"助":{icon:"🤝",py:"zhù",meaning:"giúp đỡ",radicals:[["且","qiě","hơn nữa (biến thể)"],["力","lì","sức lực"]],story:"Thêm (且) một phần sức lực (力) của mình để hỗ trợ người khác — đó là GIÚP ĐỠ."},
+"努":{icon:"💪",py:"nǔ",meaning:"nỗ lực",radicals:[["奴","nú","chăm chỉ (biến thể)"],["力","lì","sức lực"]],story:"Dốc hết sức lực (力) làm việc chăm chỉ không ngơi nghỉ — đó là NỖ LỰC."},
+"包":{icon:"🎁",py:"bāo",meaning:"gói, bọc",radicals:[["勹","bāo","bao bọc"],["己","jǐ","thai nhi cuộn tròn (biến thể)"]],story:"Vòng tay (勹) bao bọc lấy một sinh linh nhỏ cuộn tròn bên trong — đó là GÓI, BỌC."},
+"化":{icon:"🔄",py:"huà",meaning:"biến hóa",radicals:[["亻","rén","người"],["匕","bǐ","người lộn ngược (biến đổi)"]],story:"Một người (亻) đứng rồi lộn ngược thành dáng khác (匕) — đó là BIẾN HÓA."},
+"北":{icon:"🧭",py:"běi",meaning:"phía bắc",radicals:[],story:"Hình hai người quay lưng vào nhau — hướng lưng ấy chính là hướng BẮC."},
+"医":{icon:"🩺",py:"yī",meaning:"y tế, bác sĩ",radicals:[["匚","fāng","cái hộp đựng"],["矢","shǐ","mũi tên (dụng cụ)"]],story:"Chiếc hộp (匚) đựng những dụng cụ như mũi tên nhọn (矢) để chữa bệnh — đó là Y TẾ."},
+"午":{icon:"🕛",py:"wǔ",meaning:"buổi trưa",radicals:[],story:"Hình chiếc chày đứng thẳng bóng đổ ngắn nhất — đó là lúc giữa TRƯA."},
+"单":{icon:"1️⃣",py:"dān",meaning:"đơn, một mình",radicals:[],story:"Hình một dụng cụ săn bắt chỉ có một nhánh — mang nghĩa ĐƠN, MỘT MÌNH."},
+"参":{icon:"🙋‍♂️",py:"cān",meaning:"tham gia",radicals:[],story:"Gốc là hình một người đứng dưới ba vì sao — cùng góp mặt, đó là THAM GIA."},
+"友":{icon:"🫱🏻‍🫲🏼",py:"yǒu",meaning:"bạn bè",radicals:[["又","yòu","bàn tay (x2)"]],story:"Hai bàn tay (又+又) nắm chặt lấy nhau — đó là tình BẠN BÈ."},
+"发":{icon:"📤",py:"fā",meaning:"phát ra, tóc",radicals:[],story:"Chữ giản thể tượng trưng cho việc bắn ra, phát ra — mang nghĩa PHÁT RA."},
+"变":{icon:"🔄",py:"biàn",meaning:"biến đổi",radicals:[],story:"Chữ giản thể mang hình ảnh một sự việc bị xáo trộn rồi được chỉnh sửa lại — đó là BIẾN ĐỔI."},
+"可":{icon:"👍",py:"kě",meaning:"có thể",radicals:[["口","kǒu","miệng"],["丂","kǎo","hơi thở uốn khúc"]],story:"Miệng (口) thốt lên hơi thở đồng ý (丂) — đó là CÓ THỂ, được phép."},
+"司":{icon:"🏢",py:"sī",meaning:"công ty, quản lý",radicals:[["口","kǒu","miệng (ra lệnh)"]],story:"Hình người đứng ra chỉ huy, cất tiếng (口) ra lệnh cho người khác — đó là QUẢN LÝ."},
+"同":{icon:"🟰",py:"tóng",meaning:"giống, cùng",radicals:[["冂","jiōng","khung bao quanh"],["口","kǒu","miệng"]],story:"Mọi tiếng nói (口) đều quy về chung một khung (冂) — đó là GIỐNG, CÙNG."},
+"名":{icon:"🏷️",py:"míng",meaning:"tên",radicals:[["夕","xī","buổi tối"],["口","kǒu","miệng"]],story:"Trời tối (夕) không nhìn rõ mặt, phải cất tiếng (口) xưng TÊN để nhận ra nhau."},
+"后":{icon:"⏪",py:"hòu",meaning:"sau, phía sau",radicals:[["尸","shī","thân người (biến thể)"],["口","kǒu","miệng (biến thể)"]],story:"Hình người đứng lùi lại phía sau khi phát biểu — đó là SAU, PHÍA SAU."},
+"告":{icon:"📢",py:"gào",meaning:"báo, cho biết",radicals:[["牛","niú","con trâu (biến thể)"],["口","kǒu","miệng"]],story:"Cất tiếng (口) như tiếng trâu (牛) rống vang để BÁO cho mọi người biết."},
+"员":{icon:"👤",py:"yuán",meaning:"nhân viên",radicals:[["口","kǒu","miệng"],["贝","bèi","tiền, vỏ sò"]],story:"Người có tiếng nói (口) trong một tổ chức, nhận lương (贝) hằng tháng — đó là NHÂN VIÊN."},
+"咖":{icon:"☕",py:"kā",meaning:"cà (phê)",radicals:[["口","kǒu","miệng"],["加","jiā","thêm vào"]],story:"Đưa vào miệng (口) thêm (加) một ngụm đắng thơm — đó là CÀ PHÊ."},
+"咳":{icon:"🤧",py:"ké",meaning:"ho",radicals:[["口","kǒu","miệng"],["亥","hài","(âm hài thanh)"]],story:"Từ miệng (口) bật ra tiếng 'khạc' đột ngột — đó là HO."},
+"响":{icon:"🔊",py:"xiǎng",meaning:"vang, âm thanh",radicals:[["口","kǒu","miệng"],["乡","xiāng","làng quê (âm hài thanh)"]],story:"Tiếng nói (口) vang xa khắp cả làng quê (乡) yên tĩnh — đó là VANG, ÂM THANH."},
+"哥":{icon:"👦",py:"gē",meaning:"anh trai",radicals:[["可","kě","có thể (x2)"]],story:"Hai chữ 'có thể' (可可) chồng lên nhau như tiếng gọi thân thương — ANH TRAI luôn có thể giúp em."},
+"唱":{icon:"🎤",py:"chàng",meaning:"hát",radicals:[["口","kǒu","miệng"],["昌","chāng","rực rỡ (hai chữ nhật)"]],story:"Cất tiếng (口) ngân vang rực rỡ (昌) như ánh mặt trời — đó là HÁT."},
+"商":{icon:"🏪",py:"shāng",meaning:"buôn bán",radicals:[["口","kǒu","miệng, cửa hàng"]],story:"Hình một cửa hàng với tiếng rao mời (口) khách vào — đó là BUÔN BÁN."},
+"啡":{icon:"☕",py:"fēi",meaning:"phê (trong cà phê)",radicals:[["口","kǒu","miệng"],["非","fēi","(âm hài thanh)"]],story:"Ghép cùng chữ 咖 (cà), đưa vào miệng (口) hương vị đặc trưng — đó là chữ PHÊ trong CÀ PHÊ."},
+"喜":{icon:"😆",py:"xǐ",meaning:"vui mừng",radicals:[["口","kǒu","miệng"]],story:"Tiếng trống rộn ràng cùng nụ cười trên miệng (口) — đó là VUI MỪNG."},
+"嗽":{icon:"🤧",py:"sòu",meaning:"ho (khan)",radicals:[["口","kǒu","miệng"]],story:"Đi cùng chữ 咳 tạo thành 咳嗽 (ho) — âm bật ra từ cổ họng qua miệng (口)."},
+"回":{icon:"🔄",py:"huí",meaning:"quay về, trả lời",radicals:[],story:"Hình vòng xoáy cuộn tròn quay trở lại điểm ban đầu — đó là QUAY VỀ, TRẢ LỜI."},
+"国":{icon:"🇨🇳",py:"guó",meaning:"quốc gia",radicals:[["囗","wéi","biên giới bao quanh"],["玉","yù","ngọc quý, vua"]],story:"Trong đường biên giới bao quanh (囗) có báu vật của vua (玉) — đó là QUỐC GIA."},
+"图":{icon:"🗺️",py:"tú",meaning:"hình vẽ, bản đồ",radicals:[["囗","wéi","đường viền bao quanh"]],story:"Đường viền (囗) bao lấy những nét vẽ chi tiết bên trong — đó là HÌNH VẼ, BẢN ĐỒ."},
+"在":{icon:"📍",py:"zài",meaning:"ở, tại",radicals:[["土","tǔ","đất"],["才","cái","vừa mới"]],story:"Một mầm cây vừa nhú (才) lên khỏi mặt đất (土) — nó đang Ở, TẠI đó."},
+"地":{icon:"🌍",py:"dì",meaning:"đất, mặt đất",radicals:[["土","tǔ","đất"],["也","yě","cũng (âm hài thanh)"]],story:"Đất đai (土) trải rộng khắp nơi — đó là ĐẤT, MẶT ĐẤT."},
+"场":{icon:"🏟️",py:"chǎng",meaning:"sân, buổi",radicals:[["土","tǔ","đất"]],story:"Một khoảng đất (土) trống trải, được ánh nắng chiếu rọi khắp nơi — đó là SÂN, BUỔI."},
+"坚":{icon:"💎",py:"jiān",meaning:"kiên định, cứng",radicals:[["土","tǔ","đất"]],story:"Nắm chặt vào nền đất (土) vững chắc — đó là KIÊN ĐỊNH, CỨNG CÁP."},
+"城":{icon:"🏙️",py:"chéng",meaning:"thành phố",radicals:[["土","tǔ","đất"],["成","chéng","hoàn thành"]],story:"Đắp đất (土) xây nên công trình hoàn chỉnh (成) để bảo vệ dân cư — đó là THÀNH PHỐ."},
+"境":{icon:"🚧",py:"jìng",meaning:"biên giới, cảnh giới",radicals:[["土","tǔ","đất"],["竟","jìng","hết, cuối cùng"]],story:"Đi đến tận cùng (竟) của mảnh đất (土) mình có — đó là BIÊN GIỚI."},
+"士":{icon:"🎓",py:"shì",meaning:"sĩ, học vấn",radicals:[],story:"Hình lưỡi rìu đứng thẳng oai nghiêm — tượng trưng cho bậc SĨ, khí phách."},
+"备":{icon:"🎒",py:"bèi",meaning:"chuẩn bị",radicals:[],story:"Gốc là hình bao tên được sắp xếp sẵn sàng trước khi ra trận — đó là CHUẨN BỊ."},
+"复":{icon:"🔁",py:"fù",meaning:"lặp lại, phục hồi",radicals:[],story:"Hình dáng bước chân đi tới rồi quay lại đúng lối cũ — đó là LẶP LẠI, PHỤC HỒI."},
+"夏":{icon:"☀️",py:"xià",meaning:"mùa hè",radicals:[],story:"Hình người vung tay múa hát dưới cái nắng gay gắt — đó là MÙA HÈ."},
+"多":{icon:"🔢",py:"duō",meaning:"nhiều",radicals:[["夕","xī","buổi tối (x2)"]],story:"Hai buổi tối (夕夕) chồng lên nhau, ngày nối ngày không dứt — đó là NHIỀU."},
+"天":{icon:"☁️",py:"tiān",meaning:"trời, ngày",radicals:[["一","yī","đường chân trời"],["大","dà","to lớn (người dang tay)"]],story:"Phía trên đầu người to lớn (大) là một đường ranh giới bao la (一) — đó là TRỜI."},
+"太":{icon:"❗",py:"tài",meaning:"quá, thái",radicals:[["大","dà","to lớn"]],story:"To lớn (大) đến mức phải thêm một chấm nhấn mạnh — đó là QUÁ, THÁI."},
+"奇":{icon:"❓",py:"qí",meaning:"lạ, kỳ lạ",radicals:[["大","dà","to lớn"],["可","kě","có thể"]],story:"Một điều to lớn (大) mà tưởng chừng không thể (可) xảy ra lại xảy ra — đó là LẠ."},
+"女":{icon:"👧",py:"nǚ",meaning:"nữ, con gái",radicals:[],story:"Hình người phụ nữ quỳ khép mình duyên dáng — tượng hình của NỮ, CON GÁI."},
+"奶":{icon:"🍼",py:"nǎi",meaning:"sữa, bà",radicals:[["女","nǚ","phụ nữ"],["乃","nǎi","(âm hài thanh)"]],story:"Người phụ nữ (女) chăm sóc, cho con bú — đó là SỮA, cũng là cách gọi BÀ."},
+"好":{icon:"👍",py:"hǎo",meaning:"tốt, đẹp",radicals:[["女","nǚ","phụ nữ"],["子","zǐ","con"]],story:"Có một người phụ nữ (女) và một đứa con (子) bên nhau — đó là TỐT ĐẸP."},
+"妈":{icon:"👩",py:"mā",meaning:"mẹ",radicals:[["女","nǚ","phụ nữ"],["马","mǎ","ngựa (âm hài thanh)"]],story:"Người phụ nữ (女) tần tảo như chú ngựa (马) chăm chỉ chăm lo gia đình — đó là MẸ."},
+"妹":{icon:"👧",py:"mèi",meaning:"em gái",radicals:[["女","nǚ","phụ nữ"],["未","wèi","chưa"]],story:"Một cô gái (女) còn nhỏ, chưa (未) trưởng thành — đó là EM GÁI."},
+"姐":{icon:"👩",py:"jiě",meaning:"chị gái",radicals:[["女","nǚ","phụ nữ"],["且","qiě","hơn nữa"]],story:"Một cô gái (女) lớn hơn (且) mình một chút — đó là CHỊ GÁI."},
+"子":{icon:"👶",py:"zǐ",meaning:"con, con trai",radicals:[],story:"Hình đứa bé nhỏ với đôi tay dang ra — đó là CON."},
+"季":{icon:"🍂",py:"jì",meaning:"mùa, quý",radicals:[["禾","hé","cây lúa"],["子","zǐ","con, nhỏ"]],story:"Cây lúa (禾) nhỏ (子) trổ theo từng thời điểm trong năm — đó là MÙA, QUÝ."},
+"安":{icon:"🏡",py:"ān",meaning:"an toàn, yên",radicals:[["宀","miān","mái nhà"],["女","nǚ","phụ nữ"]],story:"Người phụ nữ (女) được che chở dưới mái nhà (宀) — đó là AN TOÀN, YÊN ỔN."},
+"定":{icon:"📌",py:"dìng",meaning:"quyết định, ổn định",radicals:[["宀","miān","mái nhà"],["正","zhèng","ngay ngắn, đúng"]],story:"Dưới mái nhà (宀) mọi thứ được sắp xếp ngay ngắn (正) — đó là ỔN ĐỊNH."},
+"宜":{icon:"👌",py:"yí",meaning:"nên, thích hợp",radicals:[["宀","miān","mái nhà"]],story:"Trong mái nhà (宀) mọi việc được sắp đặt phù hợp — đó là NÊN, THÍCH HỢP."},
+"实":{icon:"💯",py:"shí",meaning:"thực, thật",radicals:[["宀","miān","mái nhà"]],story:"Dưới mái nhà (宀) chất đầy của cải thực có — đó là THỰC, THẬT."},
+"客":{icon:"🤝",py:"kè",meaning:"khách",radicals:[["宀","miān","mái nhà"],["各","gè","mỗi, riêng"]],story:"Mỗi (各) người ghé vào một mái nhà (宀) không phải của mình — đó là KHÁCH."},
+"室":{icon:"🚪",py:"shì",meaning:"phòng",radicals:[["宀","miān","mái nhà"],["至","zhì","đến, tới"]],story:"Đi đến (至) tận cùng bên trong mái nhà (宀) — đó là căn PHÒNG."},
+"害":{icon:"⚠️",py:"hài",meaning:"hại",radicals:[["宀","miān","mái nhà"],["口","kǒu","miệng"]],story:"Ngay trong nhà (宀) mà lời nói (口) cũng có thể gây HẠI."},
+"容":{icon:"🫙",py:"róng",meaning:"dung chứa",radicals:[["宀","miān","mái nhà"],["谷","gǔ","thung lũng, khoảng trống"]],story:"Mái nhà (宀) có khoảng trống rộng như thung lũng (谷) để chứa đựng — đó là DUNG CHỨA."},
+"密":{icon:"🤫",py:"mì",meaning:"bí mật",radicals:[["宀","miān","mái nhà"]],story:"Giấu kín điều gì đó sâu bên trong mái nhà (宀) — đó là BÍ MẬT."},
+"对":{icon:"✅",py:"duì",meaning:"đúng, đối với",radicals:[],story:"Hai nửa đối xứng khớp nhau vừa vặn — đó là ĐÚNG, ĐỐI VỚI."},
+"尊":{icon:"🙏",py:"zūn",meaning:"tôn trọng",radicals:[["寸","cùn","bàn tay, phép tắc"]],story:"Dùng cả bàn tay (寸) nâng niu bình rượu quý dâng lên bậc trên — đó là TÔN TRỌNG."},
+"少":{icon:"🔽",py:"shǎo",meaning:"ít",radicals:[["小","xiǎo","nhỏ"]],story:"Vốn đã nhỏ (小) rồi còn bị bớt đi thêm một chút nữa — đó là ÍT."},
+"居":{icon:"🏠",py:"jū",meaning:"cư trú, ở",radicals:[["尸","shī","mái che, thân người"],["古","gǔ","xưa (âm hài thanh)"]],story:"Người trú ngụ (尸) lâu đời (古) tại một nơi — đó là CƯ TRÚ, Ở."},
+"展":{icon:"🖼️",py:"zhǎn",meaning:"triển lãm",radicals:[["尸","shī","mái che (biến thể)"]],story:"Trải rộng mọi thứ ra dưới một mái che (尸) để mọi người cùng xem — đó là TRIỂN LÃM."},
+"工":{icon:"🔧",py:"gōng",meaning:"công việc, thợ",radicals:[],story:"Hình cây thước thợ dùng để đo đạc, dựng xây — tượng trưng cho CÔNG VIỆC."},
+"市":{icon:"🏙️",py:"shì",meaning:"chợ, thành phố",radicals:[["亠","tóu","mái che"],["巾","jīn","khăn vải, hàng hoá"]],story:"Dưới một mái che (亠) bày bán đủ loại vải vóc hàng hoá (巾) — đó là CHỢ."},
+"师":{icon:"👨‍🏫",py:"shī",meaning:"thầy, sư",radicals:[["巾","jīn","khăn (biến thể)"]],story:"Người khoác chiếc khăn trang trọng đi khắp nơi truyền dạy — đó là THẦY, SƯ."},
+"希":{icon:"🤞",py:"xī",meaning:"hy vọng, mong",radicals:[["巾","jīn","khăn"]],story:"Dệt từng đường chỉ trên tấm khăn (巾) với bao mong ước gửi gắm — đó là HY VỌNG."},
+"帮":{icon:"🤝",py:"bāng",meaning:"giúp đỡ",radicals:[["巾","jīn","khăn (phần dưới)"]],story:"Cùng góp một tay, một tấm khăn (巾) sẻ chia khó khăn — đó là GIÚP ĐỠ."},
+"干":{icon:"🏜️",py:"gān",meaning:"khô, làm",radicals:[],story:"Hình một dụng cụ chĩa hai nhánh dùng để lao động — mang nghĩa LÀM, và cũng chỉ sự KHÔ ráo."},
+"平":{icon:"⚖️",py:"píng",meaning:"bằng phẳng, hòa bình",radicals:[],story:"Hình chiếc cân với hai bên cân bằng tuyệt đối — đó là BẰNG PHẲNG, HÒA BÌNH."},
+"床":{icon:"🛏️",py:"chuáng",meaning:"giường",radicals:[["广","guǎng","mái che nghiêng"],["木","mù","gỗ"]],story:"Tấm ván gỗ (木) đặt dưới mái nhà nghiêng (广) để nằm nghỉ — đó là GIƯỜNG."},
+"应":{icon:"🙋",py:"yīng",meaning:"nên, đáp ứng",radicals:[["广","guǎng","mái che"]],story:"Dưới một mái nhà (广) chung, mọi người cùng hồi đáp lẫn nhau — đó là NÊN, ĐÁP ỨNG."},
+"店":{icon:"🏪",py:"diàn",meaning:"cửa hàng",radicals:[["广","guǎng","mái che"],["占","zhàn","chiếm giữ"]],story:"Chiếm giữ (占) một góc dưới mái che (广) để bày bán hàng hoá — đó là CỬA HÀNG."},
+"度":{icon:"📏",py:"dù",meaning:"độ, mức độ",radicals:[["广","guǎng","mái che (biến thể)"]],story:"Dùng tay đo đạc dưới một mái nhà cố định — đó là ĐỘ, MỨC ĐỘ."},
+"弟":{icon:"👦",py:"dì",meaning:"em trai",radicals:[],story:"Hình sợi dây quấn quanh cây gậy theo thứ tự từ dưới lên — như em nối tiếp sau anh chị, đó là EM TRAI."},
+"张":{icon:"📄",py:"zhāng",meaning:"tờ, giương (cung)",radicals:[["弓","gōng","cây cung"],["长","cháng","dài"]],story:"Giương dài (长) cây cung (弓) hết cỡ — cũng dùng để đếm từng TỜ giấy trải rộng."},
+"影":{icon:"🎬",py:"yǐng",meaning:"bóng, phim ảnh",radicals:[["彡","shān","những nét mờ (ánh sáng, bóng)"]],story:"Ánh sáng (彡) chiếu lên cảnh vật tạo thành BÓNG, và cũng là PHIM ẢNH."},
+"得":{icon:"🎉",py:"dé",meaning:"được, đạt được",radicals:[["彳","chì","bước chân nhỏ"],["寸","cùn","bàn tay"]],story:"Bước chân (彳) không ngừng cùng đôi tay (寸) nỗ lực để ĐẠT ĐƯỢC điều mong muốn."},
+"心":{icon:"❤️",py:"xīn",meaning:"tim, lòng",radicals:[],story:"Hình quả tim với các ngăn — tượng trưng cho TRÁI TIM, TẤM LÒNG."},
+"怕":{icon:"😨",py:"pà",meaning:"sợ",radicals:[["忄","xīn","trái tim"],["白","bái","trắng, tái"]],story:"Trái tim (忄) đập loạn khiến sắc mặt tái trắng (白) — đó là SỢ."},
+"思":{icon:"🤔",py:"sī",meaning:"suy nghĩ",radicals:[["田","tián","đầu óc (biến thể)"],["心","xīn","trái tim"]],story:"Dùng cả khối óc (田) và trái tim (心) để cân nhắc — đó là SUY NGHĨ."},
+"急":{icon:"⏰",py:"jí",meaning:"gấp, vội",radicals:[["心","xīn","trái tim (biến thể)"]],story:"Trái tim (心) đập dồn dập để kịp làm điều gì đó — đó là GẤP, VỘI."},
+"性":{icon:"🧬",py:"xìng",meaning:"tính cách",radicals:[["忄","xīn","trái tim"],["生","shēng","sinh ra"]],story:"Điều đã có sẵn trong trái tim (忄) ngay từ khi sinh ra (生) — đó là TÍNH CÁCH."},
+"怪":{icon:"👻",py:"guài",meaning:"kỳ lạ, trách",radicals:[["忄","xīn","trái tim"]],story:"Trong lòng (忄) cảm thấy có gì đó khác thường — đó là KỲ LẠ."},
+"息":{icon:"📰",py:"xī",meaning:"nghỉ, tin tức",radicals:[["自","zì","tự mình, cái mũi"],["心","xīn","trái tim"]],story:"Hơi thở (自) đi ra từ trái tim (心) — đó là NGHỈ NGƠI, hoặc TIN TỨC lan truyền."},
+"情":{icon:"💗",py:"qíng",meaning:"tình cảm",radicals:[["忄","xīn","trái tim"],["青","qīng","xanh, tuổi trẻ"]],story:"Trái tim (忄) tươi trẻ trong sáng như màu xanh (青) — đó là TÌNH CẢM."},
+"惯":{icon:"🔁",py:"guàn",meaning:"thói quen",radicals:[["忄","xīn","trái tim"],["贯","guàn","xuyên suốt"]],story:"Điều gì lặp đi lặp lại xuyên suốt (贯) trong lòng (忄) — đó là THÓI QUEN."},
+"想":{icon:"💭",py:"xiǎng",meaning:"nghĩ, muốn",radicals:[["相","xiāng","nhìn nhau"],["心","xīn","trái tim"]],story:"Mắt nhìn (相) mà lòng (心) vẫn tơ tưởng — đó là NGHĨ, MUỐN."},
+"意":{icon:"💡",py:"yì",meaning:"ý nghĩa, ý định",radicals:[["音","yīn","âm thanh"],["心","xīn","trái tim"]],story:"Âm thanh (音) phát ra từ chính trái tim (心) — đó là Ý NGHĨA, Ý ĐỊNH."},
+"感":{icon:"🥹",py:"gǎn",meaning:"cảm nhận",radicals:[["心","xīn","trái tim"]],story:"Mọi giác quan đều truyền về trái tim (心) — đó là CẢM NHẬN."},
+"愿":{icon:"🙏",py:"yuàn",meaning:"nguyện vọng",radicals:[["原","yuán","nguồn gốc"],["心","xīn","trái tim"]],story:"Điều xuất phát (原) từ tận đáy trái tim (心) — đó là NGUYỆN VỌNG."},
+"戏":{icon:"🎭",py:"xì",meaning:"trò chơi, kịch",radicals:[["戈","gē","vũ khí (biến thể)"]],story:"Múa giáo (戈) biểu diễn cho vui — đó là TRÒ CHƠI, VỞ KỊCH."},
+"成":{icon:"🏆",py:"chéng",meaning:"thành công",radicals:[],story:"Hình cây giáo hoàn tất một trận chinh phạt — đó là THÀNH CÔNG, TRỞ THÀNH."},
+"房":{icon:"🏠",py:"fáng",meaning:"phòng, nhà",radicals:[["户","hù","cửa nhà"],["方","fāng","vuông vắn, phương hướng"]],story:"Một cánh cửa (户) mở vào không gian vuông vắn (方) — đó là PHÒNG, NHÀ."},
+"技":{icon:"🎨",py:"jì",meaning:"kỹ thuật",radicals:[["扌","shǒu","tay"],["支","zhī","nhánh, chống đỡ"]],story:"Đôi tay (扌) khéo léo điều khiển từng chi tiết nhỏ (支) — đó là KỸ THUẬT."},
+"护":{icon:"🛡️",py:"hù",meaning:"bảo vệ",radicals:[["扌","shǒu","tay"],["户","hù","cửa nhà"]],story:"Đưa tay (扌) canh giữ trước cửa nhà (户) — đó là BẢO VỆ."},
+"担":{icon:"🎒",py:"dān",meaning:"gánh vác",radicals:[["扌","shǒu","tay"],["旦","dàn","buổi sớm"]],story:"Đưa tay (扌) ra gánh việc ngay từ sáng sớm (旦) — đó là GÁNH VÁC."},
+"择":{icon:"☑️",py:"zé",meaning:"lựa chọn",radicals:[["扌","shǒu","tay"]],story:"Đưa tay (扌) ra cân nhắc, cầm lấy điều mình ưng ý nhất — đó là LỰA CHỌN."},
+"持":{icon:"✊",py:"chí",meaning:"cầm, giữ",radicals:[["扌","shǒu","tay"],["寺","sì","chùa (bền vững)"]],story:"Bàn tay (扌) giữ vững như ngôi chùa (寺) đứng yên qua năm tháng — đó là CẦM, GIỮ."},
+"提":{icon:"🙋‍♀️",py:"tí",meaning:"đề xuất, xách",radicals:[["扌","shǒu","tay"],["是","shì","là, đúng"]],story:"Đưa tay (扌) lên nói rằng đây là (是) ý kiến của mình — đó là ĐỀ XUẤT."},
+"放":{icon:"🕊️",py:"fàng",meaning:"đặt, thả",radicals:[["方","fāng","phương hướng"],["攵","pū","hành động (gõ nhẹ)"]],story:"Xác định đúng hướng (方) rồi thả tay (攵) ra — đó là ĐẶT, THẢ."},
+"文":{icon:"📜",py:"wén",meaning:"văn, chữ viết",radicals:[],story:"Hình những nét hoa văn đan chéo cổ xưa — tượng trưng cho VĂN, CHỮ VIẾT."},
+"新":{icon:"🆕",py:"xīn",meaning:"mới",radicals:[["斤","jīn","cái rìu"],["木","mù","cây gỗ"]],story:"Dùng rìu (斤) chặt lấy khúc gỗ (木) tươi vừa đốn — đó là MỚI."},
+"方":{icon:"🧭",py:"fāng",meaning:"phương hướng, vuông",radicals:[],story:"Hình chiếc cày với cán ngang thẳng góc — mang nghĩa VUÔNG VẮN, PHƯƠNG HƯỚNG."},
+"旁":{icon:"↔️",py:"páng",meaning:"bên cạnh",radicals:[["方","fāng","phương hướng"]],story:"Ở ngay một phía (方) sát cạnh vật gì đó — đó là BÊN CẠNH."},
+"旅":{icon:"🧳",py:"lǚ",meaning:"du lịch",radicals:[["方","fāng","lá cờ (biến thể)"]],story:"Một đoàn người theo lá cờ (方) đi khắp phương xa — đó là DU LỊCH."},
+"早":{icon:"🌅",py:"zǎo",meaning:"sớm",radicals:[["日","rì","mặt trời"],["十","shí","(biến thể, vươn lên)"]],story:"Mặt trời (日) vừa nhô lên khỏi ngọn cây — đó là buổi SỚM."},
+"明":{icon:"🌗",py:"míng",meaning:"sáng, rõ ràng",radicals:[["日","rì","mặt trời"],["月","yuè","mặt trăng"]],story:"Cả mặt trời (日) và mặt trăng (月) cùng chiếu sáng — đó là SÁNG, RÕ RÀNG."},
+"易":{icon:"✅",py:"yì",meaning:"dễ, thay đổi",radicals:[],story:"Hình con thằn lằn dễ dàng đổi màu để thích nghi — đó là DỄ, THAY ĐỔI."},
+"星":{icon:"⭐",py:"xīng",meaning:"ngôi sao",radicals:[["日","rì","ánh sáng (biến thể)"],["生","shēng","sinh ra"]],story:"Những đốm sáng (日) nhỏ được sinh ra (生) lấp lánh trên bầu trời đêm — đó là NGÔI SAO."},
+"春":{icon:"🌱",py:"chūn",meaning:"mùa xuân",radicals:[["日","rì","mặt trời"]],story:"Cỏ cây đâm chồi vươn lên đón ánh mặt trời (日) ấm áp — đó là MÙA XUÂN."},
+"昨":{icon:"⏮️",py:"zuó",meaning:"hôm qua",radicals:[["日","rì","mặt trời, ngày"],["乍","zhà","chợt, vừa mới"]],story:"Ngày (日) vừa mới (乍) trôi qua — đó là HÔM QUA."},
+"晚":{icon:"🌆",py:"wǎn",meaning:"tối, muộn",radicals:[["日","rì","mặt trời"],["免","miǎn","tránh khỏi (khuất bóng)"]],story:"Mặt trời (日) đã khuất bóng (免) — đó là buổi TỐI, cũng chỉ sự MUỘN."},
+"晴":{icon:"☀️",py:"qíng",meaning:"quang, nắng",radicals:[["日","rì","mặt trời"],["青","qīng","xanh"]],story:"Mặt trời (日) chiếu rọi trên nền trời xanh (青) — đó là trời QUANG, NẮNG."},
+"有":{icon:"✋",py:"yǒu",meaning:"có",radicals:[["又","yòu","bàn tay"],["月","ròu","thịt (biến thể)"]],story:"Tay (又) nắm lấy được miếng thịt (月) — đó là CÓ."},
+"朋":{icon:"🤝",py:"péng",meaning:"bạn bè",radicals:[],story:"Hình hai xâu ngọc quý buộc cạnh nhau — như đôi BẠN luôn sánh bước."},
+"服":{icon:"👔",py:"fú",meaning:"quần áo, phục tùng",radicals:[["月","ròu","thân người (biến thể)"]],story:"Khoác lên thân người một tấm vải vừa vặn — đó là QUẦN ÁO, cũng mang nghĩa PHỤC TÙNG."},
+"望":{icon:"🔭",py:"wàng",meaning:"nhìn, hy vọng",radicals:[["月","yuè","mặt trăng"]],story:"Đứng nhón chân ngóng nhìn ánh trăng (月) từ xa — đó là NHÌN, HY VỌNG."},
+"期":{icon:"🗓️",py:"qī",meaning:"kỳ, thời hạn",radicals:[["月","yuè","mặt trăng, thời gian"]],story:"Theo từng chu kỳ trăng tròn khuyết (月) mà tính thời gian — đó là KỲ, THỜI HẠN."},
+"未":{icon:"⏳",py:"wèi",meaning:"chưa",radicals:[],story:"Hình cành cây còn non, cành lá còn chồng chéo chưa vươn thẳng — đó là CHƯA."},
+"术":{icon:"🎨",py:"shù",meaning:"thuật, kỹ thuật",radicals:[["木","mù","cây, gỗ"]],story:"Từ gốc cây (木) mà đúc kết ra những phương pháp tinh xảo — đó là THUẬT."},
+"朵":{icon:"🌸",py:"duǒ",meaning:"đoá (hoa)",radicals:[["木","mù","cây"]],story:"Trên cành cây (木) trổ ra những cụm hoa cong mềm mại — đó là ĐOÁ (hoa)."},
+"机":{icon:"⚙️",py:"jī",meaning:"máy móc",radicals:[["木","mù","gỗ"],["几","jǐ","bàn nhỏ (âm hài thanh)"]],story:"Từ khung gỗ (木) đơn giản như chiếc bàn nhỏ (几) mà chế tạo nên — đó là MÁY MÓC."},
+"李":{icon:"🍑",py:"lǐ",meaning:"họ Lý, quả mận",radicals:[["木","mù","cây"],["子","zǐ","quả, con"]],story:"Trên cây (木) kết những trái (子) tròn ngọt — đó là quả MẬN, cũng là họ LÝ."},
+"条":{icon:"🍜",py:"tiáo",meaning:"sợi, cành (lượng từ)",radicals:[["木","mù","cây"]],story:"Một cành cây (木) dài mảnh — dùng làm lượng từ đếm những vật dài như SỢI, CÀNH."},
+"杯":{icon:"🥤",py:"bēi",meaning:"cái cốc",radicals:[["木","mù","gỗ"],["不","bù","không (âm hài thanh)"]],story:"Ngày xưa cốc được tiện từ gỗ (木) — nay vẫn giữ nguyên bộ GỖ trong chữ viết."},
+"林":{icon:"🌲",py:"lín",meaning:"rừng",radicals:[["木","mù","cây (x2)"]],story:"Hai cây (木木) mọc liền kề nhau thành một khoảng — đó là RỪNG."},
+"果":{icon:"🍎",py:"guǒ",meaning:"quả, kết quả",radicals:[["木","mù","cây"]],story:"Trên cây (木) kết thành từng trái tròn đầy — đó là QUẢ, KẾT QUẢ."},
+"染":{icon:"🎨",py:"rǎn",meaning:"nhuộm",radicals:[["氵","shuǐ","nước"],["木","mù","cây (nguyên liệu)"]],story:"Nhúng vải vào nước (氵) pha từ nhựa cây (木) nhiều lần — đó là NHUỘM."},
+"查":{icon:"🔍",py:"chá",meaning:"tra, kiểm tra",radicals:[["木","mù","cây, gỗ"]],story:"Lật từng trang sổ gỗ (木) dưới ánh sáng ban ngày để dò xét — đó là TRA, KIỂM TRA."},
+"标":{icon:"🏷️",py:"biāo",meaning:"nhãn, tiêu chuẩn",radicals:[["木","mù","gỗ"]],story:"Một tấm gỗ (木) khắc dấu hiệu để chỉ ra vị trí — đó là NHÃN, TIÊU CHUẨN."},
+"校":{icon:"🏫",py:"xiào",meaning:"trường học",radicals:[["木","mù","gỗ"],["交","jiāo","giao lưu, gặp gỡ"]],story:"Ngôi nhà gỗ (木) nơi mọi người giao lưu (交) học tập — đó là TRƯỜNG HỌC."},
+"格":{icon:"🔲",py:"gé",meaning:"ô, quy cách",radicals:[["木","mù","gỗ"],["各","gè","mỗi, riêng"]],story:"Những thanh gỗ (木) đóng thành từng ô riêng biệt (各) — đó là Ô, QUY CÁCH."},
+"梦":{icon:"💤",py:"mèng",meaning:"giấc mơ",radicals:[["夕","xī","buổi tối"]],story:"Khi màn đêm (夕) buông xuống, đôi mắt khép lại phiêu du vào cõi mộng — đó là GIẤC MƠ."},
+"检":{icon:"🔍",py:"jiǎn",meaning:"kiểm tra",radicals:[["木","mù","gỗ"]],story:"Xem xét kỹ từng thanh gỗ (木) trước khi sử dụng — đó là KIỂM TRA."},
+"森":{icon:"🌳",py:"sēn",meaning:"rừng rậm",radicals:[["木","mù","cây (x3)"]],story:"Ba cây (木木木) mọc chen chúc rậm rạp — đó là RỪNG RẬM."},
+"植":{icon:"🌱",py:"zhí",meaning:"trồng",radicals:[["木","mù","cây"],["直","zhí","thẳng"]],story:"Đặt cây (木) đứng thẳng (直) xuống đất để nó bén rễ — đó là TRỒNG."},
+"欢":{icon:"😄",py:"huān",meaning:"vui vẻ",radicals:[["欠","qiàn","há miệng (biểu cảm)"]],story:"Há miệng (欠) cười thật tươi — đó là VUI VẺ."},
+"歌":{icon:"🎵",py:"gē",meaning:"bài hát",radicals:[["欠","qiàn","há miệng"]],story:"Há miệng (欠) cất cao giọng ngân nga — đó là BÀI HÁT."},
+"步":{icon:"👣",py:"bù",meaning:"bước (chân)",radicals:[["止","zhǐ","bàn chân"]],story:"Hai bàn chân (止) nối tiếp nhau tiến về phía trước — đó là BƯỚC."},
+"气":{icon:"💨",py:"qì",meaning:"khí, hơi",radicals:[],story:"Hình những làn khí bốc lên cuộn xoáy — tượng hình của KHÍ, HƠI."},
+"求":{icon:"🙏",py:"qiú",meaning:"cầu xin, tìm kiếm",radicals:[],story:"Gốc là hình chiếc áo lông quý hiếm khó tìm — mượn nghĩa để chỉ CẦU XIN, TÌM KIẾM."},
+"汉":{icon:"🇨🇳",py:"hàn",meaning:"Hán (người/chữ Hán)",radicals:[["氵","shuǐ","nước"]],story:"Tên gọi bắt nguồn từ dòng sông Hán Thủy (氵) — nơi khởi phát nền văn minh, ngôn ngữ HÁN."},
+"污":{icon:"🗑️",py:"wū",meaning:"bẩn, ô nhiễm",radicals:[["氵","shuǐ","nước"],["于","yú","ở, tại"]],story:"Nước (氵) đọng lại (于) một chỗ lâu ngày sinh ra bẩn — đó là Ô NHIỄM."},
+"汽":{icon:"💨",py:"qì",meaning:"hơi nước",radicals:[["氵","shuǐ","nước"],["气","qì","hơi, khí"]],story:"Nước (氵) bốc thành hơi (气) khi gặp nhiệt — đó là HƠI NƯỚC."},
+"没":{icon:"🌊",py:"méi",meaning:"không có, chìm",radicals:[["氵","shuǐ","nước"]],story:"Bị dòng nước (氵) nhấn chìm mất — đó là KHÔNG CÓ, CHÌM."},
+"法":{icon:"⚖️",py:"fǎ",meaning:"pháp luật, phương pháp",radicals:[["氵","shuǐ","nước (công bằng)"],["去","qù","đi, loại bỏ"]],story:"Công bằng như mặt nước (氵), loại bỏ (去) mọi bất công — đó là PHÁP LUẬT."},
+"泳":{icon:"🏊",py:"yǒng",meaning:"bơi",radicals:[["氵","shuǐ","nước"],["永","yǒng","mãi mãi, dòng chảy dài"]],story:"Vẫy vùng mãi mãi (永) trong làn nước (氵) — đó là BƠI."},
+"活":{icon:"🌱",py:"huó",meaning:"sống, sinh hoạt",radicals:[["氵","shuǐ","nước"],["舌","shé","cái lưỡi"]],story:"Có nước (氵) để lưỡi (舌) còn nếm được vị đời — đó là SỐNG, SINH HOẠT."},
+"温":{icon:"🌡️",py:"wēn",meaning:"ấm áp, nhiệt độ",radicals:[["氵","shuǐ","nước"]],story:"Dòng nước (氵) được hâm nóng vừa phải — đó là ẤM ÁP, NHIỆT ĐỘ."},
+"游":{icon:"🏊‍♂️",py:"yóu",meaning:"bơi lội, du ngoạn",radicals:[["氵","shuǐ","nước"]],story:"Tung tăng tự do trên mặt nước (氵) — đó là BƠI LỘI, DU NGOẠN."},
+"满":{icon:"🈵",py:"mǎn",meaning:"đầy",radicals:[["氵","shuǐ","nước"]],story:"Nước (氵) dâng lên tràn miệng bình — đó là ĐẦY."},
+"火":{icon:"🔥",py:"huǒ",meaning:"lửa",radicals:[],story:"Hình những ngọn lửa bốc cao — tượng hình trực tiếp của LỬA."},
+"烧":{icon:"🔥",py:"shāo",meaning:"đốt, nấu",radicals:[["火","huǒ","lửa"]],story:"Ngọn lửa (火) bốc cao vút thiêu đốt mọi thứ — đó là ĐỐT, NẤU."},
+"然":{icon:"🔥",py:"rán",meaning:"vậy, nhiên",radicals:[["灬","huǒ","lửa"]],story:"Đưa lên lửa (灬) nướng chín theo lẽ tự NHIÊN — đó là VẬY."},
+"照":{icon:"📸",py:"zhào",meaning:"chiếu sáng, chụp ảnh",radicals:[["灬","huǒ","lửa, ánh sáng"]],story:"Ánh sáng (灬) rọi sáng tỏ mọi vật — đó là CHIẾU SÁNG, CHỤP (ảnh)."},
+"爱":{icon:"❤️",py:"ài",meaning:"yêu",radicals:[],story:"Chữ giản thể vẫn giữ tấm lòng bạn bè (友) ở phần dưới — trao trọn tấm lòng ấy là YÊU."},
+"爸":{icon:"👨",py:"bà",meaning:"bố",radicals:[["父","fù","cha"]],story:"Người cha (父) mà con thường bập bẹ gọi 'ba' đầu tiên — đó là BỐ."},
+"片":{icon:"🎞️",py:"piàn",meaning:"miếng, tấm",radicals:[],story:"Hình nửa thân cây bị bổ đôi — một MIẾNG, một TẤM mỏng."},
+"牛":{icon:"🐂",py:"niú",meaning:"trâu, bò",radicals:[],story:"Hình đầu con trâu với cặp sừng cong — tượng hình của TRÂU, BÒ."},
+"物":{icon:"📦",py:"wù",meaning:"vật, đồ vật",radicals:[["牛","niú","con trâu"]],story:"Con trâu (牛) là tài sản, VẬT quý giá nhất của nhà nông xưa."},
+"环":{icon:"🔄",py:"huán",meaning:"vòng, môi trường",radicals:[["王","wáng","ngọc quý (biến thể)"]],story:"Viên ngọc (玉) được mài thành hình VÒNG tròn khép kín — đó cũng là MÔI TRƯỜNG bao quanh ta."},
+"现":{icon:"👀",py:"xiàn",meaning:"hiện tại, xuất hiện",radicals:[["王","wáng","ngọc (biến thể)"],["见","jiàn","thấy"]],story:"Viên ngọc (玉) sáng lấp lánh lộ ra để mọi người nhìn thấy (见) — đó là HIỆN TẠI."},
+"班":{icon:"🏫",py:"bān",meaning:"lớp học, ca làm",radicals:[["王","wáng","(biến thể, x2)"],["刂","dāo","con dao"]],story:"Hai bên ngọc quý (玉玉) được phân chia (刂) đều — như học sinh được chia vào từng LỚP."},
+"球":{icon:"⚽",py:"qiú",meaning:"quả bóng",radicals:[["王","wáng","ngọc (biến thể)"],["求","qiú","tìm kiếm (âm hài thanh)"]],story:"Vật tròn quý như viên ngọc (玉) mà ai cũng muốn tìm kiếm (求) để chơi — đó là QUẢ BÓNG."},
+"理":{icon:"🧠",py:"lǐ",meaning:"lý lẽ, xử lý",radicals:[["王","wáng","ngọc (biến thể)"],["里","lǐ","bên trong"]],story:"Mài giũa viên ngọc (玉) theo đúng những đường vân bên trong (里) — đó là LÝ LẼ."},
+"生":{icon:"🌱",py:"shēng",meaning:"sinh ra, sống",radicals:[],story:"Hình mầm cây vừa nhú lên khỏi mặt đất — đó là SINH RA, SỐNG."},
+"电":{icon:"⚡",py:"diàn",meaning:"điện",radicals:[],story:"Hình tia chớp ngoằn ngoèo xé ngang bầu trời — tượng trưng cho ĐIỆN."},
+"画":{icon:"🎨",py:"huà",meaning:"vẽ, bức tranh",radicals:[],story:"Hình bàn tay cầm bút vạch đường viền quanh khung — đó là VẼ, BỨC TRANH."},
+"病":{icon:"🤒",py:"bìng",meaning:"bệnh",radicals:[["疒","nè","bệnh tật"]],story:"Nằm dưới mái nhà nghiêng (疒) vì thân thể yếu đi — đó là BỆNH."},
+"白":{icon:"⚪",py:"bái",meaning:"trắng",radicals:[],story:"Hình một tia sáng trắng tinh khôi — tượng trưng cho màu TRẮNG."},
+"目":{icon:"👁️",py:"mù",meaning:"mắt",radicals:[],story:"Hình con mắt được vẽ xoay dọc — tượng hình trực tiếp của MẮT."},
+"相":{icon:"👀",py:"xiāng",meaning:"nhìn nhau, tướng mạo",radicals:[["木","mù","cây"],["目","mù","mắt"]],story:"Đứng dưới gốc cây (木) dùng mắt (目) quan sát nhau — đó là NHÌN NHAU."},
+"真":{icon:"💯",py:"zhēn",meaning:"thật, chân thật",radicals:[["目","mù","mắt"]],story:"Tận mắt (目) chứng kiến điều gì đó rõ ràng — đó là THẬT, CHÂN THẬT."},
+"眼":{icon:"👁️",py:"yǎn",meaning:"mắt, con mắt",radicals:[["目","mù","mắt"],["艮","gèn","(âm hài thanh)"]],story:"Bộ phận (目) giúp ta nhìn thẳng (艮) mọi vật — đó là MẮT, CON MẮT."},
+"着":{icon:"👣",py:"zhe",meaning:"đang, chạm tới",radicals:[["目","mù","mắt (biến thể)"]],story:"Ánh mắt (目) dõi theo và chạm được đến điều mình muốn — đó là ĐANG, CHẠM TỚI."},
+"睛":{icon:"👁️",py:"jīng",meaning:"tròng mắt",radicals:[["目","mù","mắt"],["青","qīng","xanh, trong sáng"]],story:"Phần trong sáng (青) nhất của con mắt (目) — đó là TRÒNG MẮT."},
+"睡":{icon:"😴",py:"shuì",meaning:"ngủ",radicals:[["目","mù","mắt"],["垂","chuí","rủ xuống"]],story:"Đôi mắt (目) từ từ rủ xuống (垂) khép lại — đó là NGỦ."},
+"知":{icon:"🧠",py:"zhī",meaning:"biết",radicals:[["矢","shǐ","mũi tên"],["口","kǒu","miệng"]],story:"Lời nói (口) sắc bén, chính xác như mũi tên (矢) bắn trúng đích — đó là BIẾT."},
+"短":{icon:"📏",py:"duǎn",meaning:"ngắn",radicals:[["矢","shǐ","mũi tên"],["豆","dòu","hạt đậu"]],story:"So sánh chiều dài mũi tên (矢) với hạt đậu (豆) nhỏ bé — đó là NGẮN."},
+"码":{icon:"🔢",py:"mǎ",meaning:"mã số",radicals:[["石","shí","đá"],["马","mǎ","ngựa (âm hài thanh)"]],story:"Những viên đá (石) được đánh số như bàn cờ, mỗi ô một MÃ SỐ riêng."},
+"礼":{icon:"🎁",py:"lǐ",meaning:"lễ, quà",radicals:[["礻","shì","thần linh, cúng tế"]],story:"Dâng lên bàn thờ (礻) những điều trang trọng nhất — đó là LỄ NGHĨA, QUÀ TẶNG."},
+"社":{icon:"🏘️",py:"shè",meaning:"xã hội, cộng đồng",radicals:[["礻","shì","thần linh"],["土","tǔ","đất"]],story:"Nơi thờ cúng (礻) thần đất (土) chung của cả một vùng — đó là XÃ HỘI."},
+"票":{icon:"🎫",py:"piào",meaning:"vé",radicals:[["示","shì","dấu hiệu, chỉ ra"]],story:"Một tờ giấy có dấu hiệu (示) xác nhận quyền vào cửa — đó là VÉ."},
+"秀":{icon:"🌾",py:"xiù",meaning:"tú, xinh đẹp",radicals:[["禾","hé","cây lúa"]],story:"Bông lúa (禾) trổ đều, mềm mại, đẹp mắt — đó là TÚ, XINH ĐẸP."},
+"秋":{icon:"🍂",py:"qiū",meaning:"mùa thu",radicals:[["禾","hé","cây lúa"],["火","huǒ","lửa (màu vàng)"]],story:"Cây lúa (禾) chín vàng như lửa (火) cháy khắp cánh đồng — đó là MÙA THU."},
+"科":{icon:"🔬",py:"kē",meaning:"khoa, môn học",radicals:[["禾","hé","cây lúa"],["斗","dǒu","cái đấu, đong lường"]],story:"Đong lường (斗) từng hạt lúa (禾) theo phân loại rõ ràng — đó là KHOA, MÔN HỌC."},
+"租":{icon:"🏠",py:"zū",meaning:"thuê",radicals:[["禾","hé","cây lúa (tô thuế)"],["且","qiě","hơn nữa"]],story:"Nộp thêm (且) một phần lúa (禾) thu hoạch để trả cho việc THUÊ đất."},
+"空":{icon:"🕳️",py:"kōng",meaning:"trống, rỗng",radicals:[["穴","xué","hang, lỗ trống"]],story:"Một cái hang (穴) rỗng không có gì — đó là TRỐNG, cũng chỉ THỜI GIAN RẢNH."},
+"突":{icon:"💥",py:"tū",meaning:"đột ngột",radicals:[["穴","xué","hang, lỗ"],["犬","quǎn","con chó"]],story:"Con chó (犬) bất ngờ lao ra khỏi hang (穴) — đó là ĐỘT NGỘT."},
+"答":{icon:"💬",py:"dá",meaning:"trả lời",radicals:[["竹","zhú","tre (thẻ tre)"]],story:"Ghép khớp đúng câu trả lời trên thẻ tre (竹) — đó là TRẢ LỜI."},
+"简":{icon:"✔️",py:"jiǎn",meaning:"đơn giản",radicals:[["竹","zhú","tre (biến thể)"]],story:"Những thẻ tre (竹) được sắp gọn gàng, dễ hiểu — đó là ĐƠN GIẢN."},
+"算":{icon:"🧮",py:"suàn",meaning:"tính toán",radicals:[["竹","zhú","tre (que tính)"]],story:"Dùng những que tre (竹) nhỏ để đếm và TÍNH TOÁN."},
+"篮":{icon:"🧺",py:"lán",meaning:"giỏ, rổ",radicals:[["竹","zhú","tre (biến thể)"]],story:"Đan từ những sợi tre (竹) mềm dẻo thành hình — đó là GIỎ, RỔ."},
+"米":{icon:"🍚",py:"mǐ",meaning:"gạo",radicals:[],story:"Hình những hạt gạo rải quanh một đường trục — tượng hình của GẠO."},
+"系":{icon:"🔗",py:"xì",meaning:"hệ thống, khoa",radicals:[],story:"Hình những sợi dây được buộc chung một mối — đó là HỆ THỐNG, KHOA."},
+"紧":{icon:"⏰",py:"jǐn",meaning:"chặt, khẩn cấp",radicals:[["系","xì","sợi dây (buộc chặt)"]],story:"Sợi dây (系) được thắt thật chặt không lỏng lẻo — đó là CHẶT, KHẨN CẤP."},
+"红":{icon:"🔴",py:"hóng",meaning:"màu đỏ",radicals:[["纟","mì","sợi tơ"],["工","gōng","(âm hài thanh)"]],story:"Sợi tơ (纟) được nhuộm rực rỡ — đó là màu ĐỎ."},
+"练":{icon:"🏋️",py:"liàn",meaning:"luyện tập",radicals:[["纟","mì","sợi tơ"]],story:"Kéo giãn sợi tơ (纟) nhiều lần cho đến khi thật mềm mại — đó là LUYỆN TẬP."},
+"终":{icon:"🏁",py:"zhōng",meaning:"cuối cùng",radicals:[["纟","mì","sợi tơ"],["冬","dōng","mùa đông (cuối năm)"]],story:"Sợi tơ (纟) dệt đến hết cuộn, như năm hết vào mùa đông (冬) — đó là CUỐI CÙNG."},
+"绍":{icon:"🤝",py:"shào",meaning:"giới thiệu",radicals:[["纟","mì","sợi tơ"],["召","zhào","gọi đến"]],story:"Kết nối (纟) và gọi (召) hai người lại với nhau — đó là GIỚI THIỆU."},
+"经":{icon:"📈",py:"jīng",meaning:"kinh qua, kinh tế",radicals:[["纟","mì","sợi tơ (sợi dọc)"]],story:"Những sợi dọc (纟) chạy xuyên suốt tấm vải — đó là KINH QUA, KINH TẾ."},
+"络":{icon:"🕸️",py:"luò",meaning:"mạng lưới",radicals:[["纟","mì","sợi tơ"],["各","gè","mỗi, riêng"]],story:"Từng sợi tơ (纟) riêng lẻ (各) đan cài vào nhau — đó là MẠNG LƯỚI."},
+"继":{icon:"➡️",py:"jì",meaning:"tiếp tục",radicals:[["纟","mì","sợi tơ"]],story:"Nối sợi tơ (纟) này vào sợi tơ khác không đứt đoạn — đó là TIẾP TỤC."},
+"绩":{icon:"🏆",py:"jì",meaning:"thành tích",radicals:[["纟","mì","sợi tơ"],["责","zé","trách nhiệm"]],story:"Dệt (纟) tròn trách nhiệm (责) của mình đến cùng — đó là THÀNH TÍCH."},
+"续":{icon:"▶️",py:"xù",meaning:"tiếp tục",radicals:[["纟","mì","sợi tơ"]],story:"Nối dài (纟) mạch việc đang làm không dừng lại — đó là TIẾP TỤC."},
+"绿":{icon:"🟢",py:"lǜ",meaning:"màu xanh lá",radicals:[["纟","mì","sợi tơ"],["录","lù","(âm hài thanh)"]],story:"Sợi tơ (纟) nhuộm màu của lá cây tươi non — đó là màu XANH LÁ."},
+"网":{icon:"🕸️",py:"wǎng",meaning:"mạng lưới, internet",radicals:[],story:"Hình những sợi dây đan chéo thành tấm lưới — đó là MẠNG LƯỚI, INTERNET."},
+"老":{icon:"👴",py:"lǎo",meaning:"già, cũ",radicals:[],story:"Hình người già lưng còng, tay chống gậy — đó là GIÀ, CŨ."},
+"考":{icon:"📝",py:"kǎo",meaning:"thi, kiểm tra",radicals:[["老","lǎo","già (biến thể)"]],story:"Người từng trải (老) đặt ra câu hỏi để suy xét — đó là THI, KIỂM TRA."},
+"耳":{icon:"👂",py:"ěr",meaning:"tai",radicals:[],story:"Hình vành tai với đường cong đặc trưng — tượng hình trực tiếp của TAI."},
+"联":{icon:"🔗",py:"lián",meaning:"liên kết",radicals:[["耳","ěr","tai"]],story:"Nghe (耳) ngóng rồi kết nối các mối quan hệ lại với nhau — đó là LIÊN KẾT."},
+"聚":{icon:"👨‍👩‍👧‍👦",py:"jù",meaning:"tụ họp",radicals:[["耳","ěr","tai (trong chữ ghép)"]],story:"Nhiều người cùng lắng nghe (耳) rồi quây quần lại — đó là TỤ HỌP."},
+"聪":{icon:"🧠",py:"cōng",meaning:"thông minh",radicals:[["耳","ěr","tai"]],story:"Đôi tai (耳) thính, tiếp thu nhanh nhạy mọi điều — đó là THÔNG MINH."},
+"能":{icon:"💪",py:"néng",meaning:"có thể, năng lực",radicals:[],story:"Gốc là hình con gấu mạnh mẽ, khỏe khoắn — mượn nghĩa để chỉ NĂNG LỰC, CÓ THỂ."},
+"脑":{icon:"🧠",py:"nǎo",meaning:"não, đầu óc",radicals:[["月","ròu","bộ phận cơ thể"]],story:"Bộ phận (月) quan trọng nhất điều khiển suy nghĩ — đó là NÃO, ĐẦU ÓC."},
+"自":{icon:"👆",py:"zì",meaning:"tự, bản thân",radicals:[],story:"Hình cái mũi — người xưa hay chỉ vào mũi mình khi nói 'TÔI', 'TỰ mình'."},
+"舒":{icon:"😌",py:"shū",meaning:"thoải mái",radicals:[],story:"Được cho một nơi để buông bỏ hết mọi lo toan — đó là THOẢI MÁI."},
+"舞":{icon:"💃",py:"wǔ",meaning:"múa, nhảy múa",radicals:[],story:"Hình người múa với hai tay áo dài bay lượn — đó là MÚA."},
+"色":{icon:"🎨",py:"sè",meaning:"màu sắc",radicals:[],story:"Nét mặt, thần sắc con người biểu lộ đủ mọi cung bậc — đó là MÀU SẮC, SẮC THÁI."},
+"节":{icon:"🎊",py:"jié",meaning:"tiết, ngày lễ",radicals:[],story:"Mỗi đốt tre là một mốc phân chia rõ ràng — như từng dịp LỄ TẾT, TIẾT trong năm."},
+"苹":{icon:"🍎",py:"píng",meaning:"táo (bình quả)",radicals:[["艹","cǎo","cỏ, thực vật"],["平","píng","bằng phẳng (âm hài thanh)"]],story:"Một loại cây (艹) cho trái tròn đều bình (平) dị — đó là TÁO."},
+"蛋":{icon:"🥚",py:"dàn",meaning:"trứng",radicals:[["虫","chóng","côn trùng, sinh vật nhỏ"]],story:"Vật hình tròn nhỏ, nơi một sinh vật (虫) bắt đầu sự sống — đó là TRỨNG."},
+"行":{icon:"🚶",py:"xíng",meaning:"đi, hàng",radicals:[],story:"Hình một ngã tư đường rộng mở — nơi người người qua lại, ĐI thành từng HÀNG."},
+"衣":{icon:"👘",py:"yī",meaning:"áo, quần áo",radicals:[],story:"Hình chiếc áo với cổ áo và hai tay áo xòe ra — tượng hình của ÁO, QUẦN ÁO."},
+"表":{icon:"⌚",py:"biǎo",meaning:"biểu thị, đồng hồ",radicals:[["衣","yī","áo (biến thể, lớp ngoài)"]],story:"Lớp áo choàng khoác bên ngoài — đó là BỀ NGOÀI, BIỂU THỊ ra bên ngoài."},
+"裤":{icon:"👖",py:"kù",meaning:"quần",radicals:[["衤","yī","áo, y phục"],["库","kù","kho (âm hài thanh)"]],story:"Một loại y phục (衤) che chắn đôi chân — đó là QUẦN."},
+"西":{icon:"🌇",py:"xī",meaning:"phía tây",radicals:[],story:"Hình chú chim đang chui vào tổ lúc hoàng hôn — đó là hướng TÂY, nơi mặt trời lặn."},
+"要":{icon:"🙋",py:"yào",meaning:"muốn, cần",radicals:[["女","nǚ","phụ nữ"]],story:"Điều mà ai cũng khao khát có được, như một báu vật quý giá — đó là MUỐN, CẦN."},
+"视":{icon:"📺",py:"shì",meaning:"nhìn, xem",radicals:[["见","jiàn","thấy"]],story:"Dấu hiệu hiện ra trước mắt để (见) quan sát — đó là NHÌN, XEM."},
+"觉":{icon:"😴",py:"jué",meaning:"cảm giác, ngủ",radicals:[["见","jiàn","thấy"]],story:"Nhận thức (见) được điều gì đó qua giác quan — đó là CẢM GIÁC, cũng chỉ giấc NGỦ."},
+"解":{icon:"🔓",py:"jiě",meaning:"giải, tháo gỡ",radicals:[["刀","dāo","con dao"],["牛","niú","con trâu"],["角","jiǎo","sừng"]],story:"Dùng dao (刀) tách sừng (角) ra khỏi con trâu (牛) — đó là GIẢI, THÁO GỠ."},
+"计":{icon:"📊",py:"jì",meaning:"tính toán, kế hoạch",radicals:[["讠","ngón","lời nói"],["十","shí","mười, con số"]],story:"Dùng lời (讠) để bàn bạc từng con số (十) — đó là TÍNH TOÁN, KẾ HOẠCH."},
+"认":{icon:"✅",py:"rèn",meaning:"nhận, thừa nhận",radicals:[["讠","ngón","lời nói"],["人","rén","người"]],story:"Dùng lời nói (讠) để xác nhận rõ một người (人) — đó là NHẬN, THỪA NHẬN."},
+"记":{icon:"📝",py:"jì",meaning:"ghi nhớ, ghi chép",radicals:[["讠","ngón","lời nói"],["己","jǐ","bản thân"]],story:"Ghi lại lời nói (讠) của chính mình (己) để không quên — đó là GHI NHỚ."},
+"识":{icon:"🧠",py:"shí",meaning:"nhận biết, kiến thức",radicals:[["讠","ngón","lời nói"]],story:"Qua lời nói (讠) mà tích lũy hiểu biết — đó là NHẬN BIẾT, KIẾN THỨC."},
+"诉":{icon:"🗣️",py:"sù",meaning:"kể, tố cáo",radicals:[["讠","ngón","lời nói"]],story:"Dùng lời nói (讠) vạch trần một sự việc — đó là KỂ, TỐ CÁO."},
+"诚":{icon:"🤝",py:"chéng",meaning:"chân thành",radicals:[["讠","ngón","lời nói"],["成","chéng","hoàn thành, thật"]],story:"Lời nói (讠) luôn đi đôi với việc làm hoàn thành (成) — đó là CHÂN THÀNH."},
+"话":{icon:"💬",py:"huà",meaning:"lời nói, chuyện",radicals:[["讠","ngón","lời nói"],["舌","shé","cái lưỡi"]],story:"Lưỡi (舌) cử động phát ra âm thanh (讠) — đó là LỜI NÓI, CHUYỆN."},
+"该":{icon:"☑️",py:"gāi",meaning:"nên, phải",radicals:[["讠","ngón","lời nói"]],story:"Lời nói (讠) khẳng định điều đúng đắn cần làm — đó là NÊN, PHẢI."},
+"语":{icon:"🗣️",py:"yǔ",meaning:"ngôn ngữ",radicals:[["讠","ngón","lời nói"],["吾","wú","tôi, ta"]],story:"Lời nói (讠) của chính mình (吾) dùng để giao tiếp — đó là NGÔN NGỮ."},
+"谊":{icon:"🤝",py:"yì",meaning:"tình nghĩa",radicals:[["讠","ngón","lời nói"],["宜","yí","thích hợp"]],story:"Những lời nói (讠) đúng mực, phải phép (宜) giữa bạn bè — đó là TÌNH NGHĨA."},
+"谢":{icon:"🙏",py:"xiè",meaning:"cảm ơn",radicals:[["讠","ngón","lời nói"]],story:"Buông ra những lời (讠) chân thành trân trọng — đó là CẢM ƠN."},
+"貌":{icon:"🙂",py:"mào",meaning:"dung mạo, vẻ ngoài",radicals:[],story:"Hình dáng, thần thái bên ngoài của một người hay con vật — đó là DUNG MẠO, VẺ NGOÀI."},
+"起":{icon:"🌅",py:"qǐ",meaning:"dậy, bắt đầu",radicals:[["走","zǒu","đi bộ"],["己","jǐ","bản thân"]],story:"Tự mình (己) đứng dậy và bước đi (走) — đó là DẬY, BẮT ĐẦU."},
+"超":{icon:"🚀",py:"chāo",meaning:"vượt qua, siêu",radicals:[["走","zǒu","đi bộ"],["召","zhào","(âm hài thanh)"]],story:"Bước đi (走) nhanh và xa hơn hẳn người khác — đó là VƯỢT QUA, SIÊU."},
+"足":{icon:"🦶",py:"zú",meaning:"chân, đủ",radicals:[],story:"Hình bàn chân với ống chân phía trên — tượng hình của CHÂN, cũng mang nghĩa ĐỦ."},
+"踢":{icon:"⚽",py:"tī",meaning:"đá (bóng)",radicals:[["足","zú","chân"],["易","yì","dễ, thay đổi"]],story:"Dùng chân (足) tác động dễ dàng (易) làm quả bóng đổi hướng — đó là ĐÁ (bóng)."},
+"身":{icon:"🧍",py:"shēn",meaning:"thân, thân thể",radicals:[],story:"Hình dáng cơ thể con người với phần bụng nhô ra — tượng hình của THÂN."},
+"软":{icon:"🧸",py:"ruǎn",meaning:"mềm",radicals:[["车","chē","xe"]],story:"Bánh xe (车) êm ái, không cứng nhắc khi lăn bánh — đó là MỀM."},
+"载":{icon:"🚚",py:"zài",meaning:"chở, chở chất",radicals:[["车","chē","xe"]],story:"Chiếc xe (车) chất đầy hàng hoá lên trên — đó là CHỞ, CHỞ CHẤT."},
+"边":{icon:"↔️",py:"biān",meaning:"bên, cạnh",radicals:[["辶","chuò","đi"]],story:"Đi (辶) men theo mép của một vật — đó là BÊN, CẠNH."},
+"过":{icon:"➡️",py:"guò",meaning:"qua, đi qua",radicals:[["辶","chuò","đi"],["寸","cùn","tấc, khoảng ngắn"]],story:"Bước đi (辶) qua một khoảng ngắn (寸) để đến nơi khác — đó là QUA, ĐI QUA."},
+"迎":{icon:"👋",py:"yíng",meaning:"đón, nghênh",radicals:[["辶","chuò","đi"]],story:"Bước ra (辶) ngẩng đầu chào đón người đến — đó là ĐÓN, NGHÊNH."},
+"运":{icon:"🚛",py:"yùn",meaning:"vận chuyển",radicals:[["辶","chuò","đi"],["云","yún","mây"]],story:"Di chuyển (辶) trôi nổi tự do như đám mây (云) — đó là VẬN CHUYỂN, VẬN ĐỘNG."},
+"这":{icon:"👉",py:"zhè",meaning:"này, đây",radicals:[["辶","chuò","đi"]],story:"Chỉ ngay vào vật gần mình nhất khi bước đến (辶) — đó là NÀY, ĐÂY."},
+"进":{icon:"🚪",py:"jìn",meaning:"tiến vào, tiến bộ",radicals:[["辶","chuò","đi"]],story:"Bước (辶) thẳng về phía trước không ngừng — đó là TIẾN VÀO, TIẾN BỘ."},
+"选":{icon:"☑️",py:"xuǎn",meaning:"chọn, tuyển chọn",radicals:[["辶","chuò","đi"]],story:"Đi (辶) qua nhiều lựa chọn để nhặt ra cái ưng ý nhất — đó là CHỌN."},
+"道":{icon:"🛤️",py:"dào",meaning:"con đường, đạo",radicals:[["辶","chuò","đi"],["首","shǒu","đầu, dẫn đầu"]],story:"Người dẫn đầu (首) mở lối bước đi (辶) trước — đó là CON ĐƯỜNG, ĐẠO LÝ."},
+"那":{icon:"👉",py:"nà",meaning:"đó, kia",radicals:[["阝","yì","vùng đất (biến thể)"]],story:"Một vùng đất (阝) ở xa, không phải nơi mình đứng — đó là ĐÓ, KIA."},
+"邮":{icon:"✉️",py:"yóu",meaning:"bưu điện",radicals:[["阝","yì","vùng đất, trạm dừng"]],story:"Trạm dừng (阝) chuyển thư từ nơi này đến nơi khác — đó là BƯU ĐIỆN."},
+"邻":{icon:"🏘️",py:"lín",meaning:"láng giềng",radicals:[["阝","yì","vùng đất"]],story:"Những mảnh đất (阝) liền kề, sát cạnh nhau — đó là LÁNG GIỀNG."},
+"重":{icon:"⚖️",py:"zhòng",meaning:"nặng, lại (lần nữa)",radicals:[["里","lǐ","bên trong, dặm"]],story:"Gánh gồng đi cả nghìn dặm (里) đường xa — đủ để cảm nhận sức NẶNG."},
+"钟":{icon:"🕰️",py:"zhōng",meaning:"đồng hồ, chuông",radicals:[["钅","jīn","kim loại"],["中","zhōng","giữa (âm hài thanh)"]],story:"Kim loại (钅) đúc thành hình tròn, kim chỉ ngay giữa (中) mặt số — đó là ĐỒNG HỒ."},
+"铁":{icon:"⛓️",py:"tiě",meaning:"sắt",radicals:[["钅","jīn","kim loại"]],story:"Một loại kim loại (钅) cứng rắn, bền chắc — đó là SẮT."},
+"银":{icon:"🏦",py:"yín",meaning:"bạc, ngân hàng",radicals:[["钅","jīn","kim loại"]],story:"Một loại kim loại (钅) quý sáng bóng — đó là BẠC, cũng dùng để chỉ NGÂN HÀNG."},
+"错":{icon:"❌",py:"cuò",meaning:"sai, lỗi",radicals:[["钅","jīn","kim loại"]],story:"Như một lưỡi dao kim loại (钅) bị mài lệch hướng — đó là SAI, LỖI."},
+"门":{icon:"🚪",py:"mén",meaning:"cửa",radicals:[],story:"Hình hai cánh cửa khép mở đối xứng — tượng hình trực tiếp của CỬA."},
+"问":{icon:"❓",py:"wèn",meaning:"hỏi",radicals:[["门","mén","cửa"],["口","kǒu","miệng"]],story:"Đứng trước cửa (门) cất tiếng (口) gọi hỏi — đó là HỎI."},
+"间":{icon:"🚪",py:"jiān",meaning:"khoảng, gian (phòng)",radicals:[["门","mén","cửa"],["日","rì","mặt trời"]],story:"Ánh sáng mặt trời (日) lọt qua khe cửa (门) hẹp — đó là KHOẢNG, GIAN."},
+"闻":{icon:"👂",py:"wén",meaning:"nghe, ngửi",radicals:[["门","mén","cửa"],["耳","ěr","tai"]],story:"Ghé tai (耳) sát cửa (门) để lắng nghe — đó là NGHE, NGỬI."},
+"阳":{icon:"☀️",py:"yáng",meaning:"dương, mặt trời",radicals:[["阝","fù","gò đất, núi"],["日","rì","mặt trời"]],story:"Sườn núi (阝) đón ánh mặt trời (日) chiếu rọi — đó là mặt DƯƠNG, ánh sáng."},
+"院":{icon:"🏥",py:"yuàn",meaning:"viện, sân",radicals:[["阝","fù","tường bao (biến thể)"],["完","wán","hoàn chỉnh"]],story:"Một khuôn viên có tường bao (阝) khép kín hoàn chỉnh (完) — đó là VIỆN, SÂN."},
+"难":{icon:"😖",py:"nán",meaning:"khó",radicals:[["隹","zhuī","chim đuôi ngắn"]],story:"Bắt được một chú chim (隹) bay lượn không hề dễ dàng — đó là KHÓ."},
+"雨":{icon:"🌧️",py:"yǔ",meaning:"mưa",radicals:[],story:"Hình những giọt nước rơi xuống từ đám mây — tượng hình trực tiếp của MƯA."},
+"雪":{icon:"❄️",py:"xuě",meaning:"tuyết",radicals:[["雨","yǔ","mưa"]],story:"Mưa (雨) đóng băng thành từng bông trắng xoá — đó là TUYẾT."},
+"需":{icon:"🙏",py:"xū",meaning:"cần, nhu cầu",radicals:[["雨","yǔ","mưa"]],story:"Như cây cỏ khát khao chờ đợi từng giọt mưa (雨) — đó là CẦN, NHU CẦU."},
+"静":{icon:"🤫",py:"jìng",meaning:"yên tĩnh",radicals:[["青","qīng","xanh, trong lành"]],story:"Không gian trong lành (青) không một chút xáo động — đó là YÊN TĨNH."},
+"面":{icon:"😊",py:"miàn",meaning:"mặt, mì",radicals:[],story:"Hình khuôn mặt được vẽ với đường viền bao quanh — tượng hình của MẶT, cũng chỉ MÌ."},
+"音":{icon:"🎵",py:"yīn",meaning:"âm thanh",radicals:[["立","lì","đứng"]],story:"Đứng (立) lên cất giọng vang xa — đó là ÂM THANH."},
+"顾":{icon:"🙋",py:"gù",meaning:"chăm sóc, khách hàng",radicals:[["页","yè","cái đầu (quay lại nhìn)"]],story:"Quay đầu (页) lại để ý, chăm sóc ai đó — đó là CHĂM SÓC, cũng chỉ KHÁCH HÀNG."},
+"预":{icon:"🔮",py:"yù",meaning:"dự đoán, trước",radicals:[["页","yè","cái đầu"]],story:"Đầu óc (页) suy tính trước những gì sắp xảy ra — đó là DỰ ĐOÁN, TRƯỚC."},
+"频":{icon:"📶",py:"pín",meaning:"tần suất",radicals:[["页","yè","cái đầu"]],story:"Từng bước lặp đi lặp lại đều đặn trong đầu (页) — đó là TẦN SUẤT."},
+"题":{icon:"❓",py:"tí",meaning:"đề, câu hỏi",radicals:[["页","yè","cái đầu"]],story:"Đầu óc (页) phải suy nghĩ xem điều gì là đúng — đó là ĐỀ, CÂU HỎI."},
+"颜":{icon:"🎨",py:"yán",meaning:"sắc mặt, màu sắc",radicals:[["页","yè","cái đầu, khuôn mặt"]],story:"Vẻ đẹp toát ra từ khuôn mặt (页) mỗi người — đó là SẮC MẶT, MÀU SẮC."},
+"飞":{icon:"🕊️",py:"fēi",meaning:"bay",radicals:[],story:"Hình đôi cánh dang rộng lướt trên bầu trời — đó là BAY."},
+"饭":{icon:"🍚",py:"fàn",meaning:"cơm",radicals:[["饣","shí","đồ ăn, cái ăn"]],story:"Món ăn (饣) quen thuộc mỗi ngày không thể thiếu — đó là CƠM."},
+"饺":{icon:"🥟",py:"jiǎo",meaning:"sủi cảo",radicals:[["饣","shí","đồ ăn"],["交","jiāo","gấp lại, giao nhau"]],story:"Món ăn (饣) được gấp mép bột giao (交) lại với nhau — đó là SỦI CẢO."},
+"骄":{icon:"🐎",py:"jiāo",meaning:"kiêu, tự hào",radicals:[["马","mǎ","con ngựa"]],story:"Chú ngựa (马) cao lớn, ngẩng đầu đầy tự hào — đó là KIÊU, TỰ HÀO."},
+"高":{icon:"🏔️",py:"gāo",meaning:"cao",radicals:[],story:"Hình một toà tháp nhiều tầng vươn lên cao — tượng hình trực tiếp của CAO."},
+"鸡":{icon:"🐔",py:"jī",meaning:"gà",radicals:[["鸟","niǎo","chim"]],story:"Một loài chim (鸟) quen thuộc được nuôi trong nhà — đó là GÀ."},
+"黑":{icon:"⚫",py:"hēi",meaning:"màu đen",radicals:[["灬","huǒ","lửa, khói bồ hóng"]],story:"Khói bồ hóng (灬) từ ngọn lửa bám đen kịt — đó là màu ĐEN."},
 };
 
 /* ============================================================
@@ -1987,14 +2350,72 @@ function getWritingCharsForLevel(){
   const list = [];
   DATA[curLevel].topics.forEach(t=>{
     t.words.forEach(w=>{
-      const hz = w[0];
-      if(hz.length===1 && WRITING_DATA[hz] && !seen.has(hz)){
-        seen.add(hz);
-        list.push(hz);
+      // Lấy từng chữ Hán riêng lẻ trong từ (kể cả bên trong từ ghép nhiều chữ),
+      // vì mỗi chữ đều đáng luyện viết dù không đứng một mình làm từ vựng.
+      for(const ch of w[0]){
+        if(/[\u4e00-\u9fff]/.test(ch) && WRITING_DATA[ch] && !seen.has(ch)){
+          seen.add(ch);
+          list.push(ch);
+        }
       }
     });
   });
   return list;
+}
+
+// Tìm những từ vựng (đã học) có chứa 1 chữ Hán nhất định, dùng làm ví dụ minh hoạ cách dùng.
+function getExampleWordsForChar(hz, maxCount){
+  maxCount = maxCount || 2;
+  const seen = new Set();
+  const results = [];
+  ['hsk1','hsk2','hsk3'].forEach(lvl=>{
+    if(results.length >= maxCount) return;
+    DATA[lvl].topics.forEach(t=>{
+      t.words.forEach(w=>{
+        if(results.length >= maxCount) return;
+        const word = w[0];
+        if(word.length > 1 && word.includes(hz) && !seen.has(word)){
+          seen.add(word);
+          results.push({hanzi: word, pinyin: w[1], meaning: w[2]});
+        }
+      });
+    });
+  });
+  return results;
+}
+
+// Bỏ dấu thanh điệu khỏi pinyin để nhóm các chữ đọc giống nhau (khác thanh) lại với nhau.
+function stripPinyinTone(py){
+  return py.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-zA-Z]/g,'').toLowerCase();
+}
+
+let writingGroupMode = 'radical'; // 'radical' | 'pinyin' | 'flat'
+
+function groupWritingChars(chars){
+  if(writingGroupMode === 'flat'){
+    return [{label: null, chars}];
+  }
+  const groups = {};
+  chars.forEach(c=>{
+    const d = WRITING_DATA[c];
+    let key;
+    if(writingGroupMode === 'radical'){
+      key = d.radicals.length ? d.radicals[0][0] + ' (' + d.radicals[0][2] + ')' : '🔹 Chữ tượng hình';
+    }else{
+      key = stripPinyinTone(d.py);
+    }
+    if(!groups[key]) groups[key] = [];
+    groups[key].push(c);
+  });
+  // Nhóm nhiều chữ lên trước, nhóm chỉ có 1 chữ gom chung vào cuối để đỡ vụn.
+  const entries = Object.entries(groups);
+  const multi = entries.filter(([,v])=>v.length>1).sort((a,b)=>b[1].length-a[1].length);
+  const single = entries.filter(([,v])=>v.length===1);
+  const result = multi.map(([label,list])=>({label, chars:list}));
+  if(single.length){
+    result.push({label: writingGroupMode==='radical' ? 'Khác' : 'Âm đọc khác', chars: single.flatMap(([,v])=>v)});
+  }
+  return result;
 }
 
 function renderWriting(panel){
@@ -2003,20 +2424,32 @@ function renderWriting(panel){
 
   let html = `<div class="panel">
     <h3 class="section-title">✍️ Luyện viết chữ Hán</h3>
-    <p class="empty-note">Bộ chữ dưới đây được gom lại từ chính các từ vựng đơn (1 chữ) mà Minh Tuệ đã học ở ${LEVEL_LABEL[curLevel]} — chọn một chữ để xem thứ tự nét và luyện đồ theo dấu mờ.</p>`;
+    <p class="empty-note">Bộ chữ dưới đây gồm tất cả các chữ Hán riêng lẻ xuất hiện trong từ vựng ${LEVEL_LABEL[curLevel]} (kể cả bên trong từ ghép nhiều chữ) — chọn một chữ để xem thứ tự nét và luyện đồ theo dấu mờ.</p>`;
   if(chars.length===0){
     html += `<div class="empty-note">Cấp độ này chưa có chữ Hán đơn nào trong từ vựng để luyện viết.</div></div>`;
     panel.innerHTML = html;
     return;
   }
-  html += `<div class="writing-grid">`;
-  chars.forEach(c=>{
-    const wd = WRITING_DATA[c];
-    html += `<button class="writing-char-btn ${c===curWritingChar?'active':''}" data-char="${c}"><span class="wc-icon">${wd.icon}</span><span>${c}</span></button>`;
-  });
-  html += `</div></div>`;
 
-  if(curWritingChar) html += renderWritingDetailShell(curWritingChar);
+  html += `<div class="writing-group-tabs">
+    <button class="${writingGroupMode==='radical'?'active':''}" data-mode="radical">🧩 Theo bộ thủ</button>
+    <button class="${writingGroupMode==='pinyin'?'active':''}" data-mode="pinyin">🔤 Theo cách đọc</button>
+    <button class="${writingGroupMode==='flat'?'active':''}" data-mode="flat">📋 Tất cả</button>
+  </div>`;
+
+  const groups = groupWritingChars(chars);
+  groups.forEach(g=>{
+    if(g.label) html += `<div class="writing-group-label">${g.label} <span class="writing-group-count">${g.chars.length} chữ</span></div>`;
+    html += `<div class="writing-grid">`;
+    g.chars.forEach(c=>{
+      const wd = WRITING_DATA[c];
+      html += `<button class="writing-char-btn ${c===curWritingChar?'active':''}" data-char="${c}"><span class="wc-icon">${wd.icon}</span><span>${c}</span></button>`;
+    });
+    html += `</div>`;
+  });
+  html += `</div>`;
+
+  if(curWritingChar) html += renderWritingDetailShell(curWritingChar, chars);
 
   panel.innerHTML = html;
 
@@ -2026,13 +2459,43 @@ function renderWriting(panel){
       renderWriting(panel);
     });
   });
+  panel.querySelectorAll('.writing-group-tabs button').forEach(b=>{
+    b.addEventListener('click', ()=>{
+      writingGroupMode = b.dataset.mode;
+      renderWriting(panel);
+    });
+  });
 
   if(curWritingChar) initHanziWriter(curWritingChar);
 }
 
-function renderWritingDetailShell(c){
+function goToAdjacentChar(step){
+  const chars = getWritingCharsForLevel();
+  const idx = chars.indexOf(curWritingChar);
+  if(idx === -1) return;
+  const nextIdx = (idx + step + chars.length) % chars.length;
+  curWritingChar = chars[nextIdx];
+  renderWriting(document.getElementById('mainPanel'));
+}
+
+function renderWritingDetailShell(c, chars){
   const d = WRITING_DATA[c];
   const radicalsHtml = d.radicals.map(r=>`<div class="radical-chip"><b>${r[0]}</b>${r[1]} - ${r[2]}</div>`).join('');
+  const examples = getExampleWordsForChar(c, 2);
+  const examplesHtml = examples.length
+    ? `<div class="writing-examples">
+        <div class="writing-examples-title">📚 Ví dụ trong từ vựng đã học</div>
+        ${examples.map(ex=>`<div class="writing-example-item">
+            <span class="ex-hanzi">${ex.hanzi}</span>
+            <span class="ex-pinyin">${ex.pinyin}</span>
+            <span class="ex-meaning">- ${ex.meaning}</span>
+            <button class="speak-btn small" onclick="speak('${ex.hanzi}')">🔊</button>
+          </div>`).join('')}
+      </div>`
+    : '';
+  const idx = chars ? chars.indexOf(c) : -1;
+  const posLabel = chars && idx>-1 ? `${idx+1} / ${chars.length}` : '';
+
   return `<div class="panel writing-detail">
     <div class="writing-head">
       <div class="writing-hanzi-big">${c}</div>
@@ -2045,12 +2508,18 @@ function renderWritingDetailShell(c){
     </div>
     ${radicalsHtml ? `<div class="radical-list">${radicalsHtml}</div>` : ''}
     <div class="mnemonic-box">💡 ${d.story}</div>
+    ${examplesHtml}
     <div class="writer-stage"><div id="hanziWriterTarget"></div></div>
     <div class="writing-quiz-msg" id="writingQuizMsg"></div>
     <div class="writer-controls">
       <button class="btn-anim" onclick="playWriterAnim()">▶️ Xem thứ tự nét</button>
       <button class="btn-quiz" onclick="startWriterQuiz()">✍️ Luyện đồ nét</button>
       <button class="btn-reset" onclick="resetWriter()">🔁 Vẽ lại</button>
+    </div>
+    <div class="writing-nav">
+      <button class="writing-nav-btn" onclick="goToAdjacentChar(-1)">◀️ Chữ trước</button>
+      <div class="writing-nav-pos">${posLabel}</div>
+      <button class="writing-nav-btn" onclick="goToAdjacentChar(1)">Chữ tiếp theo ▶️</button>
     </div>
   </div>`;
 }
