@@ -40,8 +40,9 @@ button{font-family:'Nunito',sans-serif;cursor:pointer;}
 .level-tab[data-lvl="hsk3"].active{background:var(--hsk3);border-color:var(--hsk3);}
 
 /* ---- Section nav ---- */
-.section-nav{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:14px;}
-.section-nav button{white-space:nowrap;border:none;border-radius:12px;padding:9px 14px;background:#fff;box-shadow:var(--shadow);font-weight:700;font-size:13.5px;color:#666677;}
+.section-nav{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-bottom:8px;}
+.section-nav:last-of-type{margin-bottom:14px;}
+.section-nav button{white-space:normal;line-height:1.2;border:none;border-radius:12px;padding:8px 4px;background:#fff;box-shadow:var(--shadow);font-weight:700;font-size:11.5px;color:#666677;text-align:center;}
 .section-nav button.active{background:var(--accent);color:#fff;}
 
 /* ---- Toggles ---- */
@@ -155,6 +156,41 @@ button{font-family:'Nunito',sans-serif;cursor:pointer;}
 .writing-nav-btn{flex:1;border:none;border-radius:12px;padding:12px 8px;font-weight:800;font-size:12.5px;background:var(--hsk1-light);color:var(--hsk1);}
 .writing-nav-pos{font-size:12px;color:#9a9aab;font-weight:700;white-space:nowrap;}
 
+.writing-mastered-row{background:#f4f8ff;border-radius:10px;padding:9px 12px;margin:8px 0 6px;}
+.writing-mastered-title{font-size:12.5px;font-weight:700;color:#4a6fa5;margin-bottom:6px;}
+.writing-hide-row{display:flex;justify-content:flex-end;margin-bottom:6px;}
+.writing-hide-toggle{border:none;border-radius:10px;padding:6px 10px;background:#fff;color:#4a6fa5;font-weight:800;font-size:12px;box-shadow:0 2px 4px rgba(0,0,0,.06);}
+.writing-hide-toggle.active{background:var(--accent);color:#fff;}
+.mastered-chip{cursor:pointer;}
+.writing-char-btn{position:relative;}
+.mastered-badge{position:absolute;top:-4px;right:-4px;font-size:11px;background:#fff;border-radius:50%;line-height:1;}
+.writing-char-btn.mastered{border-color:#8fd4a8;}
+.mastered-tag{background:#e8f8ee;color:#3fae6a;font-weight:800;font-size:11.5px;border-radius:8px;padding:4px 8px;white-space:nowrap;}
+
+/* ---- Từ vựng: lưới 2 cột + yêu thích + chi tiết ---- */
+.vocab-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+.vocab-card{position:relative;background:#fff;border-radius:14px;padding:12px 10px 10px;box-shadow:0 3px 6px rgba(0,0,0,.05);border:2px solid transparent;cursor:pointer;}
+.vocab-card.active{border-color:var(--accent);}
+.vocab-fav-btn{position:absolute;top:4px;right:4px;border:none;background:none;font-size:16px;padding:4px;line-height:1;}
+.vocab-fav-btn.detail{position:static;font-size:20px;margin-left:6px;}
+.vocab-hanzi{font-size:21px;font-weight:800;font-family:'Baloo 2',cursive;padding-right:16px;line-height:1.2;}
+.vocab-detail{margin-top:10px;}
+.vocab-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;}
+.vocab-action-btn{border:none;border-radius:12px;padding:10px 12px;background:var(--hsk1-light);color:var(--hsk1);font-weight:800;font-size:12.5px;}
+.vocab-action-btn.speaking{background:#fde8e8;color:#d9534f;}
+
+/* ---- Tiến độ (Progress) ---- */
+.progress-block{background:#fafafc;border-radius:14px;padding:14px 16px;margin-bottom:14px;}
+.progress-block-title{font-weight:800;font-size:15px;margin-bottom:8px;}
+.progress-block-sub{font-weight:700;font-size:12.5px;color:#666677;margin:10px 0 6px;}
+.progress-chars{display:flex;flex-wrap:wrap;gap:6px;}
+.progress-char-chip{background:var(--hsk1-light);color:var(--hsk1);font-family:'Baloo 2',cursive;font-weight:800;font-size:15px;border-radius:8px;padding:4px 9px;}
+.progress-topic-list{margin:0;padding-left:18px;font-size:13px;color:#555;line-height:1.7;}
+.progress-mastery-row{display:flex;gap:10px;flex-wrap:wrap;}
+.progress-mastery-item{flex:1;min-width:90px;background:#fff;border-radius:10px;padding:10px;text-align:center;box-shadow:0 2px 4px rgba(0,0,0,.05);}
+.progress-mastery-item b{display:block;font-size:12.5px;color:#666;margin-bottom:2px;}
+.progress-mastery-item span{font-weight:800;font-size:15px;color:var(--accent);}
+
 /* ---- Speaking practice (Luyện nói) ---- */
 .speaking-word{text-align:center;padding:18px 10px 10px;}
 .speaking-hanzi{font-size:52px;font-weight:800;font-family:'Baloo 2',cursive;line-height:1.1;}
@@ -192,6 +228,7 @@ button{font-family:'Nunito',sans-serif;cursor:pointer;}
   <div class="toggle-row">
     <div class="toggle-pill" id="pinyinToggle"><div class="switch on"></div> Hiện Pinyin</div>
     <div class="toggle-pill" id="meaningToggle"><div class="switch on"></div> Hiện nghĩa tiếng Việt</div>
+    <div class="toggle-pill" id="speedToggle">🔊 <span id="speedToggleLabel">Tốc độ: Bình thường</span></div>
     <div class="toggle-pill">✏️ <input type="text" id="studentNameInput" placeholder="Tên bé" maxlength="20"
       style="border:none;outline:none;font-weight:800;font-size:13px;width:96px;background:transparent;color:#333;font-family:'Nunito',sans-serif;"></div>
   </div>
@@ -202,9 +239,13 @@ button{font-family:'Nunito',sans-serif;cursor:pointer;}
     <button data-sec="fill">✏️ Điền từ</button>
     <button data-sec="order">🔀 Sắp xếp câu</button>
     <button data-sec="dialogue">💬 Hội thoại</button>
+  </div>
+  <div class="section-nav">
     <button data-sec="reading">📖 Bài đọc</button>
     <button data-sec="writing">✍️ Luyện viết</button>
     <button data-sec="speaking">🗣️ Luyện nói</button>
+    <button data-sec="progress">📊 Tiến độ</button>
+    <button data-sec="favorites">⭐ Yêu thích</button>
   </div>
 
   <div id="topicArea"></div>
@@ -1859,18 +1900,60 @@ function loadState(){
     scores:{hsk1:0,hsk2:0,hsk3:0},
     streak:0, lastActiveDate:null,
     mastery:{}, // key: level|topic -> {correct,total}
+    writingProgress:{}, // key: chữ Hán -> {mastered, lastPracticed, mistakes}
+    activityLog:{}, // key: "YYYY-MM-DD" -> {topics:[...], chars:[...]}
+    favorites:{}, // key: level|hanzi -> true
     showPinyin:true, showMeaning:true,
+    speechRate:"normal", // "slow" | "normal" | "fast"
     studentName:"Minh Tuệ"
   };
 }
 let STATE = loadState();
 if(!STATE.studentName){ STATE.studentName = "Minh Tuệ"; } // tương thích dữ liệu đã lưu từ trước
+if(!STATE.writingProgress){ STATE.writingProgress = {}; }
+if(!STATE.activityLog){ STATE.activityLog = {}; }
+if(!STATE.speechRate){ STATE.speechRate = "normal"; }
+if(!STATE.favorites){ STATE.favorites = {}; }
+
+function isFavorite(level, hanzi){ return !!STATE.favorites[level+"|"+hanzi]; }
+function toggleFavorite(level, hanzi){
+  const key = level+"|"+hanzi;
+  STATE.favorites[key] = !STATE.favorites[key];
+  if(!STATE.favorites[key]) delete STATE.favorites[key];
+  saveState();
+}
+
+const SPEECH_RATE_MAP = {
+  slow:   {tts: 0.6,  audio: 0.72, label: "Chậm 🐢"},
+  normal: {tts: 0.85, audio: 1.0,  label: "Bình thường 🚶"},
+  fast:   {tts: 1.15, audio: 1.3,  label: "Nhanh 🐇"}
+};
+function cycleSpeechRate(){
+  const order = ["slow","normal","fast"];
+  const idx = order.indexOf(STATE.speechRate);
+  STATE.speechRate = order[(idx+1) % order.length];
+  saveState();
+  updateSpeedToggleLabel();
+}
+function updateSpeedToggleLabel(){
+  const el = document.getElementById('speedToggleLabel');
+  if(el) el.textContent = 'Tốc độ: ' + SPEECH_RATE_MAP[STATE.speechRate].label;
+}
 
 function saveState(){
   try{ localStorage.setItem(STORE_KEY, JSON.stringify(STATE)); }catch(e){}
 }
 
 function todayStr(){ return new Date().toISOString().slice(0,10); }
+
+// Ghi lại hoạt động theo ngày để hiển thị ở trang Tiến độ (hôm nay / 7 ngày qua)
+function logActivity(kind, key){
+  const date = todayStr();
+  if(!STATE.activityLog[date]) STATE.activityLog[date] = {topics:[], chars:[]};
+  const bucket = STATE.activityLog[date][kind];
+  if(bucket && !bucket.includes(key)) bucket.push(key);
+  saveState();
+}
 
 function bumpStreak(){
   const today = todayStr();
@@ -1930,13 +2013,13 @@ document.addEventListener('touchend', unlockTTS, {once:true, passive:true});
 document.addEventListener('click', unlockTTS, {once:true});
 
 let __ttsUtterance = null; // giữ tham chiếu — Safari/WebKit cũ có thể "câm" tiếng nếu utterance bị dọn rác giữa chừng
-function speak(text){
+function speakBrowserTTS(text){
   if(!('speechSynthesis' in window)) return;
   const synth = window.speechSynthesis;
   synth.cancel();
   const u = new SpeechSynthesisUtterance(text);
   u.lang = 'zh-CN';
-  u.rate = 0.85;
+  u.rate = SPEECH_RATE_MAP[STATE.speechRate].tts;
   if(zhVoice) u.voice = zhVoice;
   __ttsUtterance = u;
   // một số bản iOS cần khoảng trễ ngắn sau cancel() + resume() thì mới chịu phát,
@@ -1945,6 +2028,30 @@ function speak(text){
     if(synth.paused) synth.resume();
     synth.speak(u);
   }, 80);
+}
+
+// Phát âm chuẩn hơn giọng đọc trình duyệt: dùng file âm thanh tiếng Trung có sẵn từ
+// từ điển Youdao (miễn phí, không cần khoá API, nhiều app học tiếng Trung dùng chung).
+// Đây KHÔNG phải API chính thức được công bố — có thể chậm/lỗi/ngừng hoạt động bất kỳ lúc nào,
+// nên luôn tự động chuyển sang giọng đọc trình duyệt (speechSynthesis) nếu phát lỗi hoặc quá thời gian chờ.
+let __audioPlayer = null;
+function speak(text){
+  try{
+    if(!__audioPlayer) __audioPlayer = new Audio();
+    const url = 'https://dict.youdao.com/dictvoice?audio=' + encodeURIComponent(text) + '&type=2';
+    const player = __audioPlayer;
+    player.playbackRate = SPEECH_RATE_MAP[STATE.speechRate].audio;
+    let settled = false;
+    const fallback = ()=>{ if(!settled){ settled = true; speakBrowserTTS(text); } };
+    const timer = setTimeout(fallback, 1800); // mạng chậm/không phản hồi -> chuyển sang giọng trình duyệt
+    player.onerror = ()=>{ clearTimeout(timer); fallback(); };
+    player.oncanplaythrough = ()=>{ clearTimeout(timer); settled = true; };
+    player.src = url;
+    const p = player.play();
+    if(p && p.catch) p.catch(()=>{ clearTimeout(timer); fallback(); });
+  }catch(e){
+    speakBrowserTTS(text);
+  }
 }
 
 let __ttsUtteranceVi = null;
@@ -1963,7 +2070,50 @@ function speakVi(text){
   }, 80);
 }
 
+// Âm thanh phản hồi ngắn (đúng/sai) — tạo bằng Web Audio API, không cần file âm thanh,
+// phát ngay lập tức nên không làm chậm luyện tập như lời khen bằng giọng nói.
+let __audioCtx = null;
+function getAudioCtx(){
+  if(!__audioCtx){
+    try{ __audioCtx = new (window.AudioContext || window.webkitAudioContext)(); }catch(e){}
+  }
+  return __audioCtx;
+}
+function playTone(freq, duration, delay, type){
+  const ctx = getAudioCtx();
+  if(!ctx) return;
+  if(ctx.state === 'suspended') ctx.resume();
+  const t0 = ctx.currentTime + (delay||0);
+  const osc = ctx.createOscillator();
+  const gain = ctx.createGain();
+  osc.type = type || 'sine';
+  osc.frequency.value = freq;
+  gain.gain.setValueAtTime(0.0001, t0);
+  gain.gain.exponentialRampToValueAtTime(0.22, t0+0.02);
+  gain.gain.exponentialRampToValueAtTime(0.0001, t0+duration);
+  osc.connect(gain); gain.connect(ctx.destination);
+  osc.start(t0); osc.stop(t0+duration+0.03);
+}
+function playCorrectSound(){
+  // "Ting ting" — 2 tiếng chuông cao vút đi lên, giống hiệu ứng câu đúng của Duolingo
+  playTone(988, 0.09, 0, 'triangle');
+  playTone(1319, 0.15, 0.09, 'triangle');
+}
+function playWrongSound(){
+  // "Tèng teng" — 2 tiếng trầm đi xuống, hơi rè, giống hiệu ứng câu sai của Duolingo
+  playTone(370, 0.13, 0, 'sawtooth');
+  playTone(247, 0.22, 0.1, 'sawtooth');
+}
+document.addEventListener('click', ()=>{ const c=getAudioCtx(); if(c && c.state==='suspended') c.resume(); }, {once:true});
+
 function praise(good){
+  // Luôn phát âm thanh ngắn ngay lập tức — không mất thời gian, không nhàm.
+  if(good) playCorrectSound(); else playWrongSound();
+
+  // Lời khen bằng giọng nói + toast chỉ hiện RẤT hoạ hoằn (1-2%), tránh lặp đi lặp lại gây nhàm.
+  const showFull = Math.random() < 0.015;
+  if(!showFull) return;
+
   const name = (STATE.studentName||'').trim() || 'Bé';
   const msg = good ? `${name} thật tuyệt vời!` : `${name} cố gắng ôn lại chỗ này và ghi nhớ nó nha!`;
   const el = document.getElementById('praiseToast');
@@ -1985,6 +2135,7 @@ function recordMastery(level, topicName, correct){
   if(!STATE.mastery[key]) STATE.mastery[key] = {correct:0,total:0};
   STATE.mastery[key].total += 1;
   if(correct) STATE.mastery[key].correct += 1;
+  logActivity('topics', key);
   saveState();
 }
 
@@ -2027,13 +2178,16 @@ document.getElementById('meaningToggle').addEventListener('click', function(){
   this.querySelector('.switch').classList.toggle('on', STATE.showMeaning);
   renderAll();
 });
+document.getElementById('speedToggle').addEventListener('click', function(){
+  cycleSpeechRate();
+});
 
 /* ============================================================
    RENDER: topic selector (for vocab / fill / order / dialogue)
    ============================================================ */
 function renderTopicSelector(){
   const area = document.getElementById('topicArea');
-  if(curSection==='grammar' || curSection==='reading' || curSection==='writing'){ area.innerHTML=''; return; }
+  if(curSection==='grammar' || curSection==='reading' || curSection==='writing' || curSection==='progress' || curSection==='favorites'){ area.innerHTML=''; return; }
   const topics = DATA[curLevel].topics;
   let html = '<div class="topic-grid">';
   topics.forEach((t,i)=>{
@@ -2068,6 +2222,15 @@ function renderAll(){
   else if(curSection==='reading') renderReading(panel);
   else if(curSection==='writing') renderWriting(panel);
   else if(curSection==='speaking') renderSpeaking(panel);
+  else if(curSection==='progress') renderProgress(panel);
+  else if(curSection==='favorites') renderFavorites(panel);
+}
+
+// Chuyển sang 1 section khác từ code (dùng cho nút "Luyện viết"/"Luyện nói" trong chi tiết từ vựng)
+function switchSection(sec){
+  document.querySelectorAll('.section-nav button').forEach(b=>b.classList.toggle('active', b.dataset.sec===sec));
+  curSection = sec;
+  renderAll();
 }
 
 /* ---- BÀI ĐỌC (tổng hợp toàn bộ hội thoại thành các bài đọc đánh số) ---- */
@@ -2100,26 +2263,79 @@ function renderReading(panel){
 }
 
 /* ---- VOCAB LIST + quiz ---- */
+let curVocabTopicKey = null;
+let curVocabIdx = null;
+
 function renderVocab(panel){
   const lvl = DATA[curLevel]; const topic = lvl.topics[curTopicIdx];
+  const topicKey = curLevel+"|"+curTopicIdx;
+  if(topicKey !== curVocabTopicKey){
+    curVocabTopicKey = topicKey;
+    curVocabIdx = null; // đổi chủ đề -> đóng panel chi tiết cũ
+  }
   const speakClass = curLevel==='hsk2'?'b2':(curLevel==='hsk3'?'b3':'');
-  let html = `<div class="panel"><h3 class="section-title">📚 ${topic.name}</h3>`;
+
+  let html = `<div class="panel"><h3 class="section-title">📚 ${topic.name}</h3>
+    <div class="vocab-grid">`;
   topic.words.forEach((w,i)=>{
-    html += `<div class="word-card">
-      <button class="speak-btn ${speakClass}" onclick="speak('${w[0]}')">🔊</button>
-      <div class="word-info">
-        <div class="word-hanzi" style="display:inline-block;font-size:22px;">${w[0]}</div>
-        <div class="word-pinyin ${STATE.showPinyin?'':'hidden-note'}">${w[1]}</div>
-        <div class="word-meaning ${STATE.showMeaning?'':'hidden-note'}">${w[2]}</div>
-        <div class="word-example">${w[3]} <button class="small-btn" onclick="speak('${w[3]}')">🔊 câu</button><br>
-          <span class="${STATE.showPinyin?'':'hidden-note'}">${w[4]}</span> — <span class="${STATE.showMeaning?'':'hidden-note'}">${w[5]}</span>
-        </div>
-      </div>
+    const fav = isFavorite(curLevel, w[0]);
+    html += `<div class="vocab-card ${i===curVocabIdx?'active':''}" data-idx="${i}">
+      <button class="vocab-fav-btn ${fav?'active':''}" data-idx="${i}">${fav?'⭐':'☆'}</button>
+      <div class="vocab-hanzi">${w[0]}</div>
+      <div class="word-pinyin ${STATE.showPinyin?'':'hidden-note'}">${w[1]}</div>
+      <div class="word-meaning ${STATE.showMeaning?'':'hidden-note'}">${w[2]}</div>
     </div>`;
   });
-  html += `</div>
-    <button class="check-btn" onclick="startVocabQuiz()">📝 Làm bài kiểm tra từ vựng (${topic.words.length} từ)</button>`;
+  html += `</div></div>`;
+
+  if(curVocabIdx!==null && topic.words[curVocabIdx]){
+    html += renderVocabDetail(topic.words[curVocabIdx], curVocabIdx, speakClass);
+  }
+
+  html += `<button class="check-btn" onclick="startVocabQuiz()">📝 Làm bài kiểm tra từ vựng (${topic.words.length} từ)</button>`;
   panel.innerHTML = html;
+
+  panel.querySelectorAll('.vocab-card').forEach(c=>{
+    c.addEventListener('click', ()=>{
+      const idx = parseInt(c.dataset.idx);
+      curVocabIdx = (curVocabIdx===idx) ? null : idx;
+      renderVocab(panel);
+    });
+  });
+  panel.querySelectorAll('.vocab-fav-btn').forEach(b=>{
+    b.addEventListener('click', (e)=>{
+      e.stopPropagation();
+      const idx = parseInt(b.dataset.idx);
+      toggleFavorite(curLevel, topic.words[idx][0]);
+      renderVocab(panel);
+    });
+  });
+}
+
+function renderVocabDetail(w, idx, speakClass){
+  const fav = isFavorite(curLevel, w[0]);
+  const chars = [...new Set(Array.from(w[0]).filter(ch=>/[\u4e00-\u9fff]/.test(ch) && WRITING_DATA[ch]))];
+  const writingBtns = chars.map(ch=>
+    `<button class="vocab-action-btn" onclick="goPracticeWritingForChar('${ch}')">✍️ Luyện viết ${ch}</button>`
+  ).join('');
+  return `<div class="panel vocab-detail">
+    <div class="writing-head">
+      <div class="writing-hanzi-big">${w[0]}</div>
+      <div class="writing-meta">
+        <div class="pinyin">${w[1]}</div>
+        <div class="meaning">${w[2]}</div>
+      </div>
+      <button class="vocab-fav-btn detail ${fav?'active':''}" onclick="toggleFavorite('${curLevel}','${w[0]}');renderAll();">${fav?'⭐':'☆'}</button>
+      <button class="speak-btn ${speakClass}" onclick="speak('${w[0]}')">🔊</button>
+    </div>
+    <div class="word-example">${w[3]} <button class="small-btn" onclick="speak('${w[3].replace(/'/g,"")}')">🔊 câu</button><br>
+      <span class="${STATE.showPinyin?'':'hidden-note'}">${w[4]}</span> — <span class="${STATE.showMeaning?'':'hidden-note'}">${w[5]}</span>
+    </div>
+    <div class="vocab-actions">
+      ${writingBtns}
+      <button class="vocab-action-btn speaking" onclick="goPracticeSpeakingForWord('${w[0]}','${w[1]}','${w[2].replace(/'/g,"")}')">🗣️ Luyện nói từ này</button>
+    </div>
+  </div>`;
 }
 
 function startVocabQuiz(){
@@ -2390,6 +2606,7 @@ function stripPinyinTone(py){
 }
 
 let writingGroupMode = 'radical'; // 'radical' | 'pinyin' | 'flat'
+let hideMasteredWriting = false;
 
 function groupWritingChars(chars){
   if(writingGroupMode === 'flat'){
@@ -2418,16 +2635,45 @@ function groupWritingChars(chars){
   return result;
 }
 
+// Thứ tự thực tế đang hiển thị trên lưới (đã gom nhóm + đã lọc ẩn chữ thuộc nếu bật) —
+// dùng chung cho cả lưới lẫn nút Chữ trước/Chữ tiếp theo để hai bên luôn khớp nhau.
+function getDisplayedWritingOrder(){
+  let chars = getWritingCharsForLevel();
+  if(hideMasteredWriting){
+    chars = chars.filter(c=>!(STATE.writingProgress[c] && STATE.writingProgress[c].mastered));
+  }
+  const groups = groupWritingChars(chars);
+  return groups.flatMap(g=>g.chars);
+}
+
 function renderWriting(panel){
-  const chars = getWritingCharsForLevel();
+  const allChars = getWritingCharsForLevel();
+  const masteredChars = allChars.filter(c=>STATE.writingProgress[c] && STATE.writingProgress[c].mastered);
+  let chars = allChars;
+  if(hideMasteredWriting){
+    chars = chars.filter(c=>!(STATE.writingProgress[c] && STATE.writingProgress[c].mastered));
+  }
   if(!curWritingChar || !chars.includes(curWritingChar)) curWritingChar = chars[0] || null;
 
   let html = `<div class="panel">
     <h3 class="section-title">✍️ Luyện viết chữ Hán</h3>
-    <p class="empty-note">Bộ chữ dưới đây gồm tất cả các chữ Hán riêng lẻ xuất hiện trong từ vựng ${LEVEL_LABEL[curLevel]} (kể cả bên trong từ ghép nhiều chữ) — chọn một chữ để xem thứ tự nét và luyện đồ theo dấu mờ.</p>`;
+    <p class="empty-note">Bộ chữ dưới đây gồm tất cả các chữ Hán riêng lẻ xuất hiện trong từ vựng ${LEVEL_LABEL[curLevel]} (kể cả bên trong từ ghép nhiều chữ) — chọn một chữ để xem thứ tự nét và luyện đồ theo dấu mờ.</p>
+    <div class="writing-mastered-row">
+      <div class="writing-mastered-title">✅ Chữ đã thuộc (${masteredChars.length} / ${allChars.length})</div>
+      ${masteredChars.length
+        ? `<div class="progress-chars">${masteredChars.map(c=>`<span class="progress-char-chip mastered-chip" data-char="${c}">${c}</span>`).join('')}</div>`
+        : `<div class="empty-note" style="padding:2px 0;">Chưa có chữ nào được đánh dấu đã thuộc — luyện đồ nét đạt ít lỗi để đánh dấu nhé!</div>`}
+    </div>
+    <div class="writing-hide-row">
+      <button class="writing-hide-toggle ${hideMasteredWriting?'active':''}" id="hideMasteredBtn">${hideMasteredWriting?'👁️ Hiện tất cả':'🙈 Ẩn chữ đã thuộc'}</button>
+    </div>`;
   if(chars.length===0){
-    html += `<div class="empty-note">Cấp độ này chưa có chữ Hán đơn nào trong từ vựng để luyện viết.</div></div>`;
+    html += `<div class="empty-note">${hideMasteredWriting?'Bé đã thuộc hết tất cả các chữ ở cấp độ này rồi, giỏi quá! Bấm "Hiện tất cả" để ôn lại.':'Cấp độ này chưa có chữ Hán nào trong từ vựng để luyện viết.'}</div></div>`;
     panel.innerHTML = html;
+    panel.querySelector('#hideMasteredBtn')?.addEventListener('click', ()=>{
+      hideMasteredWriting = !hideMasteredWriting;
+      renderWriting(panel);
+    });
     return;
   }
 
@@ -2443,13 +2689,14 @@ function renderWriting(panel){
     html += `<div class="writing-grid">`;
     g.chars.forEach(c=>{
       const wd = WRITING_DATA[c];
-      html += `<button class="writing-char-btn ${c===curWritingChar?'active':''}" data-char="${c}"><span class="wc-icon">${wd.icon}</span><span>${c}</span></button>`;
+      const mastered = STATE.writingProgress[c] && STATE.writingProgress[c].mastered;
+      html += `<button class="writing-char-btn ${c===curWritingChar?'active':''} ${mastered?'mastered':''}" data-char="${c}">${mastered?'<span class="mastered-badge">✅</span>':''}<span class="wc-icon">${wd.icon}</span><span>${c}</span></button>`;
     });
     html += `</div>`;
   });
   html += `</div>`;
 
-  if(curWritingChar) html += renderWritingDetailShell(curWritingChar, chars);
+  if(curWritingChar) html += renderWritingDetailShell(curWritingChar);
 
   panel.innerHTML = html;
 
@@ -2459,26 +2706,37 @@ function renderWriting(panel){
       renderWriting(panel);
     });
   });
+  panel.querySelectorAll('.mastered-chip').forEach(b=>{
+    b.addEventListener('click', ()=>{
+      curWritingChar = b.dataset.char;
+      hideMasteredWriting = false; // để chữ vừa chọn chắc chắn còn hiển thị trong lưới
+      renderWriting(panel);
+    });
+  });
   panel.querySelectorAll('.writing-group-tabs button').forEach(b=>{
     b.addEventListener('click', ()=>{
       writingGroupMode = b.dataset.mode;
       renderWriting(panel);
     });
   });
+  panel.querySelector('#hideMasteredBtn')?.addEventListener('click', ()=>{
+    hideMasteredWriting = !hideMasteredWriting;
+    renderWriting(panel);
+  });
 
   if(curWritingChar) initHanziWriter(curWritingChar);
 }
 
 function goToAdjacentChar(step){
-  const chars = getWritingCharsForLevel();
-  const idx = chars.indexOf(curWritingChar);
+  const order = getDisplayedWritingOrder(); // đi đúng theo thứ tự đang hiển thị (theo nhóm bộ thủ / cách đọc)
+  const idx = order.indexOf(curWritingChar);
   if(idx === -1) return;
-  const nextIdx = (idx + step + chars.length) % chars.length;
-  curWritingChar = chars[nextIdx];
+  const nextIdx = (idx + step + order.length) % order.length;
+  curWritingChar = order[nextIdx];
   renderWriting(document.getElementById('mainPanel'));
 }
 
-function renderWritingDetailShell(c, chars){
+function renderWritingDetailShell(c){
   const d = WRITING_DATA[c];
   const radicalsHtml = d.radicals.map(r=>`<div class="radical-chip"><b>${r[0]}</b>${r[1]} - ${r[2]}</div>`).join('');
   const examples = getExampleWordsForChar(c, 2);
@@ -2493,8 +2751,10 @@ function renderWritingDetailShell(c, chars){
           </div>`).join('')}
       </div>`
     : '';
-  const idx = chars ? chars.indexOf(c) : -1;
-  const posLabel = chars && idx>-1 ? `${idx+1} / ${chars.length}` : '';
+  const order = getDisplayedWritingOrder();
+  const idx = order.indexOf(c);
+  const posLabel = idx>-1 ? `${idx+1} / ${order.length}` : '';
+  const mastered = STATE.writingProgress[c] && STATE.writingProgress[c].mastered;
 
   return `<div class="panel writing-detail">
     <div class="writing-head">
@@ -2504,6 +2764,7 @@ function renderWritingDetailShell(c, chars){
         <div class="pinyin">${d.py}</div>
         <div class="meaning">${d.meaning}</div>
       </div>
+      ${mastered ? '<span class="mastered-tag">✅ Đã thuộc</span>' : ''}
       <button class="speak-btn" style="margin-left:auto;" onclick="speak('${c}')">🔊</button>
     </div>
     ${radicalsHtml ? `<div class="radical-list">${radicalsHtml}</div>` : ''}
@@ -2571,6 +2832,8 @@ function startWriterQuiz(){
       const good = summary.totalMistakes <= 2;
       document.getElementById('writingQuizMsg').innerHTML =
         `<div class="feedback ${good?'good':'bad'}">${good?'✅':'💪'} Hoàn thành! Tổng số lần đồ sai: ${summary.totalMistakes}</div>`;
+      STATE.writingProgress[curWritingChar] = {mastered: good, lastPracticed: todayStr(), mistakes: summary.totalMistakes};
+      logActivity('chars', curWritingChar);
       recordMastery(curLevel, 'Luyện viết', good);
       addScore(curLevel, good?3:1);
       praise(good);
@@ -2593,11 +2856,25 @@ function renderSpeaking(panel){
 }
 
 let speakingState = null;
-function startSpeakingGame(){
-  const topic = DATA[curLevel].topics[curTopicIdx];
-  const list = topic.words.map(w=>({hanzi:w[0], pinyin:w[1], meaning:w[2]}));
-  speakingState = {list: list.sort(()=>Math.random()-0.5), idx:0, correctCount:0};
+function startSpeakingGame(customList){
+  if(customList){
+    speakingState = {list: customList, idx:0, correctCount:0};
+  }else{
+    const topic = DATA[curLevel].topics[curTopicIdx];
+    const list = topic.words.map(w=>({hanzi:w[0], pinyin:w[1], meaning:w[2]}));
+    speakingState = {list: list.sort(()=>Math.random()-0.5), idx:0, correctCount:0};
+  }
   renderSpeakingQuestion();
+}
+
+// Luyện viết / luyện nói ngay cho 1 chữ hoặc 1 từ cụ thể (gọi từ chi tiết Từ vựng)
+function goPracticeWritingForChar(ch){
+  curWritingChar = ch;
+  switchSection('writing');
+}
+function goPracticeSpeakingForWord(hanzi, pinyin, meaning){
+  switchSection('speaking');
+  startSpeakingGame([{hanzi, pinyin, meaning}]);
 }
 
 function renderSpeakingQuestion(){
@@ -2665,10 +2942,163 @@ function startListening(target){
 }
 
 /* ============================================================
+   YÊU THÍCH — từ đã đánh dấu ⭐ để ôn lại, gom theo cấp độ
+   ============================================================ */
+function renderFavorites(panel){
+  let html = `<div class="panel"><h3 class="section-title">⭐ Từ yêu thích</h3>
+    <p class="empty-note">Những từ được đánh dấu ⭐ ở tab Từ vựng sẽ hiện ở đây để dễ ôn lại. Bấm vào một từ để xem chi tiết, luyện viết và luyện nói ngay.</p></div>`;
+
+  let totalFav = 0;
+  ['hsk1','hsk2','hsk3'].forEach(lvl=>{
+    const items = [];
+    DATA[lvl].topics.forEach(t=>{
+      t.words.forEach(w=>{
+        if(isFavorite(lvl, w[0])) items.push(w);
+      });
+    });
+    if(items.length===0) return;
+    totalFav += items.length;
+    html += `<div class="panel">
+      <h4 style="margin:0 0 10px;font-size:14px;">${LEVEL_LABEL[lvl]} <span style="color:#9a9aab;font-weight:600;">(${items.length} từ)</span></h4>
+      <div class="vocab-grid">`;
+    items.forEach(w=>{
+      html += `<div class="vocab-card" data-lvl="${lvl}" data-hanzi="${w[0]}">
+        <button class="vocab-fav-btn active" data-lvl="${lvl}" data-hanzi="${w[0]}">⭐</button>
+        <div class="vocab-hanzi">${w[0]}</div>
+        <div class="word-pinyin">${w[1]}</div>
+        <div class="word-meaning">${w[2]}</div>
+      </div>`;
+    });
+    html += `</div></div>`;
+  });
+
+  if(totalFav===0){
+    html += `<div class="panel empty-note">Chưa có từ nào được đánh dấu yêu thích. Vào tab 📚 Từ vựng, bấm vào 1 từ rồi bấm ☆ để lưu lại nhé!</div>`;
+  }
+
+  panel.innerHTML = html;
+
+  panel.querySelectorAll('.vocab-card').forEach(c=>{
+    c.addEventListener('click', ()=>{
+      openVocabWordDetail(c.dataset.lvl, c.dataset.hanzi);
+    });
+  });
+  panel.querySelectorAll('.vocab-fav-btn').forEach(b=>{
+    b.addEventListener('click', (e)=>{
+      e.stopPropagation();
+      toggleFavorite(b.dataset.lvl, b.dataset.hanzi);
+      renderFavorites(panel);
+    });
+  });
+}
+
+// Mở đúng từ đó ở tab Từ vựng (dùng khi bấm từ trong danh sách Yêu thích)
+function openVocabWordDetail(level, hanzi){
+  let foundTopicIdx=-1, foundWordIdx=-1;
+  DATA[level].topics.forEach((t,ti)=>{
+    t.words.forEach((w,wi)=>{ if(w[0]===hanzi){ foundTopicIdx=ti; foundWordIdx=wi; } });
+  });
+  if(foundTopicIdx===-1) return;
+  curLevel = level;
+  curTopicIdx = foundTopicIdx;
+  curVocabTopicKey = level+"|"+foundTopicIdx;
+  curVocabIdx = foundWordIdx;
+  switchSection('vocab');
+}
+
+/* ============================================================
+   TIẾN ĐỘ — hôm nay đã học gì, 7 ngày qua đã học gì (để ôn tập)
+   ============================================================ */
+function formatTopicKey(key){
+  const [lvl, name] = key.split('|');
+  return `${LEVEL_LABEL[lvl]||lvl} - ${name}`;
+}
+
+function renderProgress(panel){
+  const log = STATE.activityLog || {};
+  const today = todayStr();
+  const todayData = log[today] || {topics:[], chars:[]};
+
+  const days = [];
+  for(let i=0;i<7;i++){
+    const d = new Date(); d.setDate(d.getDate()-i);
+    days.push(d.toISOString().slice(0,10));
+  }
+  const weekChars = new Set();
+  const weekTopics = new Set();
+  days.forEach(dstr=>{
+    const entry = log[dstr];
+    if(!entry) return;
+    (entry.chars||[]).forEach(c=>weekChars.add(c));
+    (entry.topics||[]).forEach(t=>weekTopics.add(t));
+  });
+
+  let html = `<div class="panel">
+    <h3 class="section-title">📊 Tiến độ học tập</h3>
+
+    <div class="progress-block">
+      <div class="progress-block-title">📅 Hôm nay</div>`;
+
+  if(todayData.chars.length===0 && todayData.topics.length===0){
+    html += `<div class="empty-note">Hôm nay chưa luyện tập gì — hãy bắt đầu một chủ đề hoặc luyện viết vài chữ nhé!</div>`;
+  }else{
+    if(todayData.chars.length){
+      html += `<div class="progress-block-sub">✍️ ${todayData.chars.length} chữ đã luyện viết:</div>
+        <div class="progress-chars">${todayData.chars.map(c=>`<span class="progress-char-chip">${c}</span>`).join('')}</div>`;
+    }
+    if(todayData.topics.length){
+      html += `<div class="progress-block-sub">📚 ${todayData.topics.length} chủ đề đã ôn:</div>
+        <ul class="progress-topic-list">${todayData.topics.map(t=>`<li>${formatTopicKey(t)}</li>`).join('')}</ul>`;
+    }
+  }
+  html += `</div>`;
+
+  html += `<div class="progress-block">
+    <div class="progress-block-title">🗓️ 7 ngày qua (gợi ý để ôn tập)</div>`;
+  if(weekChars.size===0 && weekTopics.size===0){
+    html += `<div class="empty-note">Chưa có dữ liệu trong 7 ngày qua.</div>`;
+  }else{
+    if(weekChars.size){
+      html += `<div class="progress-block-sub">✍️ ${weekChars.size} chữ đã luyện viết:</div>
+        <div class="progress-chars">${[...weekChars].map(c=>`<span class="progress-char-chip">${c}</span>`).join('')}</div>`;
+    }
+    if(weekTopics.size){
+      html += `<div class="progress-block-sub">📚 ${weekTopics.size} chủ đề đã ôn:</div>
+        <ul class="progress-topic-list">${[...weekTopics].map(t=>`<li>${formatTopicKey(t)}</li>`).join('')}</ul>`;
+    }
+  }
+  html += `</div>`;
+
+  // Tổng quan số chữ đã thuộc theo từng cấp
+  html += `<div class="progress-block">
+    <div class="progress-block-title">✅ Tổng số chữ đã thuộc theo cấp độ</div>
+    <div class="progress-mastery-row">`;
+  ['hsk1','hsk2','hsk3'].forEach(lvl=>{
+    const seen = new Set();
+    let total = 0, mastered = 0;
+    DATA[lvl].topics.forEach(t=>t.words.forEach(w=>{
+      for(const ch of w[0]){
+        if(/[\u4e00-\u9fff]/.test(ch) && WRITING_DATA[ch] && !seen.has(ch)){
+          seen.add(ch);
+          total++;
+          if(STATE.writingProgress[ch] && STATE.writingProgress[ch].mastered) mastered++;
+        }
+      }
+    }));
+    html += `<div class="progress-mastery-item"><b>${LEVEL_LABEL[lvl]}</b><span>${mastered} / ${total} chữ</span></div>`;
+  });
+  html += `</div></div>`;
+
+  html += `</div>`;
+  panel.innerHTML = html;
+}
+
+/* ============================================================
    INIT
    ============================================================ */
 document.getElementById('pinyinToggle').querySelector('.switch').classList.toggle('on', STATE.showPinyin);
 document.getElementById('meaningToggle').querySelector('.switch').classList.toggle('on', STATE.showMeaning);
+updateSpeedToggleLabel();
 const studentNameInput = document.getElementById('studentNameInput');
 studentNameInput.value = STATE.studentName || '';
 studentNameInput.addEventListener('input', function(){
