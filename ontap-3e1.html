@@ -1,0 +1,2409 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ôn Tập Cuối Học Kì I - Lớp 3E1 | Everest Schools</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;600;700;800;900&family=Quicksand:wght@600;700&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Nunito', sans-serif;
+      background: linear-gradient(135deg, #f0f7ff 0%, #fef9ec 50%, #f3f0ff 100%);
+      min-height: 100vh;
+    }
+    h1, h2, h3, .font-display {
+      font-family: 'Quicksand', 'Nunito', sans-serif;
+    }
+    @keyframes popIn {
+      0% { transform: scale(0.85); opacity: 0; }
+      70% { transform: scale(1.04); opacity: 1; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-5px); }
+    }
+    @keyframes pulseStar {
+      0%, 100% { transform: scale(1) rotate(0deg); }
+      50% { transform: scale(1.2) rotate(12deg); }
+    }
+    .animate-pop {
+      animation: popIn 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    .animate-float {
+      animation: floatSlow 3s ease-in-out infinite;
+    }
+    .animate-star {
+      animation: pulseStar 1.2s ease-in-out infinite;
+    }
+    /* Custom scrollbar for horizontal tab bar on mobile */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    .card-3d {
+      perspective: 1000px;
+    }
+    .card-inner {
+      transition: transform 0.55s;
+      transform-style: preserve-3d;
+    }
+    .card-flipped {
+      transform: rotateY(180deg);
+    }
+    .card-face {
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+    }
+    .card-back {
+      transform: rotateY(180deg);
+    }
+    .confetti-piece {
+      position: fixed;
+      width: 10px;
+      height: 10px;
+      z-index: 9999;
+      pointer-events: none;
+      border-radius: 3px;
+      animation: confettiFall 2.2s linear forwards;
+    }
+    @keyframes confettiFall {
+      0% { transform: translateY(-20px) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(100vh) rotate(720deg); opacity: 0; }
+    }
+  </style>
+</head>
+<body class="text-slate-800 antialiased selection:bg-amber-200 selection:text-blue-900">
+
+  <!-- Celebration Toast Notification -->
+  <div id="praise-toast" class="fixed top-4 right-4 z-50 hidden max-w-sm rounded-2xl bg-gradient-to-r from-amber-400 via-yellow-400 to-orange-400 p-1 shadow-2xl animate-pop">
+    <div class="flex items-center gap-3 rounded-xl bg-white px-4 py-3">
+      <div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-amber-100 text-2xl animate-star">
+        🌟
+      </div>
+      <div>
+        <p id="praise-title" class="text-base font-extrabold text-amber-600">Giỏi quá con ơi!</p>
+        <p id="praise-subtitle" class="text-sm font-semibold text-slate-600">+1 ngôi sao vàng lấp lánh!</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Top Header Banner with Everest Schools Emblem & Student Name Input -->
+  <header class="sticky top-0 z-40 border-b border-blue-100 bg-white/95 backdrop-blur-md shadow-sm">
+    <div class="mx-auto max-w-6xl px-4 py-3">
+      <div class="flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
+        <!-- School Branding -->
+        <div class="flex items-center gap-3">
+          <!-- Custom SVG Everest Schools Emblem (Blue & Gold Shield/Mountain Motif) -->
+          <div class="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-b from-blue-50 to-amber-50 p-1.5 shadow-inner border border-amber-200">
+            <svg viewBox="0 0 100 100" class="h-full w-full" aria-label="Everest Schools Emblem">
+              <!-- Laurel Wreath Left & Right -->
+              <path d="M22,78 C12,62 12,38 24,20" fill="none" stroke="#d99b26" stroke-width="3.5" stroke-linecap="round" stroke-dasharray="4 5"/>
+              <path d="M78,78 C88,62 88,38 76,20" fill="none" stroke="#d99b26" stroke-width="3.5" stroke-linecap="round" stroke-dasharray="4 5"/>
+              <!-- Top Star -->
+              <polygon points="50,6 53,14 61,14 55,19 57,27 50,22 43,27 45,19 39,14 47,14" fill="#d99b26"/>
+              <!-- Shield Outline -->
+              <path d="M26,26 L50,21 L74,26 L74,52 C74,69 50,83 50,83 C50,83 26,69 26,52 Z" fill="#ffffff" stroke="#1e40af" stroke-width="3.5"/>
+              <!-- Sun Rays -->
+              <path d="M31,32 L46,42 M38,27 L48,40 M69,32 L54,42 M62,27 L52,40 M50,25 L50,39" stroke="#eab308" stroke-width="3" stroke-linecap="round"/>
+              <!-- Mountain Peaks -->
+              <polygon points="29,57 41,41 51,55 61,44 71,57 65,68 50,78 35,68" fill="#1e3a8a"/>
+              <polygon points="41,41 46,48 41,49 37,47" fill="#ffffff"/>
+              <polygon points="61,44 65,50 60,51 57,48" fill="#ffffff"/>
+              <polygon points="50,35 58,52 50,49 43,53" fill="#1d4ed8"/>
+              <polygon points="50,35 54,43 50,42 47,44" fill="#ffffff"/>
+            </svg>
+          </div>
+          <div>
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="rounded-full bg-blue-900 px-2.5 py-0.5 text-xs font-extrabold tracking-wide text-amber-300 uppercase">Everest Schools</span>
+              <span class="rounded-full bg-amber-100 px-2.5 py-0.5 text-xs font-extrabold text-amber-800">Lớp 3E1 • Năm học 2026–2027</span>
+            </div>
+            <h1 class="mt-0.5 text-lg font-extrabold text-blue-950 sm:text-xl">
+              Ôn Tập Cuối Học Kì I Vui Nhộn
+            </h1>
+          </div>
+        </div>
+
+        <!-- Student Name Input & Total Stars -->
+        <div class="flex flex-wrap items-center gap-2.5">
+          <div class="flex items-center gap-2 rounded-2xl border-2 border-blue-200 bg-blue-50/70 px-3 py-1.5 focus-within:border-blue-500 focus-within:bg-white transition">
+            <span class="text-lg">🧑‍🎓</span>
+            <label for="student-name-input" class="text-xs font-bold text-blue-800 whitespace-nowrap">Tên con:</label>
+            <input
+              id="student-name-input"
+              type="text"
+              placeholder="Nhập tên con (VD: Minh Tuệ)"
+              class="w-36 sm:w-44 bg-transparent text-sm font-extrabold text-blue-950 placeholder-blue-400 focus:outline-none"
+            />
+          </div>
+          <div class="flex items-center gap-1.5 rounded-2xl bg-gradient-to-r from-amber-400 to-orange-400 px-3.5 py-2 text-white shadow-sm">
+            <span class="text-base">⭐</span>
+            <span class="text-xs font-bold uppercase tracking-wider">Tổng sao:</span>
+            <span id="global-stars" class="text-base font-black">0</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Greeting Sub-banner -->
+      <div id="welcome-greeting" class="mt-2.5 flex items-center justify-between rounded-xl bg-gradient-to-r from-blue-600 via-indigo-600 to-purple-600 px-4 py-2 text-white shadow-sm">
+        <p class="text-xs sm:text-sm font-bold">
+          👋 Chào mừng <span id="display-student-name" class="underline decoration-amber-300 decoration-2 font-black text-amber-200">bạn nhỏ lớp 3E1</span>! Con hãy chọn từng môn bên dưới để ôn tập nhé!
+        </p>
+        <span class="hidden sm:inline-block rounded-lg bg-white/20 px-2.5 py-0.5 text-xs font-bold">
+          Thi CKI: 16/12 – 22/12/2026
+        </span>
+      </div>
+
+      <!-- 5 Subject Navigation Tabs (Exact Order Requested) -->
+      <nav aria-label="Các môn ôn tập" class="mt-3 flex gap-2 overflow-x-auto no-scrollbar pb-1">
+        <button onclick="switchTab('tin')" id="tab-btn-tin" class="tab-btn flex shrink-0 items-center gap-2 rounded-2xl px-4 py-2.5 text-sm font-extrabold transition-all shadow-sm bg-blue-600 text-white ring-2 ring-blue-300">
+          <span class="text-lg">💻</span>
+          <span>1. Tin học</span>
+          <span id="badge-tin" class="rounded-full bg-white/25 px-2 py-0.5 text-xs">0/22</span>
+        </button>
+
+        <button onclick="switchTab('english')" id="tab-btn-english" class="tab-btn flex shrink-0 items-center gap-2 rounded-2xl px-4 py-2.5 text-sm font-extrabold transition-all bg-white text-slate-700 hover:bg-emerald-50 border border-slate-200">
+          <span class="text-lg">🇬🇧</span>
+          <span>2. English</span>
+          <span id="badge-english" class="rounded-full bg-emerald-100 text-emerald-800 px-2 py-0.5 text-xs">0/18</span>
+        </button>
+
+        <button onclick="switchTab('congnghe')" id="tab-btn-congnghe" class="tab-btn flex shrink-0 items-center gap-2 rounded-2xl px-4 py-2.5 text-sm font-extrabold transition-all bg-white text-slate-700 hover:bg-amber-50 border border-slate-200">
+          <span class="text-lg">💡</span>
+          <span>3. Công nghệ</span>
+          <span id="badge-congnghe" class="rounded-full bg-amber-100 text-amber-800 px-2 py-0.5 text-xs">0/13</span>
+        </button>
+
+        <button onclick="switchTab('toan')" id="tab-btn-toan" class="tab-btn flex shrink-0 items-center gap-2 rounded-2xl px-4 py-2.5 text-sm font-extrabold transition-all bg-white text-slate-700 hover:bg-rose-50 border border-slate-200">
+          <span class="text-lg">📐</span>
+          <span>4. Toán</span>
+          <span id="badge-toan" class="rounded-full bg-rose-100 text-rose-800 px-2 py-0.5 text-xs">0/12</span>
+        </button>
+
+        <button onclick="switchTab('tiengviet')" id="tab-btn-tiengviet" class="tab-btn flex shrink-0 items-center gap-2 rounded-2xl px-4 py-2.5 text-sm font-extrabold transition-all bg-white text-slate-700 hover:bg-purple-50 border border-slate-200">
+          <span class="text-lg">📚</span>
+          <span>5. Tiếng Việt</span>
+          <span id="badge-tiengviet" class="rounded-full bg-purple-100 text-purple-800 px-2 py-0.5 text-xs">0/12</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Content Area -->
+  <main class="mx-auto max-w-5xl px-4 py-6">
+
+    <!-- =================================================================== -->
+    <!-- TAB 1: TIN HỌC (INFORMATICS)                                        -->
+    <!-- =================================================================== -->
+    <section id="panel-tin" class="tab-panel space-y-6">
+      <!-- Subject Header Card -->
+      <div class="rounded-3xl bg-gradient-to-r from-blue-600 to-cyan-500 p-6 text-white shadow-lg">
+        <div class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+          <div>
+            <span class="inline-block rounded-full bg-white/20 px-3 py-1 text-xs font-extrabold uppercase tracking-wider">Đề cương Tin học Khối 3 • Everest</span>
+            <h2 class="mt-2 text-2xl font-black sm:text-3xl">💻 Môn Tin Học (Bài 1 – Bài 6)</h2>
+            <p class="mt-1 text-sm text-blue-100 font-semibold">Gồm 17 câu Trắc nghiệm có hình minh họa theo mẫu đề cương + 5 bài Tự luận tương tác.</p>
+          </div>
+          <div class="rounded-2xl bg-white/15 backdrop-blur-sm p-4 text-center border border-white/25 shrink-0">
+            <div class="text-xs font-bold uppercase text-blue-100">Tiến độ Tin học</div>
+            <div id="score-tin-top" class="text-2xl font-black">0 / 22 điểm</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Part C: 17 Multiple Choice Questions -->
+      <div class="space-y-4">
+        <div class="flex items-center gap-2">
+          <span class="flex h-8 w-8 items-center justify-center rounded-xl bg-blue-600 text-white font-black">C</span>
+          <h3 class="text-xl font-extrabold text-blue-950">Phần Trắc Nghiệm (17 Câu theo đề cương)</h3>
+        </div>
+        <div id="tin-mcq-container" class="space-y-5"></div>
+      </div>
+
+      <!-- Part D: 5 Interactive Essay/Visual Exercises from Study Guide -->
+      <div class="space-y-5 pt-4">
+        <div class="flex items-center gap-2">
+          <span class="flex h-8 w-8 items-center justify-center rounded-xl bg-indigo-600 text-white font-black">D</span>
+          <h3 class="text-xl font-extrabold text-indigo-950">Phần Tự Luận & Tương Tác Hình Ảnh (5 Bài)</h3>
+        </div>
+
+        <!-- Tự luận Câu 1: Bạn Ngọc vẽ chú thỏ -->
+        <div class="rounded-3xl border-2 border-indigo-100 bg-white p-5 sm:p-6 shadow-sm">
+          <div class="flex items-start gap-3">
+            <span class="rounded-xl bg-indigo-100 px-3 py-1 text-sm font-black text-indigo-700 shrink-0">Bài 1</span>
+            <div class="w-full">
+              <p class="font-bold text-slate-800 leading-relaxed">
+                Bạn Ngọc muốn vẽ được một chú thỏ. Hôm qua, Ngọc đã được mẹ cho xem đi xem lại một video dạy vẽ con thỏ và sáng nay bạn Ngọc đã mang hình chú thỏ bạn ấy tự vẽ tới lớp. Em hãy chọn đáp án đúng cho mỗi ý sau:
+              </p>
+              <div class="mt-4 grid gap-4 sm:grid-cols-3">
+                <div class="rounded-2xl bg-indigo-50/70 p-4 border border-indigo-100">
+                  <label class="block text-xs font-extrabold text-indigo-800 uppercase mb-1.5">1. Giác quan nào thu nhận thông tin?</label>
+                  <select id="tin-tl1-1" class="w-full rounded-xl border border-indigo-200 bg-white p-2.5 text-sm font-bold text-slate-700 focus:border-indigo-500 focus:outline-none">
+                    <option value="">-- Chọn câu trả lời --</option>
+                    <option value="correct">Mắt và tai (Thị giác và thính giác)</option>
+                    <option value="wrong1">Đôi tay và đôi chân</option>
+                    <option value="wrong2">Mũi và lưỡi</option>
+                  </select>
+                </div>
+                <div class="rounded-2xl bg-indigo-50/70 p-4 border border-indigo-100">
+                  <label class="block text-xs font-extrabold text-indigo-800 uppercase mb-1.5">2. Thông tin được xử lí ở đâu?</label>
+                  <select id="tin-tl1-2" class="w-full rounded-xl border border-indigo-200 bg-white p-2.5 text-sm font-bold text-slate-700 focus:border-indigo-500 focus:outline-none">
+                    <option value="">-- Chọn câu trả lời --</option>
+                    <option value="wrong1">Ở chiếc ti vi / điện thoại</option>
+                    <option value="correct">Ở bộ não của bạn Ngọc</option>
+                    <option value="wrong2">Ở tờ giấy vẽ</option>
+                  </select>
+                </div>
+                <div class="rounded-2xl bg-indigo-50/70 p-4 border border-indigo-100">
+                  <label class="block text-xs font-extrabold text-indigo-800 uppercase mb-1.5">3. Kết quả của việc xử lí thông tin?</label>
+                  <select id="tin-tl1-3" class="w-full rounded-xl border border-indigo-200 bg-white p-2.5 text-sm font-bold text-slate-700 focus:border-indigo-500 focus:outline-none">
+                    <option value="">-- Chọn câu trả lời --</option>
+                    <option value="wrong1">Bạn Ngọc đi ngủ sớm</option>
+                    <option value="wrong2">Mẹ mở lại video cho Ngọc xem</option>
+                    <option value="correct">Bạn Ngọc tự vẽ được hình chú thỏ</option>
+                  </select>
+                </div>
+              </div>
+              <div class="mt-4 flex flex-wrap items-center gap-3">
+                <button onclick="checkTinTL1()" class="rounded-xl bg-indigo-600 px-5 py-2.5 text-sm font-extrabold text-white shadow hover:bg-indigo-700 transition">
+                  Kiểm tra Bài 1 ✨
+                </button>
+              </div>
+              <div id="tin-tl1-feedback" class="mt-3 hidden rounded-2xl p-4 text-sm font-bold"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tự luận Câu 2: Sơ đồ bàn phím trực quan -->
+        <div class="rounded-3xl border-2 border-indigo-100 bg-white p-5 sm:p-6 shadow-sm">
+          <div class="flex items-start gap-3">
+            <span class="rounded-xl bg-indigo-100 px-3 py-1 text-sm font-black text-indigo-700 shrink-0">Bài 2</span>
+            <div class="w-full">
+              <p class="font-bold text-slate-800">
+                Quan sát khu vực chính của bàn phím dưới đây và chọn đúng tên 5 hàng phím theo thứ tự từ trên xuống dưới:
+              </p>
+
+              <!-- Custom Crisp Keyboard SVG matching the study guide -->
+              <div class="my-4 overflow-x-auto rounded-2xl border-2 border-slate-200 bg-slate-100 p-3">
+                <svg viewBox="0 0 740 245" class="mx-auto w-full max-w-2xl select-none">
+                  <!-- Row 1: Number Row (Highlighted Blue) -->
+                  <rect x="6" y="6" width="728" height="42" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="2.5"/>
+                  <text x="16" y="32" font-size="12" font-weight="800" fill="#1e40af">Hàng 1:</text>
+                  <g transform="translate(75, 11)">
+                    <rect x="0" y="0" width="42" height="32" rx="5" fill="#fff" stroke="#94a3b8"/><text x="15" y="21" font-size="13" font-weight="700">1</text>
+                    <rect x="46" y="0" width="42" height="32" rx="5" fill="#fff" stroke="#94a3b8"/><text x="61" y="21" font-size="13" font-weight="700">2</text>
+                    <rect x="92" y="0" width="42" height="32" rx="5" fill="#fff" stroke="#94a3b8"/><text x="107" y="21" font-size="13" font-weight="700">3</text>
+                    <rect x="138" y="0" width="42" height="32" rx="5" fill="#fff" stroke="#94a3b8"/><text x="153" y="21" font-size="13" font-weight="700">4</text>
+                    <rect x="184" y="0" width="42" height="32" rx="5" fill="#fff" stroke="#94a3b8"/><text x="199" y="21" font-size="13" font-weight="700">5</text>
+                    <rect x="230" y="0" width="42" height="32" rx="5" fill="#fff" stroke="#94a3b8"/><text x="245" y="21" font-size="13" font-weight="700">6</text>
+                    <rect x="276" y="0" width="42" height="32" rx="5" fill="#fff" stroke="#94a3b8"/><text x="291" y="21" font-size="13" font-weight="700">7</text>
+                    <rect x="322" y="0" width="42" height="32" rx="5" fill="#fff" stroke="#94a3b8"/><text x="337" y="21" font-size="13" font-weight="700">8</text>
+                    <rect x="368" y="0" width="42" height="32" rx="5" fill="#fff" stroke="#94a3b8"/><text x="383" y="21" font-size="13" font-weight="700">9</text>
+                    <rect x="414" y="0" width="42" height="32" rx="5" fill="#fff" stroke="#94a3b8"/><text x="429" y="21" font-size="13" font-weight="700">0</text>
+                    <rect x="460" y="0" width="42" height="32" rx="5" fill="#fff" stroke="#94a3b8"/><text x="477" y="21" font-size="13" font-weight="700">-</text>
+                    <rect x="506" y="0" width="42" height="32" rx="5" fill="#fff" stroke="#94a3b8"/><text x="522" y="21" font-size="13" font-weight="700">=</text>
+                    <rect x="552" y="0" width="95" height="32" rx="5" fill="#f1f5f9" stroke="#94a3b8"/><text x="568" y="20" font-size="11" font-weight="700">Backspace</text>
+                  </g>
+
+                  <!-- Row 2: Top Row (QWERTY) -->
+                  <rect x="6" y="53" width="728" height="42" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="2.5"/>
+                  <text x="16" y="79" font-size="12" font-weight="800" fill="#166534">Hàng 2:</text>
+                  <g transform="translate(75, 58)">
+                    <rect x="0" y="0" width="52" height="32" rx="5" fill="#f1f5f9" stroke="#94a3b8"/><text x="14" y="20" font-size="11" font-weight="700">Tab</text>
+                    <rect x="56" y="0" width="42" height="32" rx="5" fill="#fff" stroke="#94a3b8"/><text x="71" y="21" font-size="13" font-weight="800">Q</text>
+                    <rect x="102" y="0" width="42" height="32" rx="5" fill="#fff" stroke="#94a3b8"/><text x="116" y="21" font-size="13" font-weight="800">W</text>
+                    <rect x="148" y="0" width="42" height="32" rx="5" fill="#fff" stroke="#94a3b8"/><text x="164" y="21" font-size="13" font-weight="800">E</text>
+                    <rect x="194" y="0" width="42" height="32" rx="5" fill="#fff" stroke="#94a3b8"/><text x="210" y="21" font-size="13" font-weight="800">R</text>
+                    <rect x="240" y="0" width="42" height="32" rx="5" fill="#fff" stroke="#94a3b8"/><text x="256" y="21" font-size="13" font-weight="800">T</text>
+                    <rect x="286" y="0" width="42" height="32" rx="5" fill="#fff" stroke="#94a3b8"/><text x="302" y="21" font-size="13" font-weight="800">Y</text>
+                    <rect x="332" y="0" width="42" height="32" rx="5" fill="#fff" stroke="#94a3b8"/><text x="348" y="21" font-size="13" font-weight="800">U</text>
+                    <rect x="378" y="0" width="42" height="32" rx="5" fill="#fff" stroke="#94a3b8"/><text x="396" y="21" font-size="13" font-weight="800">I</text>
+                    <rect x="424" y="0" width="42" height="32" rx="5" fill="#fff" stroke="#94a3b8"/><text x="439" y="21" font-size="13" font-weight="800">O</text>
+                    <rect x="470" y="0" width="42" height="32" rx="5" fill="#fff" stroke="#94a3b8"/><text x="486" y="21" font-size="13" font-weight="800">P</text>
+                    <rect x="516" y="0" width="42" height="32" rx="5" fill="#fff" stroke="#94a3b8"/><text x="533" y="21" font-size="13" font-weight="700">[</text>
+                    <rect x="562" y="0" width="42" height="32" rx="5" fill="#fff" stroke="#94a3b8"/><text x="579" y="21" font-size="13" font-weight="700">]</text>
+                  </g>
+
+                  <!-- Row 3: Home Row (ASDFGHJKL) with Red bump indicators on F & J -->
+                  <rect x="6" y="100" width="728" height="42" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="2.5"/>
+                  <text x="16" y="126" font-size="12" font-weight="800" fill="#92400e">Hàng 3:</text>
+                  <g transform="translate(75, 105)">
+                    <rect x="0" y="0" width="64" height="32" rx="5" fill="#f1f5f9" stroke="#94a3b8"/><text x="8" y="20" font-size="10" font-weight="700">CapsLock</text>
+                    <rect x="68" y="0" width="42" height="32" rx="5" fill="#fff" stroke="#94a3b8"/><text x="84" y="21" font-size="13" font-weight="800">A</text>
+                    <rect x="114" y="0" width="42" height="32" rx="5" fill="#fff" stroke="#94a3b8"/><text x="130" y="21" font-size="13" font-weight="800">S</text>
+                    <rect x="160" y="0" width="42" height="32" rx="5" fill="#fff" stroke="#94a3b8"/><text x="176" y="21" font-size="13" font-weight="800">D</text>
+                    <!-- F key with red border & bump -->
+                    <rect x="206" y="0" width="42" height="32" rx="5" fill="#fee2e2" stroke="#dc2626" stroke-width="2"/><text x="222" y="20" font-size="13" font-weight="900" fill="#b91c1c">F</text>
+                    <line x1="220" y1="26" x2="234" y2="26" stroke="#dc2626" stroke-width="2.5"/>
+                    <rect x="252" y="0" width="42" height="32" rx="5" fill="#fff" stroke="#94a3b8"/><text x="268" y="21" font-size="13" font-weight="800">G</text>
+                    <rect x="298" y="0" width="42" height="32" rx="5" fill="#fff" stroke="#94a3b8"/><text x="314" y="21" font-size="13" font-weight="800">H</text>
+                    <!-- J key with red border & bump -->
+                    <rect x="344" y="0" width="42" height="32" rx="5" fill="#fee2e2" stroke="#dc2626" stroke-width="2"/><text x="361" y="20" font-size="13" font-weight="900" fill="#b91c1c">J</text>
+                    <line x1="358" y1="26" x2="372" y2="26" stroke="#dc2626" stroke-width="2.5"/>
+                    <rect x="390" y="0" width="42" height="32" rx="5" fill="#fff" stroke="#94a3b8"/><text x="406" y="21" font-size="13" font-weight="800">K</text>
+                    <rect x="436" y="0" width="42" height="32" rx="5" fill="#fff" stroke="#94a3b8"/><text x="452" y="21" font-size="13" font-weight="800">L</text>
+                    <rect x="482" y="0" width="42" height="32" rx="5" fill="#fff" stroke="#94a3b8"/><text x="500" y="21" font-size="13" font-weight="700">;</text>
+                    <rect x="528" y="0" width="76" height="32" rx="5" fill="#f1f5f9" stroke="#94a3b8"/><text x="550" y="20" font-size="11" font-weight="700">Enter</text>
+                  </g>
+
+                  <!-- Row 4: Bottom Row (ZXCVBNM) -->
+                  <rect x="6" y="147" width="728" height="42" rx="8" fill="#f3e8ff" stroke="#9333ea" stroke-width="2.5"/>
+                  <text x="16" y="173" font-size="12" font-weight="800" fill="#6b21a8">Hàng 4:</text>
+                  <g transform="translate(75, 152)">
+                    <rect x="0" y="0" width="80" height="32" rx="5" fill="#f1f5f9" stroke="#94a3b8"/><text x="26" y="20" font-size="11" font-weight="700">Shift</text>
+                    <rect x="84" y="0" width="42" height="32" rx="5" fill="#fff" stroke="#94a3b8"/><text x="100" y="21" font-size="13" font-weight="800">Z</text>
+                    <rect x="130" y="0" width="42" height="32" rx="5" fill="#fff" stroke="#94a3b8"/><text x="146" y="21" font-size="13" font-weight="800">X</text>
+                    <rect x="176" y="0" width="42" height="32" rx="5" fill="#fff" stroke="#94a3b8"/><text x="192" y="21" font-size="13" font-weight="800">C</text>
+                    <rect x="222" y="0" width="42" height="32" rx="5" fill="#fff" stroke="#94a3b8"/><text x="238" y="21" font-size="13" font-weight="800">V</text>
+                    <rect x="268" y="0" width="42" height="32" rx="5" fill="#fff" stroke="#94a3b8"/><text x="284" y="21" font-size="13" font-weight="800">B</text>
+                    <rect x="314" y="0" width="42" height="32" rx="5" fill="#fff" stroke="#94a3b8"/><text x="330" y="21" font-size="13" font-weight="800">N</text>
+                    <rect x="360" y="0" width="42" height="32" rx="5" fill="#fff" stroke="#94a3b8"/><text x="375" y="21" font-size="13" font-weight="800">M</text>
+                    <rect x="406" y="0" width="42" height="32" rx="5" fill="#fff" stroke="#94a3b8"/><text x="424" y="21" font-size="13" font-weight="700">,</text>
+                    <rect x="452" y="0" width="42" height="32" rx="5" fill="#fff" stroke="#94a3b8"/><text x="470" y="21" font-size="13" font-weight="700">.</text>
+                    <rect x="498" y="0" width="106" height="32" rx="5" fill="#f1f5f9" stroke="#94a3b8"/><text x="536" y="20" font-size="11" font-weight="700">Shift</text>
+                  </g>
+
+                  <!-- Row 5: Spacebar Row -->
+                  <rect x="6" y="194" width="728" height="42" rx="8" fill="#ffe4e6" stroke="#e11d48" stroke-width="2.5"/>
+                  <text x="16" y="220" font-size="12" font-weight="800" fill="#9f1239">Hàng 5:</text>
+                  <g transform="translate(75, 199)">
+                    <rect x="0" y="0" width="52" height="32" rx="5" fill="#f1f5f9" stroke="#94a3b8"/><text x="14" y="20" font-size="11" font-weight="700">Ctrl</text>
+                    <rect x="56" y="0" width="48" height="32" rx="5" fill="#f1f5f9" stroke="#94a3b8"/><text x="68" y="20" font-size="11" font-weight="700">Win</text>
+                    <rect x="108" y="0" width="48" height="32" rx="5" fill="#f1f5f9" stroke="#94a3b8"/><text x="122" y="20" font-size="11" font-weight="700">Alt</text>
+                    <rect x="160" y="0" width="280" height="32" rx="6" fill="#fff" stroke="#e11d48" stroke-width="2"/><text x="262" y="20" font-size="12" font-weight="800" fill="#be123c">Phím cách (Space)</text>
+                    <rect x="444" y="0" width="48" height="32" rx="5" fill="#f1f5f9" stroke="#94a3b8"/><text x="458" y="20" font-size="11" font-weight="700">Alt</text>
+                    <rect x="496" y="0" width="54" height="32" rx="5" fill="#f1f5f9" stroke="#94a3b8"/><text x="510" y="20" font-size="11" font-weight="700">Ctrl</text>
+                  </g>
+                </svg>
+              </div>
+
+              <div class="grid gap-3 sm:grid-cols-5">
+                <div class="rounded-xl bg-blue-50 p-2.5 border border-blue-200">
+                  <label class="block text-xs font-extrabold text-blue-800 mb-1">Hàng 1 (1, 2, 3...)</label>
+                  <select id="kb-row-1" class="w-full rounded-lg border border-blue-300 bg-white p-2 text-xs font-bold">
+                    <option value="">-- Chọn tên --</option>
+                    <option value="so">Hàng phím số</option>
+                    <option value="tren">Hàng phím trên</option>
+                    <option value="coso">Hàng phím cơ sở</option>
+                    <option value="duoi">Hàng phím dưới</option>
+                    <option value="cach">Hàng phím chứa phím cách</option>
+                  </select>
+                </div>
+                <div class="rounded-xl bg-green-50 p-2.5 border border-green-200">
+                  <label class="block text-xs font-extrabold text-green-800 mb-1">Hàng 2 (Q, W, E...)</label>
+                  <select id="kb-row-2" class="w-full rounded-lg border border-green-300 bg-white p-2 text-xs font-bold">
+                    <option value="">-- Chọn tên --</option>
+                    <option value="so">Hàng phím số</option>
+                    <option value="tren">Hàng phím trên</option>
+                    <option value="coso">Hàng phím cơ sở</option>
+                    <option value="duoi">Hàng phím dưới</option>
+                    <option value="cach">Hàng phím chứa phím cách</option>
+                  </select>
+                </div>
+                <div class="rounded-xl bg-amber-50 p-2.5 border border-amber-200">
+                  <label class="block text-xs font-extrabold text-amber-800 mb-1">Hàng 3 (A, S, D, F...)</label>
+                  <select id="kb-row-3" class="w-full rounded-lg border border-amber-300 bg-white p-2 text-xs font-bold">
+                    <option value="">-- Chọn tên --</option>
+                    <option value="so">Hàng phím số</option>
+                    <option value="tren">Hàng phím trên</option>
+                    <option value="coso">Hàng phím cơ sở</option>
+                    <option value="duoi">Hàng phím dưới</option>
+                    <option value="cach">Hàng phím chứa phím cách</option>
+                  </select>
+                </div>
+                <div class="rounded-xl bg-purple-50 p-2.5 border border-purple-200">
+                  <label class="block text-xs font-extrabold text-purple-800 mb-1">Hàng 4 (Z, X, C, V...)</label>
+                  <select id="kb-row-4" class="w-full rounded-lg border border-purple-300 bg-white p-2 text-xs font-bold">
+                    <option value="">-- Chọn tên --</option>
+                    <option value="so">Hàng phím số</option>
+                    <option value="tren">Hàng phím trên</option>
+                    <option value="coso">Hàng phím cơ sở</option>
+                    <option value="duoi">Hàng phím dưới</option>
+                    <option value="cach">Hàng phím chứa phím cách</option>
+                  </select>
+                </div>
+                <div class="rounded-xl bg-rose-50 p-2.5 border border-rose-200">
+                  <label class="block text-xs font-extrabold text-rose-800 mb-1">Hàng 5 (Spacebar)</label>
+                  <select id="kb-row-5" class="w-full rounded-lg border border-rose-300 bg-white p-2 text-xs font-bold">
+                    <option value="">-- Chọn tên --</option>
+                    <option value="so">Hàng phím số</option>
+                    <option value="tren">Hàng phím trên</option>
+                    <option value="coso">Hàng phím cơ sở</option>
+                    <option value="duoi">Hàng phím dưới</option>
+                    <option value="cach">Hàng phím chứa phím cách</option>
+                  </select>
+                </div>
+              </div>
+              <button onclick="checkTinTL2()" class="mt-4 rounded-xl bg-indigo-600 px-5 py-2.5 text-sm font-extrabold text-white shadow hover:bg-indigo-700 transition">
+                Kiểm tra Bài 2 ⌨️
+              </button>
+              <div id="tin-tl2-feedback" class="mt-3 hidden rounded-2xl p-4 text-sm font-bold"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tự luận Câu 3: Ghép thao tác chuột -->
+        <div class="rounded-3xl border-2 border-indigo-100 bg-white p-5 sm:p-6 shadow-sm">
+          <div class="flex items-start gap-3">
+            <span class="rounded-xl bg-indigo-100 px-3 py-1 text-sm font-black text-indigo-700 shrink-0">Bài 3</span>
+            <div class="w-full">
+              <p class="font-bold text-slate-800">Hãy ghép mỗi thao tác sử dụng chuột ở cột A với cách thực hiện tương ứng ở cột B:</p>
+              <div class="mt-4 space-y-3">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 rounded-2xl bg-slate-50 p-3 border border-slate-200">
+                  <span class="font-extrabold text-blue-900">1. Nháy chuột</span>
+                  <select id="mouse-1" class="sm:w-2/3 rounded-xl border border-slate-300 bg-white p-2 text-sm font-semibold">
+                    <option value="">-- Chọn cách thực hiện --</option>
+                    <option value="a">a. Nhấn nút chuột phải rồi thả ngón tay ra ngay.</option>
+                    <option value="b">b. Nhấn nhanh nút chuột trái hai lần rồi thả ngón tay ra ngay.</option>
+                    <option value="c">c. Đồng thời nhấn, giữ nút chuột trái và di chuyển chuột đến vị trí mới rồi thả ngón tay ra.</option>
+                    <option value="d">d. Nhấn nút chuột trái rồi thả ngón tay ra.</option>
+                  </select>
+                </div>
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 rounded-2xl bg-slate-50 p-3 border border-slate-200">
+                  <span class="font-extrabold text-blue-900">2. Nháy chuột phải</span>
+                  <select id="mouse-2" class="sm:w-2/3 rounded-xl border border-slate-300 bg-white p-2 text-sm font-semibold">
+                    <option value="">-- Chọn cách thực hiện --</option>
+                    <option value="a">a. Nhấn nút chuột phải rồi thả ngón tay ra ngay.</option>
+                    <option value="b">b. Nhấn nhanh nút chuột trái hai lần rồi thả ngón tay ra ngay.</option>
+                    <option value="c">c. Đồng thời nhấn, giữ nút chuột trái và di chuyển chuột đến vị trí mới rồi thả ngón tay ra.</option>
+                    <option value="d">d. Nhấn nút chuột trái rồi thả ngón tay ra.</option>
+                  </select>
+                </div>
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 rounded-2xl bg-slate-50 p-3 border border-slate-200">
+                  <span class="font-extrabold text-blue-900">3. Nháy đúp chuột</span>
+                  <select id="mouse-3" class="sm:w-2/3 rounded-xl border border-slate-300 bg-white p-2 text-sm font-semibold">
+                    <option value="">-- Chọn cách thực hiện --</option>
+                    <option value="a">a. Nhấn nút chuột phải rồi thả ngón tay ra ngay.</option>
+                    <option value="b">b. Nhấn nhanh nút chuột trái hai lần rồi thả ngón tay ra ngay.</option>
+                    <option value="c">c. Đồng thời nhấn, giữ nút chuột trái và di chuyển chuột đến vị trí mới rồi thả ngón tay ra.</option>
+                    <option value="d">d. Nhấn nút chuột trái rồi thả ngón tay ra.</option>
+                  </select>
+                </div>
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 rounded-2xl bg-slate-50 p-3 border border-slate-200">
+                  <span class="font-extrabold text-blue-900">4. Kéo thả chuột</span>
+                  <select id="mouse-4" class="sm:w-2/3 rounded-xl border border-slate-300 bg-white p-2 text-sm font-semibold">
+                    <option value="">-- Chọn cách thực hiện --</option>
+                    <option value="a">a. Nhấn nút chuột phải rồi thả ngón tay ra ngay.</option>
+                    <option value="b">b. Nhấn nhanh nút chuột trái hai lần rồi thả ngón tay ra ngay.</option>
+                    <option value="c">c. Đồng thời nhấn, giữ nút chuột trái và di chuyển chuột đến vị trí mới rồi thả ngón tay ra.</option>
+                    <option value="d">d. Nhấn nút chuột trái rồi thả ngón tay ra.</option>
+                  </select>
+                </div>
+              </div>
+              <button onclick="checkTinTL3()" class="mt-4 rounded-xl bg-indigo-600 px-5 py-2.5 text-sm font-extrabold text-white shadow hover:bg-indigo-700 transition">
+                Kiểm tra Bài 3 🖱️
+              </button>
+              <div id="tin-tl3-feedback" class="mt-3 hidden rounded-2xl p-4 text-sm font-bold"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tự luận Câu 4: Bảng đặc điểm 3 loại máy tính -->
+        <div class="rounded-3xl border-2 border-indigo-100 bg-white p-5 sm:p-6 shadow-sm">
+          <div class="flex items-start gap-3">
+            <span class="rounded-xl bg-indigo-100 px-3 py-1 text-sm font-black text-indigo-700 shrink-0">Bài 4</span>
+            <div class="w-full overflow-x-auto">
+              <p class="font-bold text-slate-800 mb-3">Chọn đúng loại máy tính tương ứng với từng đặc điểm trong bảng sau:</p>
+              <table class="w-full min-w-[520px] border-collapse rounded-2xl overflow-hidden text-sm">
+                <thead>
+                  <tr class="bg-blue-900 text-white">
+                    <th class="p-3 text-left font-extrabold">Đặc điểm</th>
+                    <th class="p-3 text-center font-extrabold">🖥️ Máy tính để bàn</th>
+                    <th class="p-3 text-center font-extrabold">💻 Máy tính xách tay</th>
+                    <th class="p-3 text-center font-extrabold">📱 Máy tính bảng</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-200 bg-slate-50">
+                  <tr>
+                    <td class="p-3 font-semibold">1. Có 4 thành phần cơ bản tách rời: Bàn phím, chuột, thân máy và màn hình.</td>
+                    <td class="p-3 text-center"><input type="radio" name="pc-row-1" value="desktop" class="h-5 w-5 accent-blue-600 cursor-pointer"></td>
+                    <td class="p-3 text-center"><input type="radio" name="pc-row-1" value="laptop" class="h-5 w-5 accent-blue-600 cursor-pointer"></td>
+                    <td class="p-3 text-center"><input type="radio" name="pc-row-1" value="tablet" class="h-5 w-5 accent-blue-600 cursor-pointer"></td>
+                  </tr>
+                  <tr class="bg-white">
+                    <td class="p-3 font-semibold">2. Có màn hình cảm ứng gắn liền với thân máy.</td>
+                    <td class="p-3 text-center"><input type="radio" name="pc-row-2" value="desktop" class="h-5 w-5 accent-blue-600 cursor-pointer"></td>
+                    <td class="p-3 text-center"><input type="radio" name="pc-row-2" value="laptop" class="h-5 w-5 accent-blue-600 cursor-pointer"></td>
+                    <td class="p-3 text-center"><input type="radio" name="pc-row-2" value="tablet" class="h-5 w-5 accent-blue-600 cursor-pointer"></td>
+                  </tr>
+                  <tr>
+                    <td class="p-3 font-semibold">3. Màn hình gắn với thân máy qua dây cáp/bản lề, có bàn phím và vùng cảm ứng chuột gắn liền với thân máy.</td>
+                    <td class="p-3 text-center"><input type="radio" name="pc-row-3" value="desktop" class="h-5 w-5 accent-blue-600 cursor-pointer"></td>
+                    <td class="p-3 text-center"><input type="radio" name="pc-row-3" value="laptop" class="h-5 w-5 accent-blue-600 cursor-pointer"></td>
+                    <td class="p-3 text-center"><input type="radio" name="pc-row-3" value="tablet" class="h-5 w-5 accent-blue-600 cursor-pointer"></td>
+                  </tr>
+                </tbody>
+              </table>
+              <button onclick="checkTinTL4()" class="mt-4 rounded-xl bg-indigo-600 px-5 py-2.5 text-sm font-extrabold text-white shadow hover:bg-indigo-700 transition">
+                Kiểm tra Bài 4 🖥️
+              </button>
+              <div id="tin-tl4-feedback" class="mt-3 hidden rounded-2xl p-4 text-sm font-bold"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tự luận Câu 5: Chức năng 4 thành phần máy tính -->
+        <div class="rounded-3xl border-2 border-indigo-100 bg-white p-5 sm:p-6 shadow-sm">
+          <div class="flex items-start gap-3">
+            <span class="rounded-xl bg-indigo-100 px-3 py-1 text-sm font-black text-indigo-700 shrink-0">Bài 5</span>
+            <div class="w-full">
+              <p class="font-bold text-slate-800 mb-3">Khi máy tính hoạt động, em hãy chọn đúng tên thành phần tương ứng với nhiệm vụ:</p>
+              <div class="grid gap-3 sm:grid-cols-2">
+                <div class="rounded-2xl bg-sky-50 p-3.5 border border-sky-200">
+                  <label class="block text-sm font-bold text-slate-700 mb-1.5">a. Thành phần nào giúp hiện ra hình ảnh?</label>
+                  <select id="comp-a" class="w-full rounded-xl border border-sky-300 bg-white p-2 text-sm font-bold">
+                    <option value="">-- Chọn thành phần --</option>
+                    <option value="manhinh">Màn hình</option>
+                    <option value="thanmay">Thân máy</option>
+                    <option value="banphim">Bàn phím</option>
+                    <option value="chuot">Chuột máy tính</option>
+                  </select>
+                </div>
+                <div class="rounded-2xl bg-sky-50 p-3.5 border border-sky-200">
+                  <label class="block text-sm font-bold text-slate-700 mb-1.5">b. Thành phần nào giúp xử lí thông tin?</label>
+                  <select id="comp-b" class="w-full rounded-xl border border-sky-300 bg-white p-2 text-sm font-bold">
+                    <option value="">-- Chọn thành phần --</option>
+                    <option value="manhinh">Màn hình</option>
+                    <option value="thanmay">Thân máy</option>
+                    <option value="banphim">Bàn phím</option>
+                    <option value="chuot">Chuột máy tính</option>
+                  </select>
+                </div>
+                <div class="rounded-2xl bg-sky-50 p-3.5 border border-sky-200">
+                  <label class="block text-sm font-bold text-slate-700 mb-1.5">c. Thành phần nào dùng để gõ chữ và số nhập vào máy tính?</label>
+                  <select id="comp-c" class="w-full rounded-xl border border-sky-300 bg-white p-2 text-sm font-bold">
+                    <option value="">-- Chọn thành phần --</option>
+                    <option value="manhinh">Màn hình</option>
+                    <option value="thanmay">Thân máy</option>
+                    <option value="banphim">Bàn phím</option>
+                    <option value="chuot">Chuột máy tính</option>
+                  </select>
+                </div>
+                <div class="rounded-2xl bg-sky-50 p-3.5 border border-sky-200">
+                  <label class="block text-sm font-bold text-slate-700 mb-1.5">d. Thành phần nào giúp điều khiển máy tính thuận tiện?</label>
+                  <select id="comp-d" class="w-full rounded-xl border border-sky-300 bg-white p-2 text-sm font-bold">
+                    <option value="">-- Chọn thành phần --</option>
+                    <option value="manhinh">Màn hình</option>
+                    <option value="thanmay">Thân máy</option>
+                    <option value="banphim">Bàn phím</option>
+                    <option value="chuot">Chuột máy tính</option>
+                  </select>
+                </div>
+              </div>
+              <button onclick="checkTinTL5()" class="mt-4 rounded-xl bg-indigo-600 px-5 py-2.5 text-sm font-extrabold text-white shadow hover:bg-indigo-700 transition">
+                Kiểm tra Bài 5 🧩
+              </button>
+              <div id="tin-tl5-feedback" class="mt-3 hidden rounded-2xl p-4 text-sm font-bold"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Subject Evaluation Card: Tin học -->
+      <div id="eval-tin" class="rounded-3xl border-2 border-blue-200 bg-white p-6 shadow-md"></div>
+    </section>
+
+
+    <!-- =================================================================== -->
+    <!-- TAB 2: ENGLISH (CLASS 3E1 - VOCABULARY & SENTENCE STRUCTURES)       -->
+    <!-- =================================================================== -->
+    <section id="panel-english" class="tab-panel hidden space-y-6">
+      <!-- Subject Header Card -->
+      <div class="rounded-3xl bg-gradient-to-r from-emerald-600 via-teal-600 to-cyan-600 p-6 text-white shadow-lg">
+        <div class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+          <div>
+            <span class="inline-block rounded-full bg-white/20 px-3 py-1 text-xs font-extrabold uppercase tracking-wider">Oxford Discover U4-6 & Global Success U7-10</span>
+            <h2 class="mt-2 text-2xl font-black sm:text-3xl">🇬🇧 English Revision – Class 3E1</h2>
+            <p class="mt-1 text-sm text-emerald-100 font-semibold">Luyện Từ vựng theo 5 chủ đề sinh động (có phát âm chuẩn 🔊) + Trắc nghiệm Cấu trúc câu & Ghép câu!</p>
+          </div>
+          <div class="rounded-2xl bg-white/15 backdrop-blur-sm p-4 text-center border border-white/25 shrink-0">
+            <div class="text-xs font-bold uppercase text-emerald-100">Tiến độ English</div>
+            <div id="score-english-top" class="text-2xl font-black">0 / 18 điểm</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- English Sub-mode Switcher -->
+      <div class="flex flex-wrap gap-2 rounded-2xl bg-white p-2 shadow-sm border border-emerald-100">
+        <button onclick="switchEngSub('vocab')" id="eng-sub-vocab" class="flex-1 rounded-xl bg-emerald-600 px-4 py-2.5 text-sm font-extrabold text-white shadow transition">
+          🎴 1. Ôn Từ Mới Theo Chủ Đề (Flashcards + Nghe)
+        </button>
+        <button onclick="switchEngSub('grammar')" id="eng-sub-grammar" class="flex-1 rounded-xl bg-emerald-50 px-4 py-2.5 text-sm font-extrabold text-emerald-800 hover:bg-emerald-100 transition">
+          ✍️ 2. Cấu Trúc Câu & Ngữ Pháp (Trắc nghiệm + Ghép câu)
+        </button>
+      </div>
+
+      <!-- SUB-VIEW 1: VOCABULARY EXPLORER -->
+      <div id="eng-view-vocab" class="space-y-5">
+        <!-- Topic Filter Pills -->
+        <div class="rounded-3xl bg-white p-4 shadow-sm border border-emerald-100">
+          <p class="text-xs font-extrabold uppercase tracking-wider text-emerald-700 mb-2.5">Chọn chủ đề từ vựng lớp 3E1 (Bấm vào thẻ để lật xem nghĩa & bấm loa 🔊 để nghe):</p>
+          <div id="eng-topic-pills" class="flex flex-wrap gap-2"></div>
+        </div>
+
+        <!-- Flashcards Grid -->
+        <div id="eng-flashcards-grid" class="grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-4"></div>
+      </div>
+
+      <!-- SUB-VIEW 2: GRAMMAR & SENTENCE STRUCTURES -->
+      <div id="eng-view-grammar" class="hidden space-y-6">
+        <!-- Quick Grammar Cheat Sheet Banner -->
+        <div class="rounded-3xl border-2 border-teal-200 bg-teal-50/70 p-5">
+          <h3 class="text-lg font-black text-teal-900 mb-3">📖 Bảng Ghi Nhớ Cấu Trúc Câu Trọng Tâm Lớp 3E1</h3>
+          <div class="grid gap-3 sm:grid-cols-2 lg:grid-cols-3 text-xs sm:text-sm">
+            <div class="rounded-2xl bg-white p-3.5 shadow-sm border border-teal-100">
+              <span class="font-extrabold text-teal-700">1. Nêu lí do với "because":</span>
+              <p class="mt-1 text-slate-700 font-semibold">• I like urban areas <b>because</b> there are many shopping malls.<br>• I prefer sneakers <b>because</b> they are light.</p>
+            </div>
+            <div class="rounded-2xl bg-white p-3.5 shadow-sm border border-teal-100">
+              <span class="font-extrabold text-teal-700">2. Đồng ý & Không đồng ý:</span>
+              <p class="mt-1 text-slate-700 font-semibold">• Đồng ý: <b>You're right.</b> / I agree.<br>• Không đồng ý: <b>I don't think so.</b></p>
+            </div>
+            <div class="rounded-2xl bg-white p-3.5 shadow-sm border border-teal-100">
+              <span class="font-extrabold text-teal-700">3. Thì Quá khứ tiếp diễn (Past Continuous):</span>
+              <p class="mt-1 text-slate-700 font-semibold">• I / He / She / It + <b>was / wasn't + V-ing</b><br>• We / You / They + <b>were / weren't + V-ing</b></p>
+            </div>
+            <div class="rounded-2xl bg-white p-3.5 shadow-sm border border-teal-100">
+              <span class="font-extrabold text-teal-700">4. Kết hợp QKTD + QKĐ với "when":</span>
+              <p class="mt-1 text-slate-700 font-semibold">• I <b>was walking</b> to school when I <b>saw</b> an orange butterfly.<br>• Mike <b>was reading</b> when he <b>fell</b> asleep.</p>
+            </div>
+            <div class="rounded-2xl bg-white p-3.5 shadow-sm border border-teal-100">
+              <span class="font-extrabold text-teal-700">5. Xin phép & Mệnh lệnh lớp học:</span>
+              <p class="mt-1 text-slate-700 font-semibold">• <b>May I</b> stand up / come in? → Yes, you can. / No, you can't.<br>• <b>Open / Close</b> your book, please.</p>
+            </div>
+            <div class="rounded-2xl bg-white p-3.5 shadow-sm border border-teal-100">
+              <span class="font-extrabold text-teal-700">6. Hỏi về đồ dùng học tập:</span>
+              <p class="mt-1 text-slate-700 font-semibold">• <b>Do you have</b> a pencil case?<br>→ Yes, I do. / No, I don't.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Interactive Word Scramble Sentence Builder (3 Challenges) -->
+        <div class="rounded-3xl border-2 border-emerald-200 bg-white p-5 sm:p-6 shadow-sm">
+          <h3 class="text-lg font-black text-emerald-950 mb-1">🧩 Trò chơi: Sắp xếp từ thành câu tiếng Anh chuẩn (3 Câu)</h3>
+          <p class="text-xs sm:text-sm font-semibold text-slate-500 mb-4">Bấm vào từng thẻ từ bên dưới để xếp thành câu hoàn chỉnh theo đúng ngữ pháp 3E1 nhé!</p>
+          <div id="eng-scramble-container" class="space-y-5"></div>
+        </div>
+
+        <!-- 15 English Multiple Choice Questions (Vocab + Grammar) -->
+        <div class="space-y-4">
+          <h3 class="text-lg font-black text-emerald-950">📝 Trắc nghiệm Từ vựng & Cấu trúc câu 3E1 (15 Câu)</h3>
+          <div id="english-mcq-container" class="space-y-5"></div>
+        </div>
+      </div>
+
+      <!-- Subject Evaluation Card: English -->
+      <div id="eval-english" class="rounded-3xl border-2 border-emerald-200 bg-white p-6 shadow-md"></div>
+    </section>
+
+
+    <!-- =================================================================== -->
+    <!-- TAB 3: CÔNG NGHỆ (TECHNOLOGY)                                      -->
+    <!-- =================================================================== -->
+    <section id="panel-congnghe" class="tab-panel hidden space-y-6">
+      <!-- Subject Header Card -->
+      <div class="rounded-3xl bg-gradient-to-r from-amber-500 via-orange-500 to-yellow-500 p-6 text-white shadow-lg">
+        <div class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+          <div>
+            <span class="inline-block rounded-full bg-white/25 px-3 py-1 text-xs font-extrabold uppercase tracking-wider">Đề cương Công nghệ Khối 3 • Everest</span>
+            <h2 class="mt-2 text-2xl font-black sm:text-3xl">💡 Môn Công Nghệ</h2>
+            <p class="mt-1 text-sm text-amber-50 font-semibold">3 Chủ đề trọng tâm: Sử dụng Đèn học • Sử dụng Quạt điện • Sử dụng Máy thu hình (Ti vi).</p>
+          </div>
+          <div class="rounded-2xl bg-white/20 backdrop-blur-sm p-4 text-center border border-white/30 shrink-0">
+            <div class="text-xs font-bold uppercase text-amber-100">Tiến độ Công nghệ</div>
+            <div id="score-congnghe-top" class="text-2xl font-black">0 / 13 điểm</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Interactive Study Lamp Parts Diagram (Matches PDF Page 1) -->
+      <div class="rounded-3xl border-2 border-amber-200 bg-white p-5 sm:p-6 shadow-sm">
+        <div class="flex items-center gap-2 mb-2">
+          <span class="rounded-xl bg-amber-100 px-3 py-1 text-sm font-black text-amber-800">Bài tập hình ảnh</span>
+          <h3 class="text-lg font-extrabold text-amber-950">Khám phá 6 bộ phận chính của Đèn học</h3>
+        </div>
+        <p class="text-sm font-semibold text-slate-600 mb-4">Quan sát hình vẽ chiếc đèn học được đánh số từ 1 đến 6 và chọn đúng tên cho từng bộ phận:</p>
+
+        <div class="grid gap-6 md:grid-cols-12 items-center">
+          <!-- Custom SVG Study Desk Lamp matching PDF Page 1 -->
+          <div class="md:col-span-5 flex justify-center rounded-2xl bg-gradient-to-b from-sky-50 to-amber-50 p-4 border border-amber-100">
+            <svg viewBox="0 0 260 300" class="w-56 h-64">
+              <!-- Power Cord (6) -->
+              <path d="M155,255 C195,255 215,240 225,255 C235,270 205,280 235,282" fill="none" stroke="#1e293b" stroke-width="4" stroke-linecap="round"/>
+              <rect x="233" y="275" width="14" height="14" rx="2" fill="#334155"/>
+              <line x1="247" y1="279" x2="254" y2="279" stroke="#94a3b8" stroke-width="2"/>
+              <line x1="247" y1="285" x2="254" y2="285" stroke="#94a3b8" stroke-width="2"/>
+
+              <!-- Lamp Base (1) -->
+              <ellipse cx="115" cy="262" rx="58" ry="18" fill="#2563eb"/>
+              <path d="M62,258 C65,232 165,232 168,258 Z" fill="#3b82f6"/>
+              <path d="M125,242 C145,242 162,248 166,258 L130,262 Z" fill="#f59e0b"/>
+
+              <!-- Switch Button (2) -->
+              <rect x="92" y="226" width="18" height="12" rx="3" fill="#cbd5e1" stroke="#475569" stroke-width="1.5"/>
+              <circle cx="101" cy="224" r="6" fill="#ef4444"/>
+
+              <!-- Flexible Neck / Body (5) -->
+              <path d="M132,238 C142,185 135,130 105,95" fill="none" stroke="#64748b" stroke-width="14" stroke-linecap="round"/>
+              <path d="M132,238 C142,185 135,130 105,95" fill="none" stroke="#94a3b8" stroke-width="10" stroke-linecap="round" stroke-dasharray="4 4"/>
+
+              <!-- Light Bulb (3) -->
+              <circle cx="62" cy="112" r="18" fill="#fef08a" stroke="#eab308" stroke-width="2"/>
+              <!-- Light Rays -->
+              <line x1="35" y1="130" x2="22" y2="145" stroke="#facc15" stroke-width="2.5" stroke-linecap="round"/>
+              <line x1="50" y1="140" x2="42" y2="158" stroke="#facc15" stroke-width="2.5" stroke-linecap="round"/>
+              <line x1="68" y1="138" x2="66" y2="156" stroke="#facc15" stroke-width="2.5" stroke-linecap="round"/>
+
+              <!-- Lamp Shade (4) -->
+              <path d="M112,82 L82,65 C60,62 38,85 42,118 L72,128 C82,110 96,95 112,82 Z" fill="#84cc16" stroke="#4d7c0f" stroke-width="2"/>
+              <ellipse cx="57" cy="123" rx="22" ry="10" transform="rotate(-25 57 123)" fill="#ecfccb" stroke="#65a30d" stroke-width="1.5"/>
+
+              <!-- Number Callouts 1..6 -->
+              <!-- 1: Đế đèn -->
+              <circle cx="165" cy="278" r="13" fill="#ea580c"/><text x="161" y="283" fill="#fff" font-size="13" font-weight="900">1</text>
+              <!-- 2: Công tắc -->
+              <circle cx="72" cy="212" r="13" fill="#ea580c"/><text x="68" y="217" fill="#fff" font-size="13" font-weight="900">2</text>
+              <!-- 3: Bóng đèn -->
+              <circle cx="24" cy="112" r="13" fill="#ea580c"/><text x="20" y="117" fill="#fff" font-size="13" font-weight="900">3</text>
+              <!-- 4: Chụp đèn -->
+              <circle cx="88" cy="44" r="13" fill="#ea580c"/><text x="84" y="49" fill="#fff" font-size="13" font-weight="900">4</text>
+              <!-- 5: Thân đèn -->
+              <circle cx="164" cy="155" r="13" fill="#ea580c"/><text x="160" y="160" fill="#fff" font-size="13" font-weight="900">5</text>
+              <!-- 6: Dây nguồn -->
+              <circle cx="205" cy="226" r="13" fill="#ea580c"/><text x="201" y="231" fill="#fff" font-size="13" font-weight="900">6</text>
+            </svg>
+          </div>
+
+          <!-- 6 Dropdown Selectors -->
+          <div class="md:col-span-7 grid gap-2.5 sm:grid-cols-2">
+            <div class="rounded-xl bg-orange-50 p-2.5 border border-orange-200">
+              <label class="block text-xs font-extrabold text-orange-900 mb-1">Số 1 (Giúp đèn đứng vững):</label>
+              <select id="lamp-1" class="w-full rounded-lg border border-orange-300 bg-white p-2 text-xs font-bold">
+                <option value="">-- Chọn bộ phận --</option>
+                <option value="deden">Đế đèn</option>
+                <option value="congtac">Công tắc</option>
+                <option value="bongden">Bóng đèn</option>
+                <option value="chupden">Chụp đèn</option>
+                <option value="thanden">Thân đèn</option>
+                <option value="daynguon">Dây nguồn</option>
+              </select>
+            </div>
+            <div class="rounded-xl bg-orange-50 p-2.5 border border-orange-200">
+              <label class="block text-xs font-extrabold text-orange-900 mb-1">Số 2 (Bật, tắt, chỉnh độ sáng):</label>
+              <select id="lamp-2" class="w-full rounded-lg border border-orange-300 bg-white p-2 text-xs font-bold">
+                <option value="">-- Chọn bộ phận --</option>
+                <option value="deden">Đế đèn</option>
+                <option value="congtac">Công tắc</option>
+                <option value="bongden">Bóng đèn</option>
+                <option value="chupden">Chụp đèn</option>
+                <option value="thanden">Thân đèn</option>
+                <option value="daynguon">Dây nguồn</option>
+              </select>
+            </div>
+            <div class="rounded-xl bg-orange-50 p-2.5 border border-orange-200">
+              <label class="block text-xs font-extrabold text-orange-900 mb-1">Số 3 (Phát ra ánh sáng):</label>
+              <select id="lamp-3" class="w-full rounded-lg border border-orange-300 bg-white p-2 text-xs font-bold">
+                <option value="">-- Chọn bộ phận --</option>
+                <option value="deden">Đế đèn</option>
+                <option value="congtac">Công tắc</option>
+                <option value="bongden">Bóng đèn</option>
+                <option value="chupden">Chụp đèn</option>
+                <option value="thanden">Thân đèn</option>
+                <option value="daynguon">Dây nguồn</option>
+              </select>
+            </div>
+            <div class="rounded-xl bg-orange-50 p-2.5 border border-orange-200">
+              <label class="block text-xs font-extrabold text-orange-900 mb-1">Số 4 (Bảo vệ bóng, chống chói):</label>
+              <select id="lamp-4" class="w-full rounded-lg border border-orange-300 bg-white p-2 text-xs font-bold">
+                <option value="">-- Chọn bộ phận --</option>
+                <option value="deden">Đế đèn</option>
+                <option value="congtac">Công tắc</option>
+                <option value="bongden">Bóng đèn</option>
+                <option value="chupden">Chụp đèn</option>
+                <option value="thanden">Thân đèn</option>
+                <option value="daynguon">Dây nguồn</option>
+              </select>
+            </div>
+            <div class="rounded-xl bg-orange-50 p-2.5 border border-orange-200">
+              <label class="block text-xs font-extrabold text-orange-900 mb-1">Số 5 (Giữ bóng, chỉnh hướng):</label>
+              <select id="lamp-5" class="w-full rounded-lg border border-orange-300 bg-white p-2 text-xs font-bold">
+                <option value="">-- Chọn bộ phận --</option>
+                <option value="deden">Đế đèn</option>
+                <option value="congtac">Công tắc</option>
+                <option value="bongden">Bóng đèn</option>
+                <option value="chupden">Chụp đèn</option>
+                <option value="thanden">Thân đèn</option>
+                <option value="daynguon">Dây nguồn</option>
+              </select>
+            </div>
+            <div class="rounded-xl bg-orange-50 p-2.5 border border-orange-200">
+              <label class="block text-xs font-extrabold text-orange-900 mb-1">Số 6 (Nối đèn với nguồn điện):</label>
+              <select id="lamp-6" class="w-full rounded-lg border border-orange-300 bg-white p-2 text-xs font-bold">
+                <option value="">-- Chọn bộ phận --</option>
+                <option value="deden">Đế đèn</option>
+                <option value="congtac">Công tắc</option>
+                <option value="bongden">Bóng đèn</option>
+                <option value="chupden">Chụp đèn</option>
+                <option value="thanden">Thân đèn</option>
+                <option value="daynguon">Dây nguồn</option>
+              </select>
+            </div>
+
+            <div class="sm:col-span-2 pt-2">
+              <button onclick="checkLampDiagram()" class="rounded-xl bg-amber-600 px-5 py-2.5 text-sm font-extrabold text-white shadow hover:bg-amber-700 transition">
+                Kiểm tra 6 bộ phận đèn học 💡
+              </button>
+              <div id="lamp-feedback" class="mt-3 hidden rounded-2xl p-4 text-sm font-bold"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 12 Technology Multiple Choice Questions -->
+      <div id="congnghe-mcq-container" class="space-y-5"></div>
+
+      <!-- Subject Evaluation Card: Công nghệ -->
+      <div id="eval-congnghe" class="rounded-3xl border-2 border-amber-200 bg-white p-6 shadow-md"></div>
+    </section>
+
+
+    <!-- =================================================================== -->
+    <!-- TAB 4: TOÁN (MATHEMATICS)                                           -->
+    <!-- =================================================================== -->
+    <section id="panel-toan" class="tab-panel hidden space-y-6">
+      <!-- Subject Header Card -->
+      <div class="rounded-3xl bg-gradient-to-r from-rose-600 via-pink-600 to-orange-500 p-6 text-white shadow-lg">
+        <div class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+          <div>
+            <span class="inline-block rounded-full bg-white/25 px-3 py-1 text-xs font-extrabold uppercase tracking-wider">Đề cương Toán Khối 3 • Thi ngày 17/12/2026</span>
+            <h2 class="mt-2 text-2xl font-black sm:text-3xl">📐 Môn Toán Lớp 3</h2>
+            <p class="mt-1 text-sm text-rose-100 font-semibold">Số học phạm vi 1000 • Phân số 1/2 đến 1/9 • Hình học (Ê-ke, Hình tròn, Khối hộp) • Đo lường & Toán lời văn 2 bước.</p>
+          </div>
+          <div class="rounded-2xl bg-white/20 backdrop-blur-sm p-4 text-center border border-white/30 shrink-0">
+            <div class="text-xs font-bold uppercase text-rose-100">Tiến độ Toán</div>
+            <div id="score-toan-top" class="text-2xl font-black">0 / 12 điểm</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 12 Math Multiple Choice Questions with SVG Diagrams -->
+      <div id="toan-mcq-container" class="space-y-5"></div>
+
+      <!-- Subject Evaluation Card: Toán -->
+      <div id="eval-toan" class="rounded-3xl border-2 border-rose-200 bg-white p-6 shadow-md"></div>
+    </section>
+
+
+    <!-- =================================================================== -->
+    <!-- TAB 5: TIẾNG VIỆT (VIETNAMESE)                                      -->
+    <!-- =================================================================== -->
+    <section id="panel-tiengviet" class="tab-panel hidden space-y-6">
+      <!-- Subject Header Card -->
+      <div class="rounded-3xl bg-gradient-to-r from-purple-600 via-violet-600 to-indigo-600 p-6 text-white shadow-lg">
+        <div class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+          <div>
+            <span class="inline-block rounded-full bg-white/25 px-3 py-1 text-xs font-extrabold uppercase tracking-wider">Đề cương Tiếng Việt Khối 3 • Thi ngày 17/12/2026</span>
+            <h2 class="mt-2 text-2xl font-black sm:text-3xl">📚 Môn Tiếng Việt</h2>
+            <p class="mt-1 text-sm text-purple-100 font-semibold">Từ loại (Sự vật, Hoạt động, Đặc điểm) • Mẫu câu • Kiểu câu • Biện pháp So sánh • Từ trái nghĩa & Dấu hai chấm.</p>
+          </div>
+          <div class="rounded-2xl bg-white/20 backdrop-blur-sm p-4 text-center border border-white/30 shrink-0">
+            <div class="text-xs font-bold uppercase text-purple-100">Tiến độ Tiếng Việt</div>
+            <div id="score-tiengviet-top" class="text-2xl font-black">0 / 12 điểm</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 12 Vietnamese Multiple Choice Questions -->
+      <div id="tiengviet-mcq-container" class="space-y-5"></div>
+
+      <!-- Subject Evaluation Card: Tiếng Việt -->
+      <div id="eval-tiengviet" class="rounded-3xl border-2 border-purple-200 bg-white p-6 shadow-md"></div>
+    </section>
+
+  </main>
+
+  <!-- Footer with Mandatory Attribution -->
+  <footer class="mt-12 border-t border-slate-200 bg-white py-8 text-center">
+    <div class="mx-auto max-w-4xl px-4">
+      <p class="text-sm font-bold text-slate-600">
+        Chúc các bạn học sinh lớp <span class="text-blue-700 font-extrabold">3E1 – Trường TH, THCS & THPT Everest</span> tự tin, bình tĩnh và đạt điểm 10 rực rỡ trong kì kiểm tra Cuối Học Kì I!
+      </p>
+      <div class="mt-3 inline-block rounded-full bg-gradient-to-r from-blue-900 via-indigo-900 to-blue-900 px-6 py-2 text-sm font-black tracking-wider text-amber-300 shadow">
+        - Created by Minh Tuệ -
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- JAVASCRIPT DATA & INTERACTIVE ENGINE                                  -->
+  <!-- ===================================================================== -->
+  <script>
+    // -------------------------------------------------------------------------
+    // 1. STATE MANAGEMENT & PERSONALIZATION
+    // -------------------------------------------------------------------------
+    const state = {
+      studentName: "",
+      activeTab: "tin",
+      scores: {
+        tin: {},       // questionKey -> boolean (true = correct)
+        english: {},
+        congnghe: {},
+        toan: {},
+        tiengviet: {}
+      },
+      totals: {
+        tin: 22,       // 17 MCQs + 5 Interactive Essays
+        english: 18,   // 3 Word Scrambles + 15 MCQs
+        congnghe: 13,  // 1 Lamp Diagram + 12 MCQs
+        toan: 12,      // 12 MCQs
+        tiengviet: 12  // 12 MCQs
+      }
+    };
+
+    const nameInput = document.getElementById("student-name-input");
+    const displayNameEl = document.getElementById("display-student-name");
+
+    function getStudentName() {
+      const val = nameInput.value.trim();
+      return val ? val : "bạn nhỏ 3E1";
+    }
+
+    nameInput.addEventListener("input", () => {
+      state.studentName = nameInput.value.trim();
+      displayNameEl.textContent = getStudentName();
+      renderAllEvaluations();
+    });
+
+    // Celebratory Toast & Confetti
+    let toastTimer = null;
+    function celebrateCorrect(customMsg) {
+      const name = getStudentName();
+      const praises = [
+        `Giỏi quá ${name} ơi! Chính xác rồi!`,
+        `Tuyệt vời ${name}! Con thông minh lắm!`,
+        `Xuất sắc luôn ${name} ơi! +1 ngôi sao nhé!`,
+        `Hoan hô ${name}! Trả lời chuẩn không cần chỉnh!`,
+        `Siêu đỉnh ${name} ơi! Tiếp tục phát huy nhé!`
+      ];
+      const msg = customMsg || praises[Math.floor(Math.random() * praises.length)];
+
+      const toast = document.getElementById("praise-toast");
+      document.getElementById("praise-title").textContent = msg;
+      document.getElementById("praise-subtitle").textContent = "Con đã nhận được 1 ngôi sao vàng lấp lánh ⭐";
+
+      toast.classList.remove("hidden");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add("hidden");
+      }, 3000);
+
+      spawnConfetti();
+    }
+
+    function spawnConfetti() {
+      const colors = ["#f59e0b", "#3b82f6", "#10b981", "#ec4899", "#8b5cf6"];
+      for (let i = 0; i < 24; i++) {
+        const div = document.createElement("div");
+        div.className = "confetti-piece";
+        div.style.left = Math.random() * 100 + "vw";
+        div.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+        div.style.animationDuration = (1.5 + Math.random() * 1.2) + "s";
+        document.body.appendChild(div);
+        setTimeout(() => div.remove(), 2600);
+      }
+    }
+
+    function recordAnswer(subject, qKey, isCorrect, silent = false) {
+      const prev = state.scores[subject][qKey];
+      state.scores[subject][qKey] = isCorrect;
+      if (isCorrect && prev !== true && !silent) {
+        celebrateCorrect();
+      }
+      updateScoreboards();
+    }
+
+    function updateScoreboards() {
+      let totalStars = 0;
+      const subjects = ["tin", "english", "congnghe", "toan", "tiengviet"];
+      subjects.forEach(subj => {
+        const correctCount = Object.values(state.scores[subj]).filter(Boolean).length;
+        const maxCount = state.totals[subj];
+        totalStars += correctCount;
+
+        const badge = document.getElementById(`badge-${subj}`);
+        if (badge) badge.textContent = `${correctCount}/${maxCount}`;
+
+        const topScore = document.getElementById(`score-${subj}-top`);
+        if (topScore) topScore.textContent = `${correctCount} / ${maxCount} điểm`;
+      });
+
+      document.getElementById("global-stars").textContent = totalStars;
+      renderAllEvaluations();
+    }
+
+    // -------------------------------------------------------------------------
+    // 2. TAB SWITCHING
+    // -------------------------------------------------------------------------
+    function switchTab(tabId) {
+      state.activeTab = tabId;
+      document.querySelectorAll(".tab-panel").forEach(p => p.classList.add("hidden"));
+      document.getElementById(`panel-${tabId}`).classList.remove("hidden");
+
+      const colorMap = {
+        tin: "bg-blue-600 text-white ring-2 ring-blue-300",
+        english: "bg-emerald-600 text-white ring-2 ring-emerald-300",
+        congnghe: "bg-amber-500 text-white ring-2 ring-amber-300",
+        toan: "bg-rose-600 text-white ring-2 ring-rose-300",
+        tiengviet: "bg-purple-600 text-white ring-2 ring-purple-300"
+      };
+
+      document.querySelectorAll(".tab-btn").forEach(btn => {
+        btn.className = "tab-btn flex shrink-0 items-center gap-2 rounded-2xl px-4 py-2.5 text-sm font-extrabold transition-all bg-white text-slate-700 hover:bg-slate-50 border border-slate-200";
+      });
+
+      const activeBtn = document.getElementById(`tab-btn-${tabId}`);
+      activeBtn.className = `tab-btn flex shrink-0 items-center gap-2 rounded-2xl px-4 py-2.5 text-sm font-extrabold transition-all shadow-sm ${colorMap[tabId]}`;
+    }
+
+    // -------------------------------------------------------------------------
+    // 3. CUSTOM SVG ILLUSTRATIONS FOR TIN HỌC & TOÁN
+    // -------------------------------------------------------------------------
+    const SVG_SOI_VA_SOC = `
+      <div class="my-3 overflow-hidden rounded-2xl border-2 border-emerald-200 bg-gradient-to-b from-sky-200 via-sky-100 to-green-200 p-3 max-w-lg mx-auto shadow-inner">
+        <svg viewBox="0 0 460 210" class="w-full h-auto">
+          <!-- Sky & Hills -->
+          <path d="M0,150 Q120,115 240,145 T460,135 L460,210 L0,210 Z" fill="#86efac"/>
+          <path d="M0,170 Q180,145 340,175 T460,165 L460,210 L0,210 Z" fill="#4ade80"/>
+          <!-- Title Banner "Sói và Sóc" -->
+          <rect x="24" y="18" width="165" height="44" rx="20" fill="#fef3c7" stroke="#d97706" stroke-width="2.5"/>
+          <text x="106" y="46" text-anchor="middle" font-size="21" font-weight="900" font-style="italic" fill="#78350f">Sói và Sóc</text>
+          <!-- Tree Branch on Right -->
+          <path d="M460,65 Q360,72 285,62" fill="none" stroke="#78350f" stroke-width="10" stroke-linecap="round"/>
+          <ellipse cx="305" cy="76" rx="12" ry="6" fill="#16a34a" transform="rotate(-20 305 76)"/>
+          <ellipse cx="330" cy="78" rx="12" ry="6" fill="#15803d" transform="rotate(15 330 78)"/>
+          <!-- Squirrel (Sóc) on Branch -->
+          <path d="M385,55 C415,15 445,25 430,60 C420,75 395,70 385,55 Z" fill="#ea580c"/>
+          <circle cx="372" cy="54" r="14" fill="#f97316"/>
+          <circle cx="358" cy="44" r="9" fill="#f97316"/>
+          <polygon points="355,36 358,26 363,36" fill="#ea580c"/>
+          <circle cx="355" cy="42" r="2" fill="#0f172a"/>
+          <!-- Wolf (Sói) on Ground Left -->
+          <ellipse cx="95" cy="162" rx="42" ry="22" fill="#64748b"/>
+          <circle cx="135" cy="138" r="18" fill="#64748b"/>
+          <polygon points="148,136 168,142 146,148" fill="#94a3b8"/>
+          <polygon points="126,122 130,106 138,122" fill="#475569"/>
+          <polygon points="138,122 144,108 148,124" fill="#475569"/>
+          <circle cx="141" cy="134" r="2.5" fill="#0f172a"/>
+          <rect x="65" y="175" width="9" height="25" rx="4" fill="#475569"/>
+          <rect x="115" y="175" width="9" height="25" rx="4" fill="#475569"/>
+          <!-- Story Text Box -->
+          <rect x="215" y="102" width="232" height="96" rx="12" fill="#ffffff" fill-opacity="0.94" stroke="#94a3b8" stroke-width="1.5"/>
+          <text x="226" y="121" font-size="11" font-weight="700" fill="#1e293b">Từ trên cây, Sóc nói vọng xuống:</text>
+          <text x="226" y="137" font-size="10.5" font-weight="600" fill="#334155">"Ông cảm thấy đau khổ vì ông</text>
+          <text x="226" y="152" font-size="10.5" font-weight="600" fill="#334155">không có trái tim nhân hậu...</text>
+          <text x="226" y="167" font-size="10.5" font-weight="600" fill="#334155">Chúng tôi lúc nào cũng vui vẻ vì</text>
+          <text x="226" y="182" font-size="10.5" font-weight="600" fill="#334155">tử tế với mọi người và được yêu mến."</text>
+        </svg>
+      </div>
+    `;
+
+    const SVG_DESKTOP_PARTS = `
+      <div class="my-3 overflow-x-auto rounded-2xl border-2 border-blue-200 bg-white p-3 max-w-2xl mx-auto">
+        <svg viewBox="0 0 600 230" class="w-full min-w-[460px] h-auto">
+          <!-- 1: Bàn là -->
+          <g transform="translate(10, 10)">
+            <rect width="135" height="98" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-dasharray="4 3"/>
+            <circle cx="18" cy="18" r="11" fill="#0284c7"/><text x="14" y="22" fill="#fff" font-size="12" font-weight="900">1</text>
+            <path d="M35,72 L105,72 L95,52 L52,52 Z" fill="#64748b"/>
+            <path d="M55,52 L55,38 L92,38 L98,52" fill="none" stroke="#1e293b" stroke-width="5"/>
+            <text x="67" y="90" text-anchor="middle" font-size="11" font-weight="700" fill="#475569">Bàn là</text>
+          </g>
+          <!-- 2: Bàn phím -->
+          <g transform="translate(155, 10)">
+            <rect width="135" height="98" rx="10" fill="#eff6ff" stroke="#93c5fd" stroke-dasharray="4 3"/>
+            <circle cx="18" cy="18" r="11" fill="#0284c7"/><text x="14" y="22" fill="#fff" font-size="12" font-weight="900">2</text>
+            <rect x="20" y="38" width="96" height="36" rx="5" fill="#1e293b"/>
+            <rect x="26" y="44" width="84" height="6" rx="2" fill="#94a3b8"/>
+            <rect x="26" y="53" width="84" height="6" rx="2" fill="#94a3b8"/>
+            <rect x="38" y="62" width="58" height="6" rx="2" fill="#cbd5e1"/>
+            <text x="67" y="90" text-anchor="middle" font-size="11" font-weight="800" fill="#1e40af">Bàn phím</text>
+          </g>
+          <!-- 3: Loa -->
+          <g transform="translate(300, 10)">
+            <rect width="135" height="98" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-dasharray="4 3"/>
+            <circle cx="18" cy="18" r="11" fill="#0284c7"/><text x="14" y="22" fill="#fff" font-size="12" font-weight="900">3</text>
+            <rect x="38" y="30" width="24" height="42" rx="5" fill="#334155"/><circle cx="50" cy="52" r="8" fill="#38bdf8"/>
+            <rect x="72" y="30" width="24" height="42" rx="5" fill="#334155"/><circle cx="84" cy="52" r="8" fill="#38bdf8"/>
+            <text x="67" y="90" text-anchor="middle" font-size="11" font-weight="700" fill="#475569">Loa</text>
+          </g>
+          <!-- 4: Chuột máy tính -->
+          <g transform="translate(445, 10)">
+            <rect width="145" height="98" rx="10" fill="#eff6ff" stroke="#93c5fd" stroke-dasharray="4 3"/>
+            <circle cx="18" cy="18" r="11" fill="#0284c7"/><text x="14" y="22" fill="#fff" font-size="12" font-weight="900">4</text>
+            <rect x="56" y="26" width="32" height="48" rx="15" fill="#1e293b"/>
+            <line x1="72" y1="26" x2="72" y2="45" stroke="#94a3b8" stroke-width="2"/>
+            <rect x="70" y="32" width="4" height="9" rx="2" fill="#38bdf8"/>
+            <text x="72" y="90" text-anchor="middle" font-size="11" font-weight="800" fill="#1e40af">Chuột máy tính</text>
+          </g>
+          <!-- 5: Thân máy -->
+          <g transform="translate(10, 120)">
+            <rect width="135" height="98" rx="10" fill="#eff6ff" stroke="#93c5fd" stroke-dasharray="4 3"/>
+            <circle cx="18" cy="18" r="11" fill="#0284c7"/><text x="14" y="22" fill="#fff" font-size="12" font-weight="900">5</text>
+            <rect x="48" y="20" width="38" height="56" rx="4" fill="#1e293b"/>
+            <circle cx="67" cy="55" r="5" fill="#22c55e"/>
+            <line x1="54" y1="30" x2="80" y2="30" stroke="#64748b" stroke-width="3"/>
+            <text x="67" y="90" text-anchor="middle" font-size="11" font-weight="800" fill="#1e40af">Thân máy</text>
+          </g>
+          <!-- 6: Quạt điện -->
+          <g transform="translate(155, 120)">
+            <rect width="135" height="98" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-dasharray="4 3"/>
+            <circle cx="18" cy="18" r="11" fill="#0284c7"/><text x="14" y="22" fill="#fff" font-size="12" font-weight="900">6</text>
+            <circle cx="67" cy="44" r="20" fill="#bae6fd" stroke="#0284c7" stroke-width="2.5"/>
+            <rect x="64" y="64" width="6" height="12" fill="#0284c7"/>
+            <ellipse cx="67" cy="76" rx="16" ry="4" fill="#0369a1"/>
+            <text x="67" y="90" text-anchor="middle" font-size="11" font-weight="700" fill="#475569">Quạt điện</text>
+          </g>
+          <!-- 7: Màn hình -->
+          <g transform="translate(300, 120)">
+            <rect width="135" height="98" rx="10" fill="#eff6ff" stroke="#93c5fd" stroke-dasharray="4 3"/>
+            <circle cx="18" cy="18" r="11" fill="#0284c7"/><text x="14" y="22" fill="#fff" font-size="12" font-weight="900">7</text>
+            <rect x="34" y="22" width="68" height="44" rx="4" fill="#1e293b"/>
+            <rect x="38" y="26" width="60" height="36" fill="#38bdf8"/>
+            <rect x="62" y="66" width="12" height="8" fill="#475569"/>
+            <rect x="52" y="74" width="32" height="4" rx="2" fill="#334155"/>
+            <text x="67" y="90" text-anchor="middle" font-size="11" font-weight="800" fill="#1e40af">Màn hình</text>
+          </g>
+          <!-- 8: Nồi cơm điện -->
+          <g transform="translate(445, 120)">
+            <rect width="145" height="98" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-dasharray="4 3"/>
+            <circle cx="18" cy="18" r="11" fill="#0284c7"/><text x="14" y="22" fill="#fff" font-size="12" font-weight="900">8</text>
+            <rect x="48" y="34" width="48" height="38" rx="12" fill="#e2e8f0" stroke="#94a3b8" stroke-width="2"/>
+            <circle cx="72" cy="54" r="6" fill="#f97316"/>
+            <text x="72" y="90" text-anchor="middle" font-size="11" font-weight="700" fill="#475569">Nồi cơm điện</text>
+          </g>
+        </svg>
+      </div>
+    `;
+
+    // -------------------------------------------------------------------------
+    // 4. QUESTION BANKS FOR ALL 5 SUBJECTS
+    // -------------------------------------------------------------------------
+    const TIN_MCQS = [
+      {
+        q: "Câu 1: Để khởi động một phần mềm bất kì trên màn hình nền, em di chuyển chuột tới biểu tượng phần mềm rồi sử dụng thao tác chuột nào sau đây?",
+        options: ["A. Kéo thả chuột", "B. Nháy chuột", "C. Nháy đúp chuột", "D. Nháy chuột phải"],
+        answer: 2,
+        explain: "Đáp án đúng là C (Nháy đúp chuột). Nhấn nhanh nút chuột trái 2 lần liên tiếp sẽ mở/khởi động phần mềm hoặc thư mục."
+      },
+      {
+        q: "Câu 2: Khi cầm chuột bằng tay phải, ngón tay trỏ đặt ở đâu?",
+        options: ["A. Nút trái", "B. Nút phải", "C. Nút cuộn", "D. Bên trái chuột"],
+        answer: 0,
+        explain: "Đáp án đúng là A (Nút trái). Khi cầm chuột bằng tay phải: ngón trỏ đặt lên nút trái, ngón giữa đặt lên nút phải."
+      },
+      {
+        q: "Câu 3: Tư thế ngồi đúng khi sử dụng máy tính sẽ giúp em tránh nguy cơ mắc những bệnh nào sau đây?",
+        options: ["A. Vẹo cột sống", "B. Đau tai", "C. Cận thị", "D. Đau chân"],
+        answer: 0,
+        altAnswer: 2,
+        explain: "Tư thế ngồi thẳng lưng, khoảng cách mắt hợp lí giúp tránh cả bệnh Vẹo cột sống (A) và Cận thị (C)! Trong đề cương, cả A và C đều là lợi ích của tư thế ngồi đúng."
+      },
+      {
+        q: "Câu 4: Em thực hiện thao tác nào sau đây để tắt máy tính đúng cách?",
+        options: [
+          "A. Nhấn, giữ nút nguồn trên thân máy tính.",
+          "B. Ngắt hoặc tắt nguồn điện của máy tính.",
+          "C. Thực hiện lệnh Shut down từ bảng chọn Start.",
+          "D. Thực hiện lệnh Restart từ bảng chọn Start."
+        ],
+        answer: 2,
+        explain: "Đáp án đúng là C. Chọn Start → Shut down giúp máy tính đóng hết chương trình an toàn trước khi tắt, tránh hỏng dữ liệu."
+      },
+      {
+        q: "Câu 5: Thông tin từ tiếng chuông báo thức, tiếng còi xe, tiếng nói chuyện là thông tin dạng nào?",
+        options: ["A. Dạng chữ", "B. Dạng âm thanh", "C. Dạng hình ảnh"],
+        answer: 1,
+        explain: "Đáp án đúng là B (Dạng âm thanh). Các âm thanh ta nghe được bằng tai thuộc thông tin dạng âm thanh."
+      },
+      {
+        q: "Câu 6: Theo em, trang truyện tranh 'Sói và Sóc' sau đây có những dạng thông tin nào?",
+        svg: SVG_SOI_VA_SOC,
+        options: [
+          "A. Dạng chữ và dạng âm thanh",
+          "B. Dạng chữ và dạng hình ảnh",
+          "C. Dạng chữ và các tranh ảnh",
+          "D. Dạng hình ảnh và dạng âm thanh"
+        ],
+        answer: 1,
+        explain: "Đáp án đúng là B (Dạng chữ và dạng hình ảnh). Trang truyện trên giấy có hình vẽ Sói, Sóc và phần lời thoại bằng chữ."
+      },
+      {
+        q: "Câu 7: Bộ phận nào của con người làm nhiệm vụ xử lí thông tin?",
+        options: ["A. Tay chân", "B. Đôi tai", "C. Bộ não", "D. Đôi mắt"],
+        answer: 2,
+        explain: "Đáp án đúng là C (Bộ não). Các giác quan (mắt, tai...) thu nhận thông tin, còn bộ não thực hiện xử lí thông tin và đưa ra quyết định."
+      },
+      {
+        q: "Câu 8: Trên hàng phím cơ sở có hai phím có gờ là phím nào?",
+        options: ["A. E và J", "B. G và H", "C. F và H", "D. F và J"],
+        answer: 3,
+        explain: "Đáp án đúng là D (F và J). Hai phím F và J có gờ nổi nhỏ để hai ngón trỏ dễ dàng nhận biết vị trí đặt tay chuẩn mà không cần nhìn bàn phím."
+      },
+      {
+        q: "Câu 9: Khi gõ phím bằng 10 ngón tay, em cần đặt các ngón tay đúng trên hàng phím nào sau đây?",
+        options: ["A. Hàng phím số", "B. Hàng phím trên", "C. Hàng phím cơ sở", "D. Hàng phím dưới"],
+        answer: 2,
+        explain: "Đáp án đúng là C (Hàng phím cơ sở). Tay trái đặt lên A, S, D, F; tay phải đặt lên J, K, L, ;."
+      },
+      {
+        q: "Câu 10: Để gõ phím chữ D trên hàng phím cơ sở, em cần sử dụng ngón tay nào để gõ phím?",
+        options: ["A. Ngón trỏ trái", "B. Ngón trỏ phải", "C. Ngón giữa trái", "D. Ngón giữa phải"],
+        answer: 2,
+        explain: "Đáp án đúng là C (Ngón giữa trái). Trên hàng phím cơ sở bên trái: A (ngón út), S (ngón áp út), D (ngón giữa trái), F (ngón trỏ trái)."
+      },
+      {
+        q: "Câu 11: Em hãy chọn một số đồ vật dưới đây để ghép thành một chiếc máy tính để bàn?",
+        svg: SVG_DESKTOP_PARTS,
+        options: ["A. 2, 3, 5, 7", "B. 2, 4, 6, 7", "C. 2, 4, 5, 7", "D. 4, 5, 6, 7"],
+        answer: 2,
+        explain: "Đáp án đúng là C (2, 4, 5, 7). Máy tính để bàn gồm 4 thành phần cơ bản: 2-Bàn phím, 4-Chuột máy tính, 5-Thân máy, 7-Màn hình."
+      },
+      {
+        q: "Câu 12: Trên Internet, thông tin nào sau đây phù hợp với lứa tuổi học sinh?",
+        options: [
+          "A. Thông tin mua, bán trực tuyến.",
+          "B. Phim hoạt hình thiếu nhi.",
+          "C. Phim, ảnh 18+.",
+          "D. Cảnh bạo lực của một số trò chơi trực tuyến."
+        ],
+        answer: 1,
+        explain: "Đáp án đúng là B (Phim hoạt hình thiếu nhi). Các nội dung lành mạnh, giáo dục và giải trí thiếu nhi phù hợp với học sinh lớp 3."
+      },
+      {
+        q: "Câu 13: Khi làm việc với máy tính, chỗ ngồi như thế nào là hợp lí?",
+        options: [
+          "A. Chỗ ngồi đủ ánh sáng, nguồn sáng chiếu thẳng vào màn hình hoặc vào mắt.",
+          "B. Chỗ ngồi đủ ánh sáng, nguồn sáng không chiếu thẳng vào màn hình hoặc vào mắt.",
+          "C. Chỗ ngồi không đủ ánh sáng, nguồn sáng không chiếu thẳng vào màn hình hoặc vào mắt.",
+          "D. Chỗ ngồi không đủ ánh sáng, nguồn sáng chiếu thẳng vào màn hình hoặc vào mắt."
+        ],
+        answer: 1,
+        explain: "Đáp án đúng là B. Chỗ ngồi cần đủ ánh sáng nhưng tránh ánh đèn hoặc ánh nắng chiếu thẳng vào màn hình hay mắt để không gây chói và hại mắt."
+      },
+      {
+        q: "Câu 14: Nhấn nhanh nút chuột trái hai lần rồi thả ngón tay ra ngay được gọi là gì?",
+        options: ["A. Nháy chuột", "B. Nháy đúp chuột", "C. Nháy chuột phải", "D. Di chuyển chuột"],
+        answer: 1,
+        explain: "Đáp án đúng là B (Nháy đúp chuột). 'Đúp' có nghĩa là hai lần liên tiếp."
+      },
+      {
+        q: "Câu 15: Trong các phát biểu sau, phát biểu nào sau đây KHÔNG đúng về quy tắc an toàn về điện khi sử dụng máy tính?",
+        options: [
+          "A. Không dùng vật kim loại như kéo, dao nhọn cắm vào ổ điện.",
+          "B. Không chạm tay vào vật có điện như chân phích cắm, chỗ hở của dây điện.",
+          "C. Không để đồ uống gần bàn phím hay trên thân máy tính để tránh vô tình bị đổ nước sẽ gây chập điện và cháy nổ.",
+          "D. Không để điện thoại thông minh gần sát các máy tính khác vì chênh lệch nguồn điện giữa các máy tính có thể gây ra cháy nổ."
+        ],
+        answer: 3,
+        explain: "Đáp án đúng là D (Phát biểu này sai). Để điện thoại thông minh gần máy tính không gây cháy nổ do chênh lệch nguồn điện; các ý A, B, C đều là quy tắc an toàn điện đúng."
+      },
+      {
+        q: "Câu 16: Chọn phát biểu đúng?",
+        options: [
+          "A. Máy tính để bàn có 4 thành phần cơ bản gắn liền với nhau.",
+          "B. Máy tính xách tay có bàn phím, chuột cùng gắn trên thân máy, còn màn hình đóng, mở được.",
+          "C. Máy tính bảng có 4 thành phần rời nhau.",
+          "D. Điện thoại thông minh giống máy tính bảng nhưng kích thước lớn hơn."
+        ],
+        answer: 1,
+        explain: "Đáp án đúng là B. Máy tính xách tay (laptop) có thiết kế gọn nhẹ với bàn phím và vùng cảm ứng chuột gắn liền thân máy, màn hình gập mở được."
+      },
+      {
+        q: "Câu 17: Khi làm việc với máy tính, khoảng cách từ mắt em đến màn hình là bao nhiêu cm?",
+        options: ["A. 50 cm đến 80 cm", "B. 20 cm đến 50 cm", "C. 60 cm đến 90 cm", "D. 30 cm đến 60 cm"],
+        answer: 0,
+        explain: "Đáp án đúng là A (50 cm đến 80 cm). Giữ khoảng cách này giúp bảo vệ thị lực và tránh mỏi mắt."
+      }
+    ];
+
+    // English Vocabulary Topics (From 3E1 Speaking & Listening-Reading-Writing Study Guides)
+    const ENG_TOPICS = [
+      {
+        id: "places",
+        label: "🏙️ Places (Unit 4)",
+        words: [
+          { en: "country", vi: "đất nước / vùng quê", emoji: "🏞️" },
+          { en: "suburb", vi: "vùng ngoại ô", emoji: "🏡" },
+          { en: "rural area", vi: "khu vực nông thôn", emoji: "🌾" },
+          { en: "urban area", vi: "khu vực đô thị / thành phố", emoji: "🏙️" },
+          { en: "shopping mall", vi: "trung tâm thương mại", emoji: "🛍️" },
+          { en: "university", vi: "trường đại học", emoji: "🎓" },
+          { en: "hospital", vi: "bệnh viện", emoji: "🏥" },
+          { en: "factory", vi: "nhà máy / xí nghiệp", emoji: "🏭" },
+          { en: "clinic", vi: "phòng khám", emoji: "🩺" },
+          { en: "zoo", vi: "sở thú / vườn bách thú", emoji: "🦁" }
+        ]
+      },
+      {
+        id: "insects",
+        label: "🐞 Insects & Nature (Unit 5)",
+        words: [
+          { en: "ladybug", vi: "bọ rùa", emoji: "🐞" },
+          { en: "cricket", vi: "con dế", emoji: "🦗" },
+          { en: "grasshopper", vi: "châu chấu", emoji: "🦗" },
+          { en: "beetle", vi: "bọ cánh cứng", emoji: "🪲" },
+          { en: "katydid", vi: "muỗm / cào cào lá", emoji: "🌿" },
+          { en: "bee", vi: "con ong", emoji: "🐝" },
+          { en: "butterfly", vi: "con bướm", emoji: "🦋" },
+          { en: "thicket", vi: "bụi cây rậm", emoji: "🌳" },
+          { en: "kangaroo", vi: "chuột túi", emoji: "🦘" },
+          { en: "robin", vi: "chim cổ đỏ", emoji: "🐦" },
+          { en: "angelfish", vi: "cá thần tiên", emoji: "🐠" },
+          { en: "shooting stars", vi: "sao băng", emoji: "🌠" },
+          { en: "snowflakes", vi: "bông tuyết", emoji: "❄️" },
+          { en: "raisin", vi: "nho khô", emoji: "🍇" }
+        ]
+      },
+      {
+        id: "language",
+        label: "🔤 Language Words (Unit 6)",
+        words: [
+          { en: "sentence", vi: "câu văn", emoji: "📝" },
+          { en: "rhyming words", vi: "từ vần điệu với nhau", emoji: "🎶" },
+          { en: "verb", vi: "động từ (từ chỉ hành động)", emoji: "🏃" },
+          { en: "noun", vi: "danh từ (từ chỉ sự vật)", emoji: "🍎" },
+          { en: "adjective", vi: "tính từ (từ chỉ đặc điểm)", emoji: "🌈" },
+          { en: "syllable", vi: "âm tiết", emoji: "🗣️" },
+          { en: "letter", vi: "chữ cái", emoji: "🔤" }
+        ]
+      },
+      {
+        id: "school",
+        label: "🎒 School & Actions (U7-8)",
+        words: [
+          { en: "come in", vi: "mời vào / đi vào", emoji: "🚪" },
+          { en: "go out", vi: "đi ra ngoài", emoji: "🚶" },
+          { en: "stand up", vi: "đứng lên", emoji: "🧍" },
+          { en: "sit down", vi: "ngồi xuống", emoji: "🪑" },
+          { en: "open your book", vi: "mở sách ra", emoji: "📖" },
+          { en: "close your book", vi: "gập sách lại", emoji: "📕" },
+          { en: "pencil case", vi: "hộp bút", emoji: "🖍️" },
+          { en: "eraser", vi: "cục tẩy", emoji: "🧼" },
+          { en: "notebook", vi: "quyển vở", emoji: "📓" },
+          { en: "ruler", vi: "cái thước kẻ", emoji: "📏" },
+          { en: "school bag", vi: "cặp sách", emoji: "🎒" },
+          { en: "calculator", vi: "máy tính bỏ túi", emoji: "🧮" },
+          { en: "dictionary", vi: "từ điển", emoji: "📚" },
+          { en: "scissors", vi: "cái kéo", emoji: "✂️" },
+          { en: "stapler", vi: "cái dập ghim", emoji: "📎" },
+          { en: "laptop", vi: "máy tính xách tay", emoji: "💻" }
+        ]
+      },
+      {
+        id: "clothes_break",
+        label: "👕 Clothes & Break Time (U9-10)",
+        words: [
+          { en: "baseball cap", vi: "mũ lưỡi trai", emoji: "🧢" },
+          { en: "coat", vi: "áo khoác", emoji: "🧥" },
+          { en: "handbag", vi: "túi xách tay", emoji: "👜" },
+          { en: "shorts", vi: "quần soóc / quần đùi", emoji: "🩳" },
+          { en: "sneakers", vi: "giày thể thao", emoji: "👟" },
+          { en: "swimsuit", vi: "đồ bơi", emoji: "🩱" },
+          { en: "clean / dirty", vi: "sạch sẽ / bẩn", emoji: "✨" },
+          { en: "heavy / light", vi: "nặng / nhẹ", emoji: "⚖️" },
+          { en: "thick / thin", vi: "dày / mỏng", emoji: "📘" },
+          { en: "break time", vi: "giờ ra chơi", emoji: "⏰" },
+          { en: "chat with friends", vi: "trò chuyện với bạn bè", emoji: "💬" },
+          { en: "play badminton", vi: "chơi cầu lông", emoji: "🏸" },
+          { en: "play chess", vi: "chơi cờ vua", emoji: "♟️" },
+          { en: "play table tennis", vi: "chơi bóng bàn", emoji: "🏓" },
+          { en: "do word puzzle", vi: "giải ô chữ", emoji: "🧩" }
+        ]
+      }
+    ];
+
+    const ENG_SCRAMBLES = [
+      {
+        id: "scr-1",
+        prompt: "Xếp câu kết hợp Quá khứ tiếp diễn & Quá khứ đơn (Sáng nay tớ đang đi bộ tới trường thì nhìn thấy một chú bướm màu cam):",
+        words: ["I", "was walking", "to school", "when", "I saw", "an orange butterfly."],
+        explain: "Chuẩn xác! Cấu trúc: I + was walking (hành động đang xảy ra) + when + I saw (hành động xen vào)."
+      },
+      {
+        id: "scr-2",
+        prompt: "Xếp câu xin phép cô giáo đứng lên (Thưa cô, em có thể đứng lên được không ạ?):",
+        words: ["May", "I", "stand", "up,", "please?"],
+        explain: "Tuyệt vời! Cấu trúc xin phép lịch sự: 'May I + động từ nguyên thể + please?'"
+      },
+      {
+        id: "scr-3",
+        prompt: "Xếp câu nêu sở thích kèm lí do với 'because' (Tớ thích vùng đô thị vì có nhiều trung tâm thương mại):",
+        words: ["I like", "urban areas", "because", "there are", "many shopping malls."],
+        explain: "Quá giỏi! Sau 'because' ta dùng một mệnh đề hoàn chỉnh nêu lí do."
+      }
+    ];
+
+    const ENGLISH_MCQS = [
+      {
+        q: "1. Where can doctors and nurses help sick people? (Nơi nào bác sĩ và y tá giúp đỡ người bệnh?)",
+        options: ["A. factory", "B. hospital", "C. shopping mall", "D. zoo"],
+        answer: 1,
+        explain: "Đáp án đúng là B (hospital = bệnh viện). Factory là nhà máy, shopping mall là trung tâm thương mại, zoo là sở thú."
+      },
+      {
+        q: "2. Which insect is red with black spots? (Loài côn trùng nào màu đỏ có các chấm đen?)",
+        options: ["A. ladybug", "B. grasshopper", "C. cricket", "D. bee"],
+        answer: 0,
+        explain: "Đáp án đúng là A (ladybug = bọ rùa). Grasshopper là châu chấu, cricket là con dế, bee là con ong."
+      },
+      {
+        q: "3. Which word is a VERB (động từ chỉ hành động)?",
+        options: ["A. butterfly", "B. heavy", "C. jump", "D. pencil"],
+        answer: 2,
+        explain: "Đáp án đúng là C (jump = nhảy - động từ). Butterfly và pencil là danh từ (noun), heavy là tính từ (adjective)."
+      },
+      {
+        q: "4. 'Cat' and 'hat' are __________. (Cat và hat là hai từ gì?)",
+        options: ["A. rhyming words", "B. sentences", "C. syllables", "D. verbs"],
+        answer: 0,
+        explain: "Đáp án đúng là A (rhyming words = các từ vần điệu với nhau). Cat và hat cùng kết thúc bằng vần /-æt/."
+      },
+      {
+        q: "5. Choose the correct verb: I _______ running in the park yesterday afternoon.",
+        options: ["A. were", "B. was", "C. are", "D. am"],
+        answer: 1,
+        explain: "Đáp án đúng là B (was). Trong thì Quá khứ tiếp diễn, chủ ngữ 'I' đi với 'was' (I was running)."
+      },
+      {
+        q: "6. They _______ sitting at a table when the teacher came in.",
+        options: ["A. was", "B. wasn't", "C. were", "D. is"],
+        answer: 2,
+        explain: "Đáp án đúng là C (were). Chủ ngữ số nhiều 'They / We' đi với 'were' hoặc 'weren't'."
+      },
+      {
+        q: "7. Mike was reading a book when he _______ asleep.",
+        options: ["A. fall", "B. falling", "C. fell", "D. falls"],
+        answer: 2,
+        explain: "Đáp án đúng là C (fell). Hành động xen vào sau 'when' chia ở thì Quá khứ đơn: fall → fell (ngủ thiếp đi)."
+      },
+      {
+        q: "8. Student: '_______ I go out, please?' – Teacher: 'Yes, you can.'",
+        options: ["A. Do", "B. May", "C. Am", "D. Are"],
+        answer: 1,
+        explain: "Đáp án đúng là B (May). Cấu trúc xin phép: 'May I go out, please?' → Trả lời: 'Yes, you can.' hoặc 'No, you can't.'"
+      },
+      {
+        q: "9. Teacher: '_______ your book, please. Let's read Unit 8!'",
+        options: ["A. Open", "B. Stand", "C. Sit", "D. Speak"],
+        answer: 0,
+        explain: "Đáp án đúng là A (Open). 'Open your book, please' nghĩa là 'Hãy mở sách của em ra nhé'."
+      },
+      {
+        q: "10. A: 'Do you have a ruler?' – B: '_______'",
+        options: ["A. Yes, I am.", "B. No, I can't.", "C. Yes, I do.", "D. Yes, you can."],
+        answer: 2,
+        explain: "Đáp án đúng là C (Yes, I do.). Câu hỏi bắt đầu bằng 'Do you have...?' thì trả lời 'Yes, I do.' hoặc 'No, I don't.'"
+      },
+      {
+        q: "11. Which school object do we use to cut paper? (Đồ dùng nào dùng để cắt giấy?)",
+        options: ["A. stapler", "B. eraser", "C. scissors", "D. folder"],
+        answer: 2,
+        explain: "Đáp án đúng là C (scissors = cái kéo). Stapler là dập ghim, eraser là cục tẩy, folder là bìa kẹp tài liệu."
+      },
+      {
+        q: "12. What do you wear on your feet when you play football or run?",
+        options: ["A. baseball cap", "B. sneakers", "C. handbag", "D. coat"],
+        answer: 1,
+        explain: "Đáp án đúng là B (sneakers = giày thể thao). Baseball cap là mũ lưỡi trai, handbag là túi xách, coat là áo khoác."
+      },
+      {
+        q: "13. What is the opposite of 'heavy' (nặng)?",
+        options: ["A. thick", "B. dirty", "C. light", "D. thin"],
+        answer: 2,
+        explain: "Đáp án đúng là C (light = nhẹ). Heavy (nặng) trái nghĩa với light (nhẹ); thick (dày) trái nghĩa với thin (mỏng)."
+      },
+      {
+        q: "14. What do you do at break time? – 'I _______ with my friends.'",
+        options: ["A. play badminton", "B. chat", "C. do word puzzle", "D. close"],
+        answer: 1,
+        explain: "Đáp án đúng là B (chat). Cụm từ trong Unit 10: 'chat with friends' (trò chuyện với bạn bè)."
+      },
+      {
+        q: "15. A: 'I think urban areas are very exciting.' – B: '_______ There are lots of fun places!'",
+        options: ["A. You're right.", "B. No, I don't.", "C. Close your book.", "D. I wasn't running."],
+        answer: 0,
+        explain: "Đáp án đúng là A (You're right. = Bạn nói đúng đấy). Đây là mẫu câu thể hiện sự đồng ý trong bài Speaking Topic 2."
+      }
+    ];
+
+    // Technology MCQs (12 Questions from Technology Study Guide)
+    const CONGNGHE_MCQS = [
+      {
+        q: "Câu 1: Bộ phận nào của đèn học có tác dụng bảo vệ bóng đèn, tập trung ánh sáng và chống chói mắt?",
+        options: ["A. Đế đèn", "B. Chụp đèn", "C. Thân đèn", "D. Dây nguồn"],
+        answer: 1,
+        explain: "Đáp án đúng là B (Chụp đèn). Chụp đèn bao quanh bóng đèn giúp ánh sáng tập trung xuống bàn học và không chiếu thẳng gây chói mắt."
+      },
+      {
+        q: "Câu 2: Bộ phận nào giúp giữ bóng đèn, chụp đèn và có thể điều chỉnh hướng chiếu sáng của đèn học?",
+        options: ["A. Thân đèn", "B. Công tắc", "C. Đế đèn", "D. Dây nguồn"],
+        answer: 0,
+        explain: "Đáp án đúng là A (Thân đèn). Thân đèn thường làm dẻo hoặc có khớp xoay để điều chỉnh độ cao và hướng ánh sáng."
+      },
+      {
+        q: "Câu 3: Thứ tự các thao tác sử dụng đèn học đúng cách là gì?",
+        options: [
+          "A. Bật đèn → Đặt đèn đúng vị trí → Tắt đèn → Điều chỉnh độ sáng.",
+          "B. Đặt đèn đúng vị trí → Bật đèn → Điều chỉnh độ cao, độ sáng và hướng chiếu sáng → Tắt đèn khi không sử dụng.",
+          "C. Điều chỉnh hướng chiếu sáng → Tắt đèn → Bật đèn.",
+          "D. Cắm điện → Sờ tay vào bóng đèn → Bật đèn."
+        ],
+        answer: 1,
+        explain: "Đáp án đúng là B. Ta cần đặt đèn chắc chắn trước, bật đèn, chỉnh ánh sáng vừa mắt và nhớ tắt đèn khi học xong."
+      },
+      {
+        q: "Câu 4: Việc làm nào sau đây KHÔNG NÊN làm khi sử dụng đèn học?",
+        options: [
+          "A. Đặt đèn ở vị trí chắc chắn.",
+          "B. Báo với người lớn khi thấy đèn có hiện tượng bất thường.",
+          "C. Sờ tay vào bóng đèn khi đèn đang sáng hoặc vừa tắt.",
+          "D. Điều chỉnh hướng chiếu sáng để ánh sáng không gây chói mắt."
+        ],
+        answer: 2,
+        explain: "Đáp án đúng là C. Khi đèn đang sáng hoặc vừa tắt, bóng đèn rất nóng, sờ tay vào sẽ bị bỏng hoặc giật điện."
+      },
+      {
+        q: "Câu 5: Tác dụng chính của quạt điện là gì?",
+        options: [
+          "A. Phát ra ánh sáng để học bài.",
+          "B. Tạo gió để làm mát, ngoài ra còn có tác dụng thông gió.",
+          "C. Phát sóng truyền hình và âm thanh.",
+          "D. Sưởi ấm căn phòng vào mùa đông."
+        ],
+        answer: 1,
+        explain: "Đáp án đúng là B. Quạt điện tạo gió giúp làm mát cơ thể và lưu thông không khí (thông gió)."
+      },
+      {
+        q: "Câu 6: Trước khi bật quạt điện, em cần đặt quạt ở vị trí như thế nào?",
+        options: [
+          "A. Đặt quạt ở nơi ẩm ướt, nhiều bụi.",
+          "B. Đặt quạt trên bề mặt bằng phẳng, chắc chắn.",
+          "C. Đặt quạt sát rèm cửa và quần áo dễ bị quấn vào cánh quạt.",
+          "D. Đặt quạt trên giường đệm mềm."
+        ],
+        answer: 1,
+        explain: "Đáp án đúng là B. Đặt quạt trên bề mặt bằng phẳng, chắc chắn giúp quạt không bị đổ vỡ khi quay."
+      },
+      {
+        q: "Câu 7: Hành động nào sau đây giúp sử dụng quạt điện an toàn?",
+        options: [
+          "A. Cho ngón tay vào lồng quạt khi quạt đang quay.",
+          "B. Để quạt ở nơi ẩm ướt.",
+          "C. Không cho ngón tay vào lồng quạt khi quạt đang quay và tắt quạt khi không sử dụng.",
+          "D. Tự ý tháo lồng quạt ra khi quạt đang cắm điện."
+        ],
+        answer: 2,
+        explain: "Đáp án đúng là C. Tuyệt đối không thò tay hay que vào lồng quạt đang quay vì cánh quạt quay nhanh rất nguy hiểm."
+      },
+      {
+        q: "Câu 8: Các thao tác cơ bản khi sử dụng máy thu hình (ti vi) gồm có:",
+        options: [
+          "A. Bật ti vi, điều chỉnh âm lượng, điều chỉnh kênh, tắt ti vi khi không sử dụng.",
+          "B. Bật ti vi, chọn tốc độ quay của cánh quạt, tắt ti vi.",
+          "C. Đặt ti vi sát mắt, bật âm lượng to hết cỡ.",
+          "D. Rút phích cắm đột ngột khi ti vi đang chiếu phim."
+        ],
+        answer: 0,
+        explain: "Đáp án đúng là A. Bốn thao tác sử dụng ti vi là: bật ti vi, điều chỉnh âm lượng, điều chỉnh kênh, và tắt ti vi khi không xem nữa."
+      },
+      {
+        q: "Câu 9: Khi xem ti vi, em nên ngồi ở vị trí nào để bảo vệ mắt và cổ?",
+        options: [
+          "A. Ngồi lệch hẳn sang một bên và ngước cổ lên cao.",
+          "B. Ngồi sát màn hình ti vi dưới 50 cm.",
+          "C. Ngồi xem ti vi ở vị trí chính diện và ngang tầm mắt.",
+          "D. Nằm nghiêng trên sàn nhà sát chân ti vi."
+        ],
+        answer: 2,
+        explain: "Đáp án đúng là C. Ngồi chính diện và ngang tầm mắt, giữ khoảng cách hợp lí theo hướng dẫn giúp bảo vệ thị lực."
+      },
+      {
+        q: "Câu 10: Khi xem ti vi, em nên điều chỉnh âm lượng như thế nào?",
+        options: [
+          "A. Vặn âm lượng to nhất có thể.",
+          "B. Điều chỉnh âm lượng vừa đủ nghe.",
+          "C. Tắt hẳn tiếng rồi đoán nội dung.",
+          "D. Thay đổi âm lượng liên tục mỗi giây."
+        ],
+        answer: 1,
+        explain: "Đáp án đúng là B (Điều chỉnh âm lượng vừa đủ nghe) để bảo vệ thính giác và không làm ồn người xung quanh."
+      },
+      {
+        q: "Câu 11: Nội dung chương trình ti vi nào phù hợp với học sinh lớp 3?",
+        options: [
+          "A. Các kênh truyền hình phù hợp với lứa tuổi thiếu nhi, khoa học, giáo dục.",
+          "B. Phim kinh dị, bạo lực dành cho người lớn.",
+          "C. Bất kì kênh nào chiếu lúc nửa đêm.",
+          "D. Các chương trình không dành cho trẻ em."
+        ],
+        answer: 0,
+        explain: "Đáp án đúng là A. Học sinh cần chọn kênh truyền hình phù hợp với lứa tuổi của mình."
+      },
+      {
+        q: "Câu 12: Khi thấy đèn học, quạt điện hoặc ti vi có mùi khét, tia lửa hay tiếng kêu lạ, em cần làm gì?",
+        options: [
+          "A. Tiếp tục sử dụng bình thường.",
+          "B. Tự ý lấy tua-vít tháo ra sửa.",
+          "C. Dừng sử dụng và báo ngay cho người lớn biết.",
+          "D. Đổ nước lên thiết bị."
+        ],
+        answer: 2,
+        explain: "Đáp án đúng là C. Khi thiết bị điện có dấu hiệu bất thường, trẻ em cần báo ngay cho bố mẹ hoặc thầy cô để đảm bảo an toàn."
+      }
+    ];
+
+    // Math MCQs (12 Questions covering all 5 Math topics in Everest Study Guide)
+    const TOAN_MCQS = [
+      {
+        q: "Câu 1 (Số học): Số gồm 6 trăm, 0 chục và 8 đơn vị được viết và đọc là:",
+        options: [
+          "A. 680 – Sáu trăm tám mươi",
+          "B. 608 – Sáu trăm linh tám",
+          "C. 806 – Tám trăm linh sáu",
+          "D. 608 – Sáu trăm không tám"
+        ],
+        answer: 1,
+        explain: "Đáp án đúng là B (608 – Sáu trăm linh tám). Hàng trăm là 6, hàng chục là 0 (đọc là 'linh'), hàng đơn vị là 8."
+      },
+      {
+        q: "Câu 2 (Tính giá trị biểu thức): Giá trị của biểu thức 125 + 25 × 4 là bao nhiêu?",
+        options: ["A. 600", "B. 225", "C. 154", "D. 200"],
+        answer: 1,
+        explain: "Đáp án đúng là B (225). Quy tắc: Trong biểu thức có phép cộng và phép nhân, ta thực hiện phép nhân trước: 25 × 4 = 100, sau đó 125 + 100 = 225."
+      },
+      {
+        q: "Câu 3 (Phép chia có dư): Kết quả của phép chia 87 : 4 là:",
+        options: [
+          "A. 21 (dư 3)",
+          "B. 21 (dư 4)",
+          "C. 22 (dư 1)",
+          "D. 20 (dư 7)"
+        ],
+        answer: 0,
+        explain: "Đáp án đúng là A (21 dư 3). Ta có: 8 : 4 = 2; 7 : 4 = 1 (dư 3). Lưu ý số dư (3) luôn bé hơn số chia (4)."
+      },
+      {
+        q: "Câu 4 (Tìm thành phần chưa biết): Tìm x biết:  x : 6 = 108",
+        options: ["A. x = 18", "B. x = 648", "C. x = 608", "D. x = 114"],
+        answer: 1,
+        explain: "Đáp án đúng là B (x = 648). Muốn tìm số bị chia (x), ta lấy thương nhân với số chia: x = 108 × 6 = 648."
+      },
+      {
+        q: "Câu 5 (Phân số trực quan): Quan sát hình dưới đây, đã tô màu vào một phần mấy của hình?",
+        svg: `
+          <div class="my-3 flex justify-center">
+            <svg viewBox="0 0 260 70" class="w-64 h-16">
+              <rect x="10" y="10" width="48" height="48" fill="#f43f5e" stroke="#881337" stroke-width="2.5"/>
+              <rect x="58" y="10" width="48" height="48" fill="#fff1f2" stroke="#881337" stroke-width="2.5"/>
+              <rect x="106" y="10" width="48" height="48" fill="#fff1f2" stroke="#881337" stroke-width="2.5"/>
+              <rect x="154" y="10" width="48" height="48" fill="#fff1f2" stroke="#881337" stroke-width="2.5"/>
+              <rect x="202" y="10" width="48" height="48" fill="#fff1f2" stroke="#881337" stroke-width="2.5"/>
+            </svg>
+          </div>
+        `,
+        options: ["A. 1/4", "B. 1/5", "C. 1/6", "D. 1/3"],
+        answer: 1,
+        explain: "Đáp án đúng là B (1/5). Hình chữ nhật được chia thành 5 ô vuông bằng nhau và đã tô màu 1 ô, nên đã tô màu 1/5 hình."
+      },
+      {
+        q: "Câu 6 (Phân số của nhóm đồ vật): Lớp 3E1 có 24 quả táo chia đều vào 4 rổ. Hỏi 1/4 số quả táo có bao nhiêu quả?",
+        options: ["A. 4 quả", "B. 6 quả", "C. 8 quả", "D. 20 quả"],
+        answer: 1,
+        explain: "Đáp án đúng là B (6 quả). Muốn tìm 1/4 của 24 quả táo, ta lấy 24 : 4 = 6 (quả)."
+      },
+      {
+        q: "Câu 7 (Hình học - Khối hộp): Khối lập phương và khối hộp chữ nhật đều có bao nhiêu đỉnh, cạnh và mặt?",
+        options: [
+          "A. 6 đỉnh, 8 cạnh, 12 mặt",
+          "B. 8 đỉnh, 12 cạnh, 6 mặt",
+          "C. 8 đỉnh, 6 cạnh, 12 mặt",
+          "D. 12 đỉnh, 8 cạnh, 6 mặt"
+        ],
+        answer: 1,
+        explain: "Đáp án đúng là B (8 đỉnh, 12 cạnh, 6 mặt). Cả khối lập phương và khối hộp chữ nhật đều có 8 đỉnh, 12 cạnh và 6 mặt."
+      },
+      {
+        q: "Câu 8 (Hình học - Hình tròn & Ê-ke): Quan sát hình tròn tâm O dưới đây, nếu bán kính OM = 4 cm thì đường kính AB dài bao nhiêu cm?",
+        svg: `
+          <div class="my-3 flex justify-center">
+            <svg viewBox="0 0 180 140" class="w-44 h-36">
+              <circle cx="90" cy="70" r="54" fill="#fef2f2" stroke="#e11d48" stroke-width="2.5"/>
+              <line x1="36" y1="70" x2="144" y2="70" stroke="#1e40af" stroke-width="2.5"/>
+              <line x1="90" y1="70" x2="128" y2="32" stroke="#059669" stroke-width="2.5" stroke-dasharray="4 3"/>
+              <circle cx="90" cy="70" r="3.5" fill="#0f172a"/>
+              <text x="84" y="86" font-size="12" font-weight="900">O</text>
+              <text x="22" y="74" font-size="12" font-weight="900" fill="#1e40af">A</text>
+              <text x="148" y="74" font-size="12" font-weight="900" fill="#1e40af">B</text>
+              <text x="132" y="29" font-size="12" font-weight="900" fill="#059669">M</text>
+            </svg>
+          </div>
+        `,
+        options: ["A. 2 cm", "B. 4 cm", "C. 8 cm", "D. 12 cm"],
+        answer: 2,
+        explain: "Đáp án đúng là C (8 cm). Độ dài đường kính gấp 2 lần độ dài bán kính: AB = 4 × 2 = 8 (cm)."
+      },
+      {
+        q: "Câu 9 (Đo lường độ dài): 3 m 5 cm = ........ cm. Số thích hợp điền vào chỗ chấm là:",
+        options: ["A. 35", "B. 305", "C. 350", "D. 3005"],
+        answer: 1,
+        explain: "Đáp án đúng là B (305). Vì 1 m = 100 cm nên 3 m = 300 cm; 300 cm + 5 cm = 305 cm."
+      },
+      {
+        q: "Câu 10 (Đo lường khối lượng & dung tích): 1 kg = ...... g và 1 l (lít) = ...... ml. Cặp số đúng là:",
+        options: [
+          "A. 100 và 100",
+          "B. 1 000 và 1 000",
+          "C. 10 và 100",
+          "D. 500 và 1 000"
+        ],
+        answer: 1,
+        explain: "Đáp án đúng là B (1 000 và 1 000). 1 kg = 1 000 g và 1 lít = 1 000 ml."
+      },
+      {
+        q: "Câu 11 (Giải toán 2 bước tính - Gấp lên một số lần): Ngăn trên có 9 quyển sách. Ngăn dưới có số sách gấp 3 lần ngăn trên. Hỏi cả hai ngăn có tất cả bao nhiêu quyển sách?",
+        options: ["A. 27 quyển", "B. 12 quyển", "C. 36 quyển", "D. 30 quyển"],
+        answer: 2,
+        explain: "Đáp án đúng là C (36 quyển). Bước 1: Số sách ngăn dưới là 9 × 3 = 27 (quyển). Bước 2: Cả hai ngăn có 9 + 27 = 36 (quyển)."
+      },
+      {
+        q: "Câu 12 (Giải toán 2 bước tính - Giảm đi một số lần): Mẹ hái được 45 quả cam, chị hái được số cam giảm đi 5 lần so với mẹ. Hỏi mẹ hái nhiều hơn chị bao nhiêu quả cam?",
+        options: ["A. 9 quả", "B. 40 quả", "C. 36 quả", "D. 54 quả"],
+        answer: 2,
+        explain: "Đáp án đúng là C (36 quả). Bước 1: Số cam chị hái là 45 : 5 = 9 (quả). Bước 2: Mẹ hái nhiều hơn chị là 45 - 9 = 36 (quả)."
+      }
+    ];
+
+    // Vietnamese MCQs (12 Questions covering all Luyện từ và câu topics in Everest Study Guide)
+    const TIENGVIET_MCQS = [
+      {
+        q: "Câu 1 (Từ ngữ chỉ sự vật): Dòng nào dưới đây gồm toàn các từ ngữ chỉ sự vật?",
+        options: [
+          "A. bàn học, quyển vở, cây phượng, bác sĩ",
+          "B. chạy nhảy, đọc sách, chăm chỉ, ngôi trường",
+          "C. xanh biếc, cao vút, hiền hậu, dòng sông",
+          "D. viết bài, giảng bài, học sinh, phấn trắng"
+        ],
+        answer: 0,
+        explain: "Đáp án đúng là A. 'Bàn học, quyển vở, cây phượng, bác sĩ' đều là từ chỉ sự vật (đồ vật, cây cối, con người)."
+      },
+      {
+        q: "Câu 2 (Từ ngữ chỉ hoạt động & đặc điểm): Trong câu 'Những chú chim sơn ca hót líu lo trên cành cây cao vút.', từ nào là từ chỉ hoạt động?",
+        options: ["A. sơn ca", "B. hót", "C. cao vút", "D. cành cây"],
+        answer: 1,
+        explain: "Đáp án đúng là B (hót). 'Hót' là từ chỉ hoạt động của chim; 'sơn ca, cành cây' là từ chỉ sự vật; 'cao vút' là từ chỉ đặc điểm."
+      },
+      {
+        q: "Câu 3 (Mẫu câu): Câu 'Trường Everest là ngôi nhà thứ hai của chúng em.' thuộc mẫu câu nào?",
+        options: [
+          "A. Câu nêu hoạt động",
+          "B. Câu nêu đặc điểm",
+          "C. Câu giới thiệu",
+          "D. Câu khiến"
+        ],
+        answer: 2,
+        explain: "Đáp án đúng là C (Câu giới thiệu). Câu có từ 'là' dùng để giới thiệu về trường Everest."
+      },
+      {
+        q: "Câu 4 (Mẫu câu): Câu 'Mặt trời tỏa nắng vàng rực rỡ xuống sân trường.' thuộc mẫu câu nào?",
+        options: [
+          "A. Câu giới thiệu",
+          "B. Câu nêu hoạt động",
+          "C. Câu nêu đặc điểm",
+          "D. Câu hỏi"
+        ],
+        answer: 1,
+        explain: "Đáp án đúng là B (Câu nêu hoạt động). Bộ phận trả lời cho câu hỏi 'làm gì?' là 'tỏa nắng vàng rực rỡ xuống sân trường'."
+      },
+      {
+        q: "Câu 5 (Mẫu câu): Câu 'Mái tóc của bà bạc trắng như cước.' thuộc mẫu câu nào?",
+        options: [
+          "A. Câu giới thiệu",
+          "B. Câu nêu hoạt động",
+          "C. Câu nêu đặc điểm",
+          "D. Câu khiến"
+        ],
+        answer: 2,
+        explain: "Đáp án đúng là C (Câu nêu đặc điểm). Bộ phận 'bạc trắng như cước' trả lời cho câu hỏi 'thế nào?'."
+      },
+      {
+        q: "Câu 6 (Kiểu câu theo mục đích nói): Câu 'Ôi, bông hoa hồng trong vườn đẹp quá!' thuộc kiểu câu gì?",
+        options: ["A. Câu kể", "B. Câu hỏi", "C. Câu khiến", "D. Câu cảm"],
+        answer: 3,
+        explain: "Đáp án đúng là D (Câu cảm). Câu dùng để bộc lộ cảm xúc ngạc nhiên, khen ngợi, có từ 'Ôi', 'quá' và kết thúc bằng dấu chấm than (!)."
+      },
+      {
+        q: "Câu 7 (Kiểu câu theo mục đích nói): Câu 'Các con hãy giữ trật tự trong giờ học nhé!' thuộc kiểu câu gì?",
+        options: ["A. Câu khiến", "B. Câu hỏi", "C. Câu kể", "D. Câu cảm"],
+        answer: 0,
+        explain: "Đáp án đúng là A (Câu khiến). Câu dùng để nêu yêu cầu, đề nghị người khác làm theo, có từ 'hãy', 'nhé'."
+      },
+      {
+        q: "Câu 8 (Biện pháp so sánh): Trong câu 'Trẻ em như búp trên cành.', hai sự vật nào được so sánh với nhau?",
+        options: [
+          "A. 'Trẻ em' được so sánh với 'búp trên cành'",
+          "B. 'Trẻ em' được so sánh với 'như'",
+          "C. 'Búp' được so sánh với 'cành'",
+          "D. Không có sự vật nào được so sánh"
+        ],
+        answer: 0,
+        explain: "Đáp án đúng là A. Sự vật 1 là 'Trẻ em', từ so sánh là 'như', sự vật 2 là 'búp trên cành'."
+      },
+      {
+        q: "Câu 9 (Từ có nghĩa trái ngược nhau): Cặp từ nào dưới đây có nghĩa trái ngược nhau?",
+        options: [
+          "A. siêng năng – chăm chỉ",
+          "B. dũng cảm – hèn nhát",
+          "C. bao la – rộng lớn",
+          "D. hiền lành – dịu dàng"
+        ],
+        answer: 1,
+        explain: "Đáp án đúng là B (dũng cảm – hèn nhát). Các cặp từ A, C, D đều có nghĩa giống nhau (từ đồng nghĩa)."
+      },
+      {
+        q: "Câu 10 (Công dụng của dấu hai chấm): Trong câu 'Trong cặp sách của em có rất nhiều đồ dùng: sách giáo khoa, vở viết, hộp bút và thước kẻ.', dấu hai chấm dùng để làm gì?",
+        options: [
+          "A. Báo hiệu lời nói trực tiếp của nhân vật",
+          "B. Báo hiệu phần liệt kê",
+          "C. Báo hiệu phần giải thích",
+          "D. Kết thúc câu hỏi"
+        ],
+        answer: 1,
+        explain: "Đáp án đúng là B (Báo hiệu phần liệt kê). Dấu hai chấm đứng trước một loạt đồ dùng học tập được liệt kê ra."
+      },
+      {
+        q: "Câu 11 (Công dụng của dấu hai chấm): Trong câu 'Cô giáo mỉm cười khen: \"Con viết chữ đẹp lắm!\"', dấu hai chấm dùng để làm gì?",
+        options: [
+          "A. Báo hiệu phần liệt kê",
+          "B. Báo hiệu phần giải thích",
+          "C. Báo hiệu lời nói của nhân vật",
+          "D. Ngăn cách các bộ phận trong câu"
+        ],
+        answer: 2,
+        explain: "Đáp án đúng là C (Báo hiệu lời nói của nhân vật). Dấu hai chấm kết hợp với dấu ngoặc kép dẫn lời nói trực tiếp của cô giáo."
+      },
+      {
+        q: "Câu 12 (Sử dụng dấu câu): Dấu câu nào thích hợp điền vào ô trống cuối câu: 'Bạn có thích đọc truyện cổ tích không [ ]'",
+        options: [
+          "A. Dấu chấm (.)",
+          "B. Dấu phẩy (,)",
+          "C. Dấu chấm hỏi (?)",
+          "D. Dấu hai chấm (:)"
+        ],
+        answer: 2,
+        explain: "Đáp án đúng là C (Dấu chấm hỏi ?). Đây là câu hỏi dùng để hỏi bạn, có từ nghi vấn 'có... không' nên cuối câu đặt dấu chấm hỏi."
+      }
+    ];
+
+    // -------------------------------------------------------------------------
+    // 5. GENERIC MCQ RENDERER WITH IMMEDIATE FEEDBACK & EXPLANATION
+    // -------------------------------------------------------------------------
+    function renderMCQList(containerId, questions, subjectKey, accentColor) {
+      const container = document.getElementById(containerId);
+      container.innerHTML = "";
+
+      questions.forEach((item, idx) => {
+        const qId = `${subjectKey}-mcq-${idx}`;
+        const card = document.createElement("div");
+        card.className = "rounded-3xl border-2 border-slate-100 bg-white p-5 sm:p-6 shadow-sm transition hover:border-slate-200";
+        card.id = `card-${qId}`;
+
+        const optionsHtml = item.options.map((opt, optIdx) => `
+          <button
+            type="button"
+            onclick="handleMCQAnswer('${subjectKey}', ${idx}, ${optIdx})"
+            id="opt-${qId}-${optIdx}"
+            class="opt-btn-${qId} w-full text-left rounded-2xl border-2 border-slate-200 bg-slate-50/70 px-4 py-3 text-sm sm:text-base font-bold text-slate-700 transition hover:border-${accentColor}-400 hover:bg-${accentColor}-50/50 flex items-center justify-between gap-2"
+          >
+            <span>${opt}</span>
+            <span class="opt-icon text-base shrink-0"></span>
+          </button>
+        `).join("");
+
+        card.innerHTML = `
+          <p class="text-base sm:text-lg font-extrabold text-slate-800 leading-snug">${item.q}</p>
+          ${item.svg ? item.svg : ""}
+          <div class="mt-4 grid gap-2.5 sm:grid-cols-2">
+            ${optionsHtml}
+          </div>
+          <div id="fb-${qId}" class="mt-4 hidden rounded-2xl p-4 text-sm font-bold animate-pop"></div>
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    const QUESTION_BANKS = {
+      tin: TIN_MCQS,
+      english: ENGLISH_MCQS,
+      congnghe: CONGNGHE_MCQS,
+      toan: TOAN_MCQS,
+      tiengviet: TIENGVIET_MCQS
+    };
+
+    function handleMCQAnswer(subjectKey, idx, selectedIdx) {
+      const item = QUESTION_BANKS[subjectKey][idx];
+      const qId = `${subjectKey}-mcq-${idx}`;
+      const isCorrect = (selectedIdx === item.answer) || (item.altAnswer !== undefined && selectedIdx === item.altAnswer);
+      const name = getStudentName();
+
+      // Style all option buttons for this question
+      const buttons = document.querySelectorAll(`.opt-btn-${qId}`);
+      buttons.forEach((btn, i) => {
+        const iconSpan = btn.querySelector(".opt-icon");
+        btn.className = `opt-btn-${qId} w-full text-left rounded-2xl border-2 px-4 py-3 text-sm sm:text-base font-bold transition flex items-center justify-between gap-2 `;
+
+        if (i === item.answer || (item.altAnswer !== undefined && i === item.altAnswer)) {
+          btn.className += "border-emerald-500 bg-emerald-50 text-emerald-900 shadow-sm";
+          iconSpan.textContent = "✅";
+        } else if (i === selectedIdx && !isCorrect) {
+          btn.className += "border-rose-400 bg-rose-50 text-rose-900";
+          iconSpan.textContent = "❌";
+        } else {
+          btn.className += "border-slate-200 bg-slate-50/50 text-slate-500 opacity-80";
+          iconSpan.textContent = "";
+        }
+      });
+
+      // Show immediate right/wrong feedback with explanation
+      const fbEl = document.getElementById(`fb-${qId}`);
+      fbEl.classList.remove("hidden");
+      if (isCorrect) {
+        fbEl.className = "mt-4 rounded-2xl border-2 border-emerald-300 bg-emerald-50 p-4 text-sm font-bold text-emerald-900 animate-pop";
+        fbEl.innerHTML = `
+          <div class="flex items-center gap-2 text-base font-black text-emerald-700 mb-1">
+            <span>🎉 Chính xác! Giỏi quá ${name} ơi!</span>
+          </div>
+          <p class="font-semibold text-emerald-800">${item.explain}</p>
+        `;
+      } else {
+        fbEl.className = "mt-4 rounded-2xl border-2 border-rose-300 bg-rose-50 p-4 text-sm font-bold text-rose-900 animate-pop";
+        fbEl.innerHTML = `
+          <div class="flex items-center gap-2 text-base font-black text-rose-700 mb-1">
+            <span>💡 Chưa đúng rồi ${name} ơi! Con xem giải thích nhé:</span>
+          </div>
+          <p class="font-semibold text-rose-800">${item.explain}</p>
+        `;
+      }
+
+      recordAnswer(subjectKey, `mcq-${idx}`, isCorrect);
+    }
+
+    // -------------------------------------------------------------------------
+    // 6. TIN HỌC INTERACTIVE ESSAY HANDLERS (5 EXERCISES)
+    // -------------------------------------------------------------------------
+    function showEssayFeedback(elId, isCorrect, successMsg, failMsg) {
+      const name = getStudentName();
+      const el = document.getElementById(elId);
+      el.classList.remove("hidden");
+      if (isCorrect) {
+        el.className = "mt-3 rounded-2xl border-2 border-emerald-300 bg-emerald-50 p-4 text-sm font-bold text-emerald-900 animate-pop";
+        el.innerHTML = `🎉 <b>Tuyệt vời ${name} ơi!</b> ${successMsg}`;
+      } else {
+        el.className = "mt-3 rounded-2xl border-2 border-amber-300 bg-amber-50 p-4 text-sm font-bold text-amber-900 animate-pop";
+        el.innerHTML = `💡 <b>${name} kiểm tra lại chút nhé:</b> ${failMsg}`;
+      }
+    }
+
+    function checkTinTL1() {
+      const v1 = document.getElementById("tin-tl1-1").value;
+      const v2 = document.getElementById("tin-tl1-2").value;
+      const v3 = document.getElementById("tin-tl1-3").value;
+      const ok = (v1 === "correct" && v2 === "correct" && v3 === "correct");
+      showEssayFeedback(
+        "tin-tl1-feedback",
+        ok,
+        "Con đã hiểu rõ quá trình xử lí thông tin: Mắt và tai thu nhận thông tin từ video → Bộ não xử lí thông tin → Kết quả là bạn Ngọc tự vẽ được chú thỏ!",
+        "Đáp án chuẩn là: (1) Mắt và tai thu nhận thông tin; (2) Thông tin được xử lí ở bộ não của bạn Ngọc; (3) Kết quả là bạn Ngọc tự vẽ được hình chú thỏ."
+      );
+      recordAnswer("tin", "tl-1", ok);
+    }
+
+    function checkTinTL2() {
+      const r1 = document.getElementById("kb-row-1").value;
+      const r2 = document.getElementById("kb-row-2").value;
+      const r3 = document.getElementById("kb-row-3").value;
+      const r4 = document.getElementById("kb-row-4").value;
+      const r5 = document.getElementById("kb-row-5").value;
+      const ok = (r1 === "so" && r2 === "tren" && r3 === "coso" && r4 === "duoi" && r5 === "cach");
+      showEssayFeedback(
+        "tin-tl2-feedback",
+        ok,
+        "Con thuộc vị trí 5 hàng phím siêu chuẩn: Hàng phím số → Hàng phím trên → Hàng phím cơ sở (có F và J) → Hàng phím dưới → Hàng phím chứa phím cách!",
+        "Thứ tự đúng từ trên xuống dưới là: Hàng 1: Hàng phím số | Hàng 2: Hàng phím trên | Hàng 3: Hàng phím cơ sở | Hàng 4: Hàng phím dưới | Hàng 5: Hàng phím chứa phím cách."
+      );
+      recordAnswer("tin", "tl-2", ok);
+    }
+
+    function checkTinTL3() {
+      const m1 = document.getElementById("mouse-1").value;
+      const m2 = document.getElementById("mouse-2").value;
+      const m3 = document.getElementById("mouse-3").value;
+      const m4 = document.getElementById("mouse-4").value;
+      const ok = (m1 === "d" && m2 === "a" && m3 === "b" && m4 === "c");
+      showEssayFeedback(
+        "tin-tl3-feedback",
+        ok,
+        "Con ghép chính xác cả 4 thao tác chuột: 1-d (Nháy chuột), 2-a (Nháy chuột phải), 3-b (Nháy đúp chuột), 4-c (Kéo thả chuột)!",
+        "Đáp án ghép đúng: 1 - d (Nháy chuột trái 1 lần); 2 - a (Nháy chuột phải); 3 - b (Nháy nhanh chuột trái 2 lần); 4 - c (Nhấn giữ chuột trái và di chuyển)."
+      );
+      recordAnswer("tin", "tl-3", ok);
+    }
+
+    function checkTinTL4() {
+      const p1 = document.querySelector('input[name="pc-row-1"]:checked')?.value;
+      const p2 = document.querySelector('input[name="pc-row-2"]:checked')?.value;
+      const p3 = document.querySelector('input[name="pc-row-3"]:checked')?.value;
+      const ok = (p1 === "desktop" && p2 === "tablet" && p3 === "laptop");
+      showEssayFeedback(
+        "tin-tl4-feedback",
+        ok,
+        "Chính xác hoàn toàn! (1) Máy tính để bàn có 4 bộ phận rời; (2) Máy tính bảng có màn hình cảm ứng liền thân; (3) Máy tính xách tay có bàn phím và vùng cảm ứng chuột gắn liền thân máy.",
+        "Đáp án đúng: Dòng 1 → Máy tính để bàn; Dòng 2 → Máy tính bảng; Dòng 3 → Máy tính xách tay."
+      );
+      recordAnswer("tin", "tl-4", ok);
+    }
+
+    function checkTinTL5() {
+      const a = document.getElementById("comp-a").value;
+      const b = document.getElementById("comp-b").value;
+      const c = document.getElementById("comp-c").value;
+      const d = document.getElementById("comp-d").value;
+      const ok = (a === "manhinh" && b === "thanmay" && c === "banphim" && d === "chuot");
+      showEssayFeedback(
+        "tin-tl5-feedback",
+        ok,
+        "Con nắm vững chức năng 4 bộ phận máy tính rồi: Màn hình (hiện hình ảnh), Thân máy (xử lí thông tin), Bàn phím (gõ chữ và số), Chuột máy tính (điều khiển thuận tiện)!",
+        "Đáp án chuẩn: a. Màn hình | b. Thân máy | c. Bàn phím | d. Chuột máy tính."
+      );
+      recordAnswer("tin", "tl-5", ok);
+    }
+
+    // -------------------------------------------------------------------------
+    // 7. ENGLISH FLASHCARDS, SPEECH AUDIO & SENTENCE SCRAMBLE BUILDER
+    // -------------------------------------------------------------------------
+    let currentEngTopic = "places";
+
+    function switchEngSub(sub) {
+      const vVocab = document.getElementById("eng-view-vocab");
+      const vGram = document.getElementById("eng-view-grammar");
+      const bVocab = document.getElementById("eng-sub-vocab");
+      const bGram = document.getElementById("eng-sub-grammar");
+
+      if (sub === "vocab") {
+        vVocab.classList.remove("hidden");
+        vGram.classList.add("hidden");
+        bVocab.className = "flex-1 rounded-xl bg-emerald-600 px-4 py-2.5 text-sm font-extrabold text-white shadow transition";
+        bGram.className = "flex-1 rounded-xl bg-emerald-50 px-4 py-2.5 text-sm font-extrabold text-emerald-800 hover:bg-emerald-100 transition";
+      } else {
+        vVocab.classList.add("hidden");
+        vGram.classList.remove("hidden");
+        bGram.className = "flex-1 rounded-xl bg-emerald-600 px-4 py-2.5 text-sm font-extrabold text-white shadow transition";
+        bVocab.className = "flex-1 rounded-xl bg-emerald-50 px-4 py-2.5 text-sm font-extrabold text-emerald-800 hover:bg-emerald-100 transition";
+      }
+    }
+
+    function speakEnglish(text, event) {
+      if (event) event.stopPropagation();
+      if ("speechSynthesis" in window) {
+        window.speechSynthesis.cancel();
+        const utter = new SpeechSynthesisUtterance(text);
+        utter.lang = "en-US";
+        utter.rate = 0.92;
+        window.speechSynthesis.speak(utter);
+      }
+    }
+
+    function renderEngTopicPills() {
+      const container = document.getElementById("eng-topic-pills");
+      container.innerHTML = ENG_TOPICS.map(t => {
+        const active = t.id === currentEngTopic;
+        return `
+          <button
+            onclick="selectEngTopic('${t.id}')"
+            class="rounded-2xl px-3.5 py-2 text-xs sm:text-sm font-extrabold transition ${active ? "bg-emerald-600 text-white shadow" : "bg-emerald-50 text-emerald-800 hover:bg-emerald-100"}"
+          >
+            ${t.label}
+          </button>
+        `;
+      }).join("");
+    }
+
+    function selectEngTopic(topicId) {
+      currentEngTopic = topicId;
+      renderEngTopicPills();
+      renderEngFlashcards();
+    }
+
+    function renderEngFlashcards() {
+      const topic = ENG_TOPICS.find(t => t.id === currentEngTopic);
+      const grid = document.getElementById("eng-flashcards-grid");
+      grid.innerHTML = topic.words.map((w, i) => `
+        <div onclick="this.querySelector('.card-inner').classList.toggle('card-flipped')" class="card-3d h-44 cursor-pointer select-none">
+          <div class="card-inner relative h-full w-full rounded-3xl shadow-sm">
+            <!-- Front Face -->
+            <div class="card-face absolute inset-0 flex flex-col items-center justify-between rounded-3xl border-2 border-emerald-200 bg-white p-4 text-center hover:border-emerald-400">
+              <div class="flex w-full justify-between items-center">
+                <span class="text-[11px] font-extrabold text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded-full">Lật thẻ 🔄</span>
+                <button type="button" onclick="speakEnglish('${w.en.replace(/'/g, "\\'")}', event)" title="Nghe phát âm" class="flex h-8 w-8 items-center justify-center rounded-full bg-amber-100 text-amber-700 hover:bg-amber-200 transition">
+                  🔊
+                </button>
+              </div>
+              <div class="text-4xl animate-float">${w.emoji}</div>
+              <div class="text-base sm:text-lg font-black text-slate-800">${w.en}</div>
+            </div>
+            <!-- Back Face -->
+            <div class="card-face card-back absolute inset-0 flex flex-col items-center justify-center rounded-3xl border-2 border-teal-400 bg-gradient-to-br from-emerald-500 to-teal-600 p-4 text-center text-white">
+              <div class="text-3xl mb-1">${w.emoji}</div>
+              <div class="text-base font-black text-amber-200">${w.en}</div>
+              <div class="mt-1 text-sm font-bold">${w.vi}</div>
+              <button type="button" onclick="speakEnglish('${w.en.replace(/'/g, "\\'")}', event)" class="mt-2 rounded-full bg-white/20 px-3 py-1 text-xs font-extrabold hover:bg-white/30">
+                🔊 Nghe lại
+              </button>
+            </div>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    // Word Scramble Builder State
+    const scrambleSelected = {};
+
+    function renderEngScrambles() {
+      const container = document.getElementById("eng-scramble-container");
+      container.innerHTML = "";
+
+      ENG_SCRAMBLES.forEach((item, idx) => {
+        if (!scrambleSelected[item.id]) scrambleSelected[item.id] = [];
+        // Deterministic shuffle for display
+        const shuffled = [...item.words].sort((a, b) => a.length - b.length || a.localeCompare(b));
+
+        const box = document.createElement("div");
+        box.className = "rounded-2xl border border-emerald-100 bg-emerald-50/40 p-4";
+        box.innerHTML = `
+          <p class="text-sm font-extrabold text-slate-800 mb-2">${idx + 1}. ${item.prompt}</p>
+          <div id="scr-answer-${item.id}" class="min-h-[46px] flex flex-wrap items-center gap-2 rounded-xl border-2 border-dashed border-emerald-300 bg-white p-2.5 mb-3">
+            <span class="text-xs font-bold text-slate-400">Bấm vào các từ bên dưới để xếp vào đây...</span>
+          </div>
+          <div id="scr-pool-${item.id}" class="flex flex-wrap gap-2 mb-3">
+            ${shuffled.map((w, wIdx) => `
+              <button type="button" onclick="toggleScrambleWord('${item.id}', ${wIdx}, '${w.replace(/'/g, "\\'")}')" id="scr-btn-${item.id}-${wIdx}" class="rounded-xl border-2 border-teal-200 bg-white px-3 py-1.5 text-sm font-extrabold text-teal-900 shadow-sm hover:bg-teal-50 transition">
+                ${w}
+              </button>
+            `).join("")}
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button type="button" onclick="checkScramble('${item.id}', ${idx})" class="rounded-xl bg-emerald-600 px-4 py-2 text-xs sm:text-sm font-extrabold text-white hover:bg-emerald-700 transition">
+              Kiểm tra câu ✨
+            </button>
+            <button type="button" onclick="resetScramble('${item.id}')" class="rounded-xl bg-slate-200 px-3.5 py-2 text-xs sm:text-sm font-extrabold text-slate-700 hover:bg-slate-300 transition">
+              Xếp lại 🔄
+            </button>
+            <button type="button" onclick="speakEnglish('${item.words.join(" ").replace(/'/g, "\\'")}', event)" class="rounded-xl bg-amber-100 px-3.5 py-2 text-xs sm:text-sm font-extrabold text-amber-800 hover:bg-amber-200 transition">
+              🔊 Nghe câu mẫu
+            </button>
+          </div>
+          <div id="scr-fb-${item.id}" class="mt-3 hidden rounded-xl p-3 text-xs sm:text-sm font-bold"></div>
+        `;
+        container.appendChild(box);
+      });
+    }
+
+    function toggleScrambleWord(scrId, wIdx, wordText) {
+      const btn = document.getElementById(`scr-btn-${scrId}-${wIdx}`);
+      const list = scrambleSelected[scrId];
+      const existingIdx = list.findIndex(x => x.wIdx === wIdx);
+
+      if (existingIdx > -1) {
+        list.splice(existingIdx, 1);
+        btn.classList.remove("opacity-40", "line-through");
+      } else {
+        list.push({ wIdx, wordText });
+        btn.classList.add("opacity-40", "line-through");
+      }
+      renderScrambleAnswerZone(scrId);
+    }
+
+    function renderScrambleAnswerZone(scrId) {
+      const zone = document.getElementById(`scr-answer-${scrId}`);
+      const list = scrambleSelected[scrId];
+      if (list.length === 0) {
+        zone.innerHTML = `<span class="text-xs font-bold text-slate-400">Bấm vào các từ bên dưới để xếp vào đây...</span>`;
+      } else {
+        zone.innerHTML = list.map(item => `
+          <span onclick="toggleScrambleWord('${scrId}', ${item.wIdx}, '${item.wordText.replace(/'/g, "\\'")}')" class="cursor-pointer rounded-xl bg-emerald-600 px-3 py-1 text-sm font-extrabold text-white shadow-sm hover:bg-emerald-700">
+            ${item.wordText}
+          </span>
+        `).join("");
+      }
+    }
+
+    function resetScramble(scrId) {
+      scrambleSelected[scrId] = [];
+      document.querySelectorAll(`[id^="scr-btn-${scrId}-"]`).forEach(b => b.classList.remove("opacity-40", "line-through"));
+      renderScrambleAnswerZone(scrId);
+      document.getElementById(`scr-fb-${scrId}`).classList.add("hidden");
+    }
+
+    function checkScramble(scrId, idx) {
+      const item = ENG_SCRAMBLES[idx];
+      const userSentence = scrambleSelected[scrId].map(x => x.wordText).join(" ");
+      const targetSentence = item.words.join(" ");
+      const ok = (userSentence === targetSentence);
+      const name = getStudentName();
+
+      const fb = document.getElementById(`scr-fb-${scrId}`);
+      fb.classList.remove("hidden");
+      if (ok) {
+        fb.className = "mt-3 rounded-xl border border-emerald-300 bg-emerald-50 p-3 text-xs sm:text-sm font-bold text-emerald-900 animate-pop";
+        fb.innerHTML = `🎉 <b>Awesome ${name}!</b> ${item.explain}`;
+        speakEnglish(targetSentence);
+      } else {
+        fb.className = "mt-3 rounded-xl border border-rose-300 bg-rose-50 p-3 text-xs sm:text-sm font-bold text-rose-900 animate-pop";
+        fb.innerHTML = `💡 <b>Chưa đúng thứ tự rồi ${name} ơi!</b> Câu đúng là: <span class="underline text-emerald-800">${targetSentence}</span>. ${item.explain}`;
+      }
+      recordAnswer("english", `scr-${idx}`, ok);
+    }
+
+    // -------------------------------------------------------------------------
+    // 8. CÔNG NGHỆ LAMP DIAGRAM CHECKER
+    // -------------------------------------------------------------------------
+    function checkLampDiagram() {
+      const l1 = document.getElementById("lamp-1").value;
+      const l2 = document.getElementById("lamp-2").value;
+      const l3 = document.getElementById("lamp-3").value;
+      const l4 = document.getElementById("lamp-4").value;
+      const l5 = document.getElementById("lamp-5").value;
+      const l6 = document.getElementById("lamp-6").value;
+
+      const ok = (l1 === "deden" && l2 === "congtac" && l3 === "bongden" && l4 === "chupden" && l5 === "thanden" && l6 === "daynguon");
+      showEssayFeedback(
+        "lamp-feedback",
+        ok,
+        "Con đã nhận diện chính xác cả 6 bộ phận của đèn học: 1-Đế đèn, 2-Công tắc, 3-Bóng đèn, 4-Chụp đèn, 5-Thân đèn, 6-Dây nguồn!",
+        "Đáp án đúng theo hình đề cương: 1-Đế đèn | 2-Công tắc | 3-Bóng đèn | 4-Chụp đèn | 5-Thân đèn | 6-Dây nguồn."
+      );
+      recordAnswer("congnghe", "lamp-diagram", ok);
+    }
+
+    // -------------------------------------------------------------------------
+    // 9. PER-SUBJECT EVALUATION SUMMARY CARDS
+    // -------------------------------------------------------------------------
+    const SUBJECT_META = {
+      tin: { title: "Tin học", color: "blue", icon: "💻" },
+      english: { title: "English (Tiếng Anh 3E1)", color: "emerald", icon: "🇬🇧" },
+      congnghe: { title: "Công nghệ", color: "amber", icon: "💡" },
+      toan: { title: "Toán", color: "rose", icon: "📐" },
+      tiengviet: { title: "Tiếng Việt", color: "purple", icon: "📚" }
+    };
+
+    function renderAllEvaluations() {
+      Object.keys(SUBJECT_META).forEach(subj => {
+        const meta = SUBJECT_META[subj];
+        const container = document.getElementById(`eval-${subj}`);
+        if (!container) return;
+
+        const answers = Object.values(state.scores[subj]);
+        const answeredCount = answers.length;
+        const correctCount = answers.filter(Boolean).length;
+        const total = state.totals[subj];
+        const pct = Math.round((correctCount / total) * 100);
+        const name = getStudentName();
+
+        let levelBadge = "";
+        let message = "";
+        let starsVisual = "";
+
+        if (answeredCount === 0) {
+          levelBadge = "Chưa bắt đầu làm bài";
+          message = `${name} ơi, con hãy làm các bài tập phía trên để hệ thống chấm điểm và gửi lời khen tặng cho con nhé!`;
+          starsVisual = "☆☆☆☆☆";
+        } else if (pct >= 85) {
+          levelBadge = "XUẤT SẮC – HOÀN THÀNH TỐT 🏆";
+          message = `Quá tuyệt vời ${name} ơi! Con đạt ${correctCount}/${total} điểm (${pct}%). Kiến thức môn ${meta.title} của con rất vững vàng, sẵn sàng chinh phục điểm 10 kì thi Cuối Học Kì I rồi!`;
+          starsVisual = "⭐⭐⭐⭐⭐";
+        } else if (pct >= 60) {
+          levelBadge = "KHÁ GIỎI – CỐ GẮNG THÊM CHÚT NỮA 🌟";
+          message = `Khen ngợi ${name} đã đạt ${correctCount}/${total} điểm (${pct}%) môn ${meta.title}! Con hãy xem lại phần giải thích màu đỏ ở các câu chưa đúng để đạt trọn vẹn 100% nhé!`;
+          starsVisual = "⭐⭐⭐⭐☆";
+        } else {
+          levelBadge = "ĐANG LUYỆN TẬP – CON CỐ LÊN NHÉ 💪";
+          message = `${name} đã hoàn thành ${answeredCount}/${total} câu và đúng ${correctCount} câu môn ${meta.title}. Đừng lo lắng nhé, con hãy đọc kĩ phần giải thích từng câu và thử làm lại để nhớ bài thật lâu!`;
+          starsVisual = "⭐⭐⭐☆☆";
+        }
+
+        container.innerHTML = `
+          <div class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+            <div>
+              <span class="inline-block rounded-full bg-${meta.color}-100 px-3 py-1 text-xs font-extrabold text-${meta.color}-800 uppercase">
+                ${meta.icon} Đánh giá kết quả phần ${meta.title}
+              </span>
+              <h3 class="mt-2 text-xl font-black text-slate-900">${levelBadge}</h3>
+              <p class="mt-1 text-sm font-semibold text-slate-600 leading-relaxed">${message}</p>
+            </div>
+            <div class="flex flex-col items-center justify-center rounded-2xl bg-${meta.color}-50 border border-${meta.color}-200 px-6 py-4 shrink-0">
+              <div class="text-xl tracking-widest">${starsVisual}</div>
+              <div class="mt-1 text-2xl font-black text-${meta.color}-700">${correctCount} / ${total}</div>
+              <button onclick="resetSubject('${subj}')" class="mt-2 rounded-xl bg-white border border-${meta.color}-300 px-3 py-1 text-xs font-extrabold text-${meta.color}-700 hover:bg-${meta.color}-100 transition">
+                Làm lại phần này 🔄
+              </button>
+            </div>
+          </div>
+        `;
+      });
+    }
+
+    function resetSubject(subj) {
+      state.scores[subj] = {};
+      if (subj === "tin") {
+        renderMCQList("tin-mcq-container", TIN_MCQS, "tin", "blue");
+        ["tin-tl1-feedback", "tin-tl2-feedback", "tin-tl3-feedback", "tin-tl4-feedback", "tin-tl5-feedback"].forEach(id => {
+          document.getElementById(id)?.classList.add("hidden");
+        });
+      } else if (subj === "english") {
+        renderEngScrambles();
+        renderMCQList("english-mcq-container", ENGLISH_MCQS, "english", "emerald");
+      } else if (subj === "congnghe") {
+        document.getElementById("lamp-feedback")?.classList.add("hidden");
+        renderMCQList("congnghe-mcq-container", CONGNGHE_MCQS, "congnghe", "amber");
+      } else if (subj === "toan") {
+        renderMCQList("toan-mcq-container", TOAN_MCQS, "toan", "rose");
+      } else if (subj === "tiengviet") {
+        renderMCQList("tiengviet-mcq-container", TIENGVIET_MCQS, "tiengviet", "purple");
+      }
+      updateScoreboards();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    // -------------------------------------------------------------------------
+    // 10. INITIALIZE ALL SECTIONS ON LOAD
+    // -------------------------------------------------------------------------
+    window.addEventListener("DOMContentLoaded", () => {
+      renderMCQList("tin-mcq-container", TIN_MCQS, "tin", "blue");
+      renderEngTopicPills();
+      renderEngFlashcards();
+      renderEngScrambles();
+      renderMCQList("english-mcq-container", ENGLISH_MCQS, "english", "emerald");
+      renderMCQList("congnghe-mcq-container", CONGNGHE_MCQS, "congnghe", "amber");
+      renderMCQList("toan-mcq-container", TOAN_MCQS, "toan", "rose");
+      renderMCQList("tiengviet-mcq-container", TIENGVIET_MCQS, "tiengviet", "purple");
+      updateScoreboards();
+    });
+  </script>
+</body>
+</html>
